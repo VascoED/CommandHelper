@@ -74,6 +74,12 @@ def immediate_dirs() -> List[Path]:
     de scripts do utilizador, que não exigem administração.
     """
     candidates: List[Path] = []
+    home = Path.home().resolve()
+    # Pastas geridas por outras aplicações onde não devemos escrever.
+    excluded = (
+        "windowsapps", "microsoft", "programs", "dockerdesktop",
+        "cursor", "copilot-shim", "\\npm", "/npm", ".cache",
+    )
     for p in _path_entries():
         try:
             resolved = p.resolve()
@@ -82,23 +88,22 @@ def immediate_dirs() -> List[Path]:
         if resolved == BIN_DIR.resolve() or not p.is_dir():
             continue
         low = str(p).lower()
-        # Boas candidatas: pastas de scripts/utilizador, não do sistema.
-        score = 0
-        if "python" in low and "scripts" in low:
-            score = 3
-        elif ".local" + os.sep + "bin" in low:
-            score = 3
-        elif "appdata" in low or str(Path.home()) in low:
-            score = 2
-        elif "system32" in low or "/usr/" in low.replace("\\", "/"):
-            score = 0
-        else:
-            score = 1
-        if score > 0 and _writable(p):
+        if any(x in low for x in excluded):
+            continue
+        # Apenas pastas pertencentes ao utilizador (não System32, /usr, etc.).
+        try:
+            resolved.relative_to(home)
+        except ValueError:
+            continue
+        # Boas candidatas: pastas de scripts do utilizador.
+        score = 3 if ("python" in low and "scripts" in low) or low.endswith(os.sep + "bin") else 2
+        if _writable(p):
             candidates.append((score, p))  # type: ignore[arg-type]
 
     candidates.sort(key=lambda item: (-item[0], str(item[1])))
-    return [p for _, p in candidates[:2]]
+    # Escreve em TODAS as pastas elegíveis para sobrescrever wrappers antigos
+    # partidos que possam existir mais adiante no PATH.
+    return [p for _, p in candidates]
 
 
 def install(entry: Path, also_uninstall: bool = False) -> dict:

@@ -95,7 +95,9 @@ function Install-Bridges($binary) {
 
     foreach ($dir in $targets) {
         $low = $dir.ToLower()
-        if ($low -notmatch 'python.{0,20}scripts|\.local\\bin|appdata|\.cargo\\bin|\.dotnet\\tools|\.bun\\bin|\\bin$') { continue }
+        # Não escrever em pastas geridas por outras aplicações.
+        if ($low -match 'windowsapps|microsoft|programs|dockerdesktop|cursor|copilot-shim|\npm|\.cache') { continue }
+        if ($low -notmatch 'python.{0,20}scripts|\.local\\bin|appdata|\.cargo\\bin|\.dotnet\\tools|\.bun\\bin|opencode|\\bin$') { continue }
         foreach ($alias in $aliases) {
             $link = Join-Path $dir "$alias.cmd"
             if ($dir -eq $BinDir) {
@@ -105,7 +107,7 @@ function Install-Bridges($binary) {
                 Copy-Item -Path $exe -Destination (Join-Path $BinDir "$alias.exe") -Force -ErrorAction SilentlyContinue
             } else {
                 $exePath = Join-Path $BinDir "$App.exe"
-                @("@echo off", '"' + $exePath + '" %*') | Set-Content -Path $link -Encoding ASCII -ErrorAction SilentlyContinue
+                @("@echo off", "`"$exePath`" %*") | Set-Content -Path $link -Encoding ASCII -ErrorAction SilentlyContinue
                 Log "[+] Reconhecido já nesta sessão: $link"
             }
         }
@@ -145,10 +147,11 @@ function Install-Source {
         $p = $_.Trim()
         if (-not $p -or -not (Test-Path $p)) { return }
         $low = $p.ToLower()
-        if ($low -notmatch 'python.{0,20}scripts|\.local\\bin|appdata|\.cargo\\bin|\.dotnet\\tools|\.bun\\bin|\\bin$') { return }
+        if ($low -match 'windowsapps|microsoft|programs|dockerdesktop|cursor|copilot-shim|\npm|\.cache') { return }
+        if ($low -notmatch 'python.{0,20}scripts|\.local\\bin|appdata|\.cargo\\bin|\.dotnet\\tools|\.bun\\bin|opencode|\\bin$') { return }
         foreach ($alias in @($App, "chelp")) {
             $bridge = Join-Path $p "$alias.cmd"
-            @("@echo off", '"' + $exeLauncher + '" %*') | Set-Content -Path $bridge -Encoding ASCII -ErrorAction SilentlyContinue
+            @("@echo off", "`"$exeLauncher`" %*") | Set-Content -Path $bridge -Encoding ASCII -ErrorAction SilentlyContinue
         }
     }
 
