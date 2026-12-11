@@ -67,15 +67,33 @@ fica em `~/.commandhelper/bin` (Windows: `%USERPROFILE%\.commandhelper\bin`).
 ```powershell
 irm https://raw.githubusercontent.com/VascoED/CommandHelper/main/install.ps1 | iex
 # Ou, com duplo clique: install.bat
-# Opções: -Force (substitui), -Source (força source), -NoPath
+# Opções: -Force (substitui), -Source (força source), -NoPath,
+#         -Uninstall (remove), -KeepData (com -Uninstall mantém dados)
 ```
 
 **Linux / FreeBSD** (sh/curl):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/VascoED/CommandHelper/main/install.sh | sh
-# Opções: sh install.sh --force | --source | --no-path
+# Opções: sh install.sh --force | --source | --no-path | --uninstall | --keep-data
 ```
+
+**Desinstalar** (remove o comando e pergunta se quer apagar os dados):
+
+```powershell
+# Windows
+irm https://raw.githubusercontent.com/VascoED/CommandHelper/main/install.ps1 | iex -Uninstall
+# Ou localmente: .\install.ps1 -Uninstall
+```
+
+```bash
+# Linux / FreeBSD
+sh install.sh --uninstall
+# Para manter os JSONs personalizados: --uninstall --keep-data
+```
+
+Ou, se instalou a partir do source: `python setup.py --uninstall` (remove
+apenas o comando, mantém os dados).
 
 Depois adicione `~/.commandhelper/bin` ao PATH (o instalador avisa e tenta
 fazê-lo automaticamente).
@@ -271,6 +289,7 @@ install.sh                # instalador online Linux/FreeBSD
 install.ps1               # instalador online Windows (PowerShell)
 install.bat               # wrapper .bat para install.ps1
 builder.py                # gera binários e pacotes de Release
+release.py                # publica Release com apenas os assets existentes
 README.md                 # esta documentação
 PROMPT_PARA_IA.md         # prompt para gerar grandes bases de comandos
 core/
@@ -330,10 +349,17 @@ publicar:
 git tag -a v1.0.0 -m "Command Helper v1.0.0"
 git push origin v1.0.0
 
-gh release create v1.0.0 dist/*.zip dist/*.tar.gz \
-  --title "Command Helper v1.0.0" \
-  --notes "Binários Windows/Linux (PyInstaller e Nuitka)"
+# Publica apenas os assets que realmente existem em dist/
+python release.py --tag v1.0.0
+
+# Ou ver o comando exato antes de publicar:
+python release.py --tag v1.0.0 --dry-run
 ```
+
+> **Importante:** não use `gh release create v1.0.0 dist/*.zip dist/*.tar.gz`
+> — se só existir um dos formatos, o `gh` falha com `no matches found`.
+> O `release.py` deteta automaticamente os ficheiros existentes e monta o
+> comando correto (ou publica diretamente se o `gh` estiver disponível).
 
 Nomes de asset esperados pelo instalador (um por sistema/empacotador):
 
@@ -420,8 +446,13 @@ git push origin main
 ```bash
 git tag -a v1.0.0 -m "Release v1.0.0"
 git push origin v1.0.0
-gh release create v1.0.0 dist/*.zip dist/*.tar.gz --title "v1.0.0" --generate-notes
+
+# Publica só com os assets existentes (seguro em Windows e Linux)
+python release.py --tag v1.0.0
 ```
+
+Se o `gh` não estiver autenticado, o `release.py` mostra o comando exato
+para copiar e colar — sem erro de `no matches found`.
 
 **Clonar noutro computador:**
 

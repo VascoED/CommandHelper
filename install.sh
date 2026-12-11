@@ -11,6 +11,7 @@
 #   sh install.sh --force        # substitui instalação anterior
 #   sh install.sh --source      # força instalação via source
 #   sh install.sh --no-path     # não altera ficheis de shell
+#   sh install.sh --uninstall   # remove o comando (e pergunta sobre os dados)
 
 set -eu
 
@@ -27,12 +28,16 @@ TMP_DIR="${TMPDIR:-/tmp}/chelper-install-$$"
 FORCE=0
 SOURCE_ONLY=0
 NO_PATH=0
+UNINSTALL=0
+KEEP_DATA=0
 
 for arg in "$@"; do
     case "$arg" in
         --force) FORCE=1 ;;
         --source) SOURCE_ONLY=1 ;;
         --no-path) NO_PATH=1 ;;
+        --uninstall) UNINSTALL=1 ;;
+        --keep-data) KEEP_DATA=1 ;;
         *) echo "Opção desconhecida: $arg" >&2; exit 1 ;;
     esac
 done
@@ -146,7 +151,51 @@ add_to_path() {
     fi
 }
 
+# --- Desinstalação ------------------------------------------------------------
+uninstall_app() {
+    log "[*] A desinstalar o Command Helper..."
+    removed=0
+    for name in "$APP" "$APP.cmd"; do
+        target="${BIN_DIR}/${name}"
+        if [ -e "$target" ]; then
+            rm -f "$target"
+            log "[+] Removido: $target"
+            removed=1
+        fi
+    done
+
+    if [ "$KEEP_DATA" -eq 1 ]; then
+        log "[*] Dados mantidos (--keep-data): ${APP_HOME}"
+    else
+        printf 'Remover tambem os dados e comandos personalizados em %s? [s/N] ' "$APP_HOME"
+        read -r answer || answer=""
+        case "$answer" in
+            s|S|sim|SIM|Sim|y|Y|yes|YES)
+                rm -rf "$COMMANDS_DIR" "$CUSTOM_DIR" "${APP_HOME}/source" "$BIN_DIR" "$APP_HOME"
+                log "[+] Dados removidos: ${APP_HOME}"
+                # Remove a linha do PATH dos ficheis de shell do utilizador.
+                for rc in "${HOME_DIR}/.bashrc" "${HOME_DIR}/.zshrc" "${HOME_DIR}/.profile"; do
+                    if [ -f "$rc" ]; then
+                        sed -i.bak "/${APP_HOME//\//\\/}/d" "$rc" 2>/dev/null || true
+                        rm -f "${rc}.bak"
+                    fi
+                done
+                log "[+] Entrada removida do PATH."
+                ;;
+            *) log "[*] Dados mantidos: ${APP_HOME}" ;;
+        esac
+    fi
+
+    [ "$removed" -eq 0 ] && log "[*] Não havia comando instalado."
+    log "[+] Desinstalação concluída."
+}
+
 # --- Execução ----------------------------------------------------------------
+if [ "$UNINSTALL" -eq 1 ]; then
+    uninstall_app
+    exit 0
+fi
+
 if [ "$FORCE" -eq 1 ]; then
     rm -f "${BIN_DIR}/${APP}"
 fi

@@ -10,11 +10,14 @@
 #   .\install.ps1 -Force
 #   .\install.ps1 -Source
 #   .\install.ps1 -NoPath
+#   .\install.ps1 -Uninstall        # remove o comando e (opcionalmente) os dados
 
 param(
     [switch]$Force,
     [switch]$Source,
-    [switch]$NoPath
+    [switch]$NoPath,
+    [switch]$Uninstall,
+    [switch]$KeepData
 )
 
 $ErrorActionPreference = "Stop"
@@ -127,7 +130,58 @@ function Add-ToPath {
     Log "[+] $BinDir adicionado ao PATH do utilizador."
 }
 
+# --- Desinstalação ------------------------------------------------------------
+function Uninstall-App {
+    Log "[*] A desinstalar o Command Helper..."
+
+    $removed = $false
+    foreach ($name in @("$App.exe", "$App.cmd")) {
+        $target = Join-Path $BinDir $name
+        if (Test-Path $target) {
+            Remove-Item -Path $target -Force
+            Log "[+] Removido: $target"
+            $removed = $true
+        }
+    }
+
+    if ($KeepData) {
+        Log "[*] Dados mantidos (--KeepData): $AppHome"
+    } else {
+        $answer = Read-Host "Remover tambem os dados e comandos personalizados em $AppHome? [s/N]"
+        if ($answer -match '^[sSyY]') {
+            foreach ($folder in @($CommandsDir, $CustomDir, $SourceDir, $BinDir)) {
+                if (Test-Path $folder) {
+                    Remove-Item -Path $folder -Recurse -Force -ErrorAction SilentlyContinue
+                }
+            }
+            if (Test-Path $AppHome) {
+                Remove-Item -Path $AppHome -Recurse -Force -ErrorAction SilentlyContinue
+            }
+            Log "[+] Dados removidos: $AppHome"
+
+            # Remove a entrada do PATH do utilizador.
+            $current = [Environment]::GetEnvironmentVariable("Path", "User")
+            if ($current) {
+                $new = ($current -split ';' | Where-Object { $_ -ne $BinDir }) -join ';'
+                [Environment]::SetEnvironmentVariable("Path", $new, "User")
+                Log "[+] Entrada removida do PATH do utilizador."
+            }
+        } else {
+            Log "[*] Dados mantidos: $AppHome"
+        }
+    }
+
+    if (-not $removed) { Log "[*] Não havia comando instalado." }
+    Log "[+] Desinstalação concluída."
+}
+
 # --- Execução ----------------------------------------------------------------
+if ($Uninstall) {
+    Uninstall-App
+    Remove-Item -Recurse -Force $TmpDir -ErrorAction SilentlyContinue
+    exit 0
+}
+
 if ($Force) {
     Remove-Item -Path (Join-Path $BinDir "$App.exe") -Force -ErrorAction SilentlyContinue
     Remove-Item -Path (Join-Path $BinDir "$App.cmd") -Force -ErrorAction SilentlyContinue

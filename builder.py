@@ -162,9 +162,9 @@ def build_nuitka() -> Optional[Path]:
         sys.executable, "-m", "nuitka",
         "--onefile",
         "--assume-yes-for-downloads",
-        "--output-filename", out,
-        "--output-dir", str(DIST / "nuitka"),
-        "--include-data-dir", f"{ROOT / 'data' / 'commands'}=data/commands",
+        f"--output-filename={out}",
+        f"--output-dir={DIST / 'nuitka'}",
+        f"--include-data-dir={ROOT / 'data' / 'commands'}=data/commands",
         str(ENTRY),
     ]
     if not _run(cmd):
