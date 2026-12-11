@@ -1,0 +1,48 @@
+{
+    "git": {
+        "name": "git",
+        "description": "Sistema de controlo de versões distribuído.",
+        "complete_command_to_use": "git status",
+        "args": {
+            "clone": {
+                "how_to_use": "Clona um repositório remoto para a pasta atual.",
+                "complete_command_to_use": "git clone https://github.com/VascoED/CommandHelper.git"
+            },
+            "status": {
+                "how_to_use": "Mostra o estado do repositório (ficheiros alterados, untracked, etc.).",
+                "complete_command_to_use": "git status"
+            },
+            "add": {
+                "how_to_use": "Adiciona alterações à área de preparação (staging).",
+                "complete_command_to_use": "git add ."
+            },
+            "commit": {
+                "how_to_use": "Grava as alterações preparadas com uma mensagem.",
+                "complete_command_to_use": "git commit -m \"mensagem\""
+            },
+            "push": {
+                "how_to_use": "Envia os commits locais para o repositório remoto.",
+                "complete_command_to_use": "git push origin main"
+            },
+            "pull": {
+                "how_to_use": "Atualiza o repositório local com alterações remotas.",
+                "complete_command_to_use": "git pull origin main"
+            }
+        }
+    },
+    "git clone": {
+        "name": "git clone",
+        "description": "Clona um repositório remoto (via HTTPS ou SSH).",
+        "complete_command_to_use": "git clone git@github.com:utilizador/repositorio.git",
+        "args": {
+            "--depth": {
+                "how_to_use": "Clona apenas o histórico recente (ex: último commit).",
+                "complete_command_to_use": "git clone --depth 1 https://github.com/utilizador/repositorio.git"
+            },
+            "-b": {
+                "how_to_use": "Escolhe um branch específico ao clonar.",
+                "complete_command_to_use": "git clone -b develop https://github.com/utilizador/repositorio.git"
+            }
+        }
+    }
+}

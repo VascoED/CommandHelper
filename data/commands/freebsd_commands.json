@@ -1,0 +1,185 @@
+{
+    "pkg": {
+        "name": "pkg",
+        "description": "Gestor de pacotes binários do FreeBSD.",
+        "complete_command_to_use": "pkg install nginx",
+        "args": {
+            "install": { "how_to_use": "Instala um pacote.", "complete_command_to_use": "pkg install vim" },
+            "delete": { "how_to_use": "Remove um pacote.", "complete_command_to_use": "pkg delete vim" },
+            "update": { "how_to_use": "Atualiza o catálogo de pacotes.", "complete_command_to_use": "pkg update" },
+            "upgrade": { "how_to_use": "Atualiza pacotes instalados.", "complete_command_to_use": "pkg upgrade" },
+            "info": { "how_to_use": "Mostra informações de pacotes instalados.", "complete_command_to_use": "pkg info" },
+            "search": { "how_to_use": "Procura pacotes.", "complete_command_to_use": "pkg search python" }
+        }
+    },
+    "sysrc": {
+        "name": "sysrc",
+        "description": "Gere variáveis de configuração do sistema (rc.conf).",
+        "complete_command_to_use": "sysrc sshd_enable=YES",
+        "args": {
+            "-a": { "how_to_use": "Mostra todas as variáveis.", "complete_command_to_use": "sysrc -a" }
+        }
+    },
+    "service": {
+        "name": "service",
+        "description": "Controla serviços do sistema.",
+        "complete_command_to_use": "service sshd start",
+        "args": {
+            "start": { "how_to_use": "Inicia um serviço.", "complete_command_to_use": "service nginx start" },
+            "stop": { "how_to_use": "Para um serviço.", "complete_command_to_use": "service nginx stop" },
+            "status": { "how_to_use": "Mostra o estado.", "complete_command_to_use": "service sshd status" }
+        }
+    },
+    "jail": {
+        "name": "jail",
+        "description": "Gere ambientes jail (contentores FreeBSD).",
+        "complete_command_to_use": "jail -c myjail",
+        "args": {
+            "-c": { "how_to_use": "Cria/inicia um jail.", "complete_command_to_use": "jail -c -f /etc/jail.conf myjail" },
+            "-r": { "how_to_use": "Remove um jail.", "complete_command_to_use": "jail -r myjail" }
+        }
+    },
+    "zfs": {
+        "name": "zfs",
+        "description": "Gere o sistema de ficheiros ZFS.",
+        "complete_command_to_use": "zfs list",
+        "args": {
+            "create": { "how_to_use": "Cria um dataset.", "complete_command_to_use": "zfs create pool/dataset" },
+            "list": { "how_to_use": "Lista datasets.", "complete_command_to_use": "zfs list" },
+            "snapshot": { "how_to_use": "Cria um snapshot.", "complete_command_to_use": "zfs snapshot pool/dataset@snap1" },
+            "destroy": { "how_to_use": "Elimina um dataset ou snapshot.", "complete_command_to_use": "zfs destroy pool/dataset@snap1" }
+        }
+    },
+    "zpool": {
+        "name": "zpool",
+        "description": "Gere pools de armazenamento ZFS.",
+        "complete_command_to_use": "zpool status",
+        "args": {
+            "create": { "how_to_use": "Cria um pool.", "complete_command_to_use": "zpool create tank ada0" },
+            "status": { "how_to_use": "Mostra o estado dos pools.", "complete_command_to_use": "zpool status" }
+        }
+    },
+    "ifconfig": {
+        "name": "ifconfig",
+        "description": "Configura interfaces de rede.",
+        "complete_command_to_use": "ifconfig em0",
+        "args": {
+            "alias": { "how_to_use": "Adiciona um alias IP.", "complete_command_to_use": "ifconfig em0 alias 10.0.0.5/24" }
+        }
+    },
+    "sockstat": {
+        "name": "sockstat",
+        "description": "Lista sockets de rede abertos.",
+        "complete_command_to_use": "sockstat -46l",
+        "args": {
+            "-4": { "how_to_use": "Apenas IPv4.", "complete_command_to_use": "sockstat -4l" },
+            "-l": { "how_to_use": "Mostra sockets em escuta.", "complete_command_to_use": "sockstat -l" }
+        }
+    },
+    "top": {
+        "name": "top",
+        "description": "Monitor de processos.",
+        "complete_command_to_use": "top",
+        "args": {}
+    },
+    "sysctl": {
+        "name": "sysctl",
+        "description": "Obtém ou define parâmetros do kernel.",
+        "complete_command_to_use": "sysctl kern.osrelease",
+        "args": {
+            "-a": { "how_to_use": "Mostra todos os parâmetros.", "complete_command_to_use": "sysctl -a" }
+        }
+    },
+    "dmesg": {
+        "name": "dmesg",
+        "description": "Mostra mensagens do buffer do kernel.",
+        "complete_command_to_use": "dmesg",
+        "args": {}
+    },
+    "kldload": {
+        "name": "kldload",
+        "description": "Carrega módulos do kernel.",
+        "complete_command_to_use": "kldload if_bridge",
+        "args": {}
+    },
+    "mount": {
+        "name": "mount",
+        "description": "Monta sistemas de ficheiros.",
+        "complete_command_to_use": "mount /dev/ada0p2 /mnt",
+        "args": {
+            "-t": { "how_to_use": "Especifica o tipo de sistema de ficheiros.", "complete_command_to_use": "mount -t msdosfs /dev/da0s1 /mnt" }
+        }
+    },
+    "umount": {
+        "name": "umount",
+        "description": "Desmonta sistemas de ficheiros.",
+        "complete_command_to_use": "umount /mnt",
+        "args": {}
+    },
+    "fsck": {
+        "name": "fsck",
+        "description": "Verifica e repara sistemas de ficheiros.",
+        "complete_command_to_use": "fsck /dev/ada0p2",
+        "args": {}
+    },
+    "newfs": {
+        "name": "newfs",
+        "description": "Cria um novo sistema de ficheiros.",
+        "complete_command_to_use": "newfs /dev/ada0p2",
+        "args": {}
+    },
+    "growfs": {
+        "name": "growfs",
+        "description": "Expande um sistema de ficheiros.",
+        "complete_command_to_use": "growfs /dev/ada0p2",
+        "args": {}
+    },
+    "pw": {
+        "name": "pw",
+        "description": "Gere utilizadores e grupos.",
+        "complete_command_to_use": "pw useradd -n novo -m -s /bin/sh",
+        "args": {
+            "useradd": { "how_to_use": "Adiciona um utilizador.", "complete_command_to_use": "pw useradd -n maria -m" },
+            "usermod": { "how_to_use": "Modifica um utilizador.", "complete_command_to_use": "pw usermod -n maria -s /bin/bash" },
+            "userdel": { "how_to_use": "Remove um utilizador.", "complete_command_to_use": "pw userdel -n maria" }
+        }
+    },
+    "adduser": {
+        "name": "adduser",
+        "description": "Adiciona um utilizador interativamente.",
+        "complete_command_to_use": "adduser",
+        "args": {}
+    },
+    "rmuser": {
+        "name": "rmuser",
+        "description": "Remove um utilizador interativamente.",
+        "complete_command_to_use": "rmuser",
+        "args": {}
+    },
+    "chpass": {
+        "name": "chpass",
+        "description": "Altera a password de um utilizador.",
+        "complete_command_to_use": "chpass maria",
+        "args": {}
+    },
+    "ee": {
+        "name": "ee",
+        "description": "Editor de texto simples (Easy Editor).",
+        "complete_command_to_use": "ee /etc/rc.conf",
+        "args": {}
+    },
+    "vi": {
+        "name": "vi",
+        "description": "Editor de texto vi.",
+        "complete_command_to_use": "vi /etc/rc.conf",
+        "args": {}
+    },
+    "fetch": {
+        "name": "fetch",
+        "description": "Descarrega ficheiros da Internet.",
+        "complete_command_to_use": "fetch https://example.com/file.tar.gz",
+        "args": {
+            "-o": { "how_to_use": "Especifica o ficheiro de saída.", "complete_command_to_use": "fetch -o file.zip https://example.com/file.zip" }
+        }
+    }
+}

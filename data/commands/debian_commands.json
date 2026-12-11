@@ -1,0 +1,92 @@
+{
+    "apt": {
+        "name": "apt",
+        "description": "Gestor de pacotes do Debian/Ubuntu.",
+        "complete_command_to_use": "apt install nginx",
+        "args": {
+            "install": { "how_to_use": "Instala um pacote.", "complete_command_to_use": "apt install curl" },
+            "remove": { "how_to_use": "Remove um pacote.", "complete_command_to_use": "apt remove curl" },
+            "update": { "how_to_use": "Atualiza a lista de pacotes.", "complete_command_to_use": "apt update" },
+            "upgrade": { "how_to_use": "Atualiza os pacotes instalados.", "complete_command_to_use": "apt upgrade" },
+            "search": { "how_to_use": "Procura pacotes.", "complete_command_to_use": "apt search python3" }
+        }
+    },
+    "dpkg": {
+        "name": "dpkg",
+        "description": "Gestor de pacotes de baixo nível do Debian.",
+        "complete_command_to_use": "dpkg -i pacote.deb",
+        "args": {
+            "-i": { "how_to_use": "Instala um pacote .deb.", "complete_command_to_use": "dpkg -i google-chrome.deb" },
+            "-l": { "how_to_use": "Lista pacotes instalados.", "complete_command_to_use": "dpkg -l" },
+            "-r": { "how_to_use": "Remove um pacote.", "complete_command_to_use": "dpkg -r pacote" }
+        }
+    },
+    "ls": {
+        "name": "ls",
+        "description": "Lista o conteúdo de um diretório.",
+        "complete_command_to_use": "ls -la",
+        "args": {
+            "-l": { "how_to_use": "Formato longo.", "complete_command_to_use": "ls -l" },
+            "-a": { "how_to_use": "Mostra ficheiros ocultos.", "complete_command_to_use": "ls -a" }
+        }
+    },
+    "grep": {
+        "name": "grep",
+        "description": "Procura padrões em texto.",
+        "complete_command_to_use": "grep -r \"padrão\" /etc",
+        "args": {
+            "-r": { "how_to_use": "Procura recursivamente.", "complete_command_to_use": "grep -r \"root\" /etc" },
+            "-i": { "how_to_use": "Ignora maiúsculas/minúsculas.", "complete_command_to_use": "grep -i \"error\" log.txt" }
+        }
+    },
+    "systemctl": {
+        "name": "systemctl",
+        "description": "Controla serviços systemd.",
+        "complete_command_to_use": "systemctl status ssh",
+        "args": {
+            "start": { "how_to_use": "Inicia um serviço.", "complete_command_to_use": "systemctl start ssh" },
+            "stop": { "how_to_use": "Para um serviço.", "complete_command_to_use": "systemctl stop ssh" }
+        }
+    },
+    "ip": {
+        "name": "ip",
+        "description": "Configuração de rede.",
+        "complete_command_to_use": "ip a",
+        "args": {
+            "a": { "how_to_use": "Mostra todos os endereços IP.", "complete_command_to_use": "ip a" }
+        }
+    },
+    "ss": {
+        "name": "ss",
+        "description": "Estatísticas de sockets.",
+        "complete_command_to_use": "ss -tuln",
+        "args": {
+            "-t": { "how_to_use": "Sockets TCP.", "complete_command_to_use": "ss -t" }
+        }
+    },
+    "tar": {
+        "name": "tar",
+        "description": "Arquiva ficheiros.",
+        "complete_command_to_use": "tar -czvf backup.tar.gz /home",
+        "args": {
+            "-c": { "how_to_use": "Cria arquivo.", "complete_command_to_use": "tar -cvf backup.tar pasta" },
+            "-x": { "how_to_use": "Extrai arquivo.", "complete_command_to_use": "tar -xvf backup.tar" }
+        }
+    },
+    "ssh": {
+        "name": "ssh",
+        "description": "Ligação remota segura.",
+        "complete_command_to_use": "ssh user@servidor",
+        "args": {
+            "-p": { "how_to_use": "Porta alternativa.", "complete_command_to_use": "ssh -p 2222 user@servidor" }
+        }
+    },
+    "curl": {
+        "name": "curl",
+        "description": "Transferência de dados via URL.",
+        "complete_command_to_use": "curl -O https://example.com/file.tar.gz",
+        "args": {
+            "-O": { "how_to_use": "Guarda com nome remoto.", "complete_command_to_use": "curl -O https://example.com/file.zip" }
+        }
+    }
+}

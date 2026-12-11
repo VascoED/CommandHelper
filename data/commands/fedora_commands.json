@@ -1,0 +1,205 @@
+{
+    "ls": {
+        "name": "ls",
+        "description": "Lista o conteúdo de um diretório.",
+        "complete_command_to_use": "ls -la",
+        "args": {
+            "-l": { "how_to_use": "Formato longo com permissões e tamanho.", "complete_command_to_use": "ls -l" },
+            "-a": { "how_to_use": "Mostra ficheiros ocultos.", "complete_command_to_use": "ls -a" },
+            "-h": { "how_to_use": "Tamanhos legíveis por humanos.", "complete_command_to_use": "ls -lh" },
+            "-R": { "how_to_use": "Lista recursivamente.", "complete_command_to_use": "ls -R" }
+        }
+    },
+    "cd": {
+        "name": "cd",
+        "description": "Altera o diretório atual.",
+        "complete_command_to_use": "cd /etc",
+        "args": {
+            "~": { "how_to_use": "Vai para o diretório home.", "complete_command_to_use": "cd ~" },
+            "-": { "how_to_use": "Volta ao diretório anterior.", "complete_command_to_use": "cd -" }
+        }
+    },
+    "pwd": {
+        "name": "pwd",
+        "description": "Mostra o caminho do diretório atual.",
+        "complete_command_to_use": "pwd",
+        "args": {}
+    },
+    "mkdir": {
+        "name": "mkdir",
+        "description": "Cria diretórios.",
+        "complete_command_to_use": "mkdir -p /tmp/teste/sub",
+        "args": {
+            "-p": { "how_to_use": "Cria diretórios intermédios sem erro se existirem.", "complete_command_to_use": "mkdir -p pai/filho" },
+            "-m": { "how_to_use": "Define permissões na criação.", "complete_command_to_use": "mkdir -m 755 pasta" }
+        }
+    },
+    "rm": {
+        "name": "rm",
+        "description": "Remove ficheiros ou diretórios.",
+        "complete_command_to_use": "rm -rf /tmp/lixo",
+        "args": {
+            "-r": { "how_to_use": "Remove recursivamente.", "complete_command_to_use": "rm -r pasta" },
+            "-f": { "how_to_use": "Força a remoção sem confirmação.", "complete_command_to_use": "rm -f ficheiro.txt" },
+            "-i": { "how_to_use": "Pede confirmação antes de cada remoção.", "complete_command_to_use": "rm -i ficheiro.txt" }
+        }
+    },
+    "cp": {
+        "name": "cp",
+        "description": "Copia ficheiros e diretórios.",
+        "complete_command_to_use": "cp -r origem destino",
+        "args": {
+            "-r": { "how_to_use": "Copia recursivamente diretórios.", "complete_command_to_use": "cp -r pasta1 pasta2" },
+            "-v": { "how_to_use": "Mostra o que está a ser copiado.", "complete_command_to_use": "cp -v ficheiro.txt /tmp" }
+        }
+    },
+    "mv": {
+        "name": "mv",
+        "description": "Move ou renomeia ficheiros/diretórios.",
+        "complete_command_to_use": "mv antigo.txt novo.txt",
+        "args": {
+            "-i": { "how_to_use": "Pede confirmação antes de sobrescrever.", "complete_command_to_use": "mv -i ficheiro.txt destino" }
+        }
+    },
+    "grep": {
+        "name": "grep",
+        "description": "Procura padrões em texto.",
+        "complete_command_to_use": "grep -r \"erro\" /var/log",
+        "args": {
+            "-r": { "how_to_use": "Procura recursivamente.", "complete_command_to_use": "grep -r \"padrão\" ." },
+            "-i": { "how_to_use": "Ignora maiúsculas/minúsculas.", "complete_command_to_use": "grep -i \"texto\" ficheiro" },
+            "-n": { "how_to_use": "Mostra o número da linha.", "complete_command_to_use": "grep -n \"erro\" log.txt" }
+        }
+    },
+    "find": {
+        "name": "find",
+        "description": "Procura ficheiros em uma hierarquia de diretórios.",
+        "complete_command_to_use": "find / -name \"*.conf\"",
+        "args": {
+            "-name": { "how_to_use": "Procura pelo nome.", "complete_command_to_use": "find . -name \"*.log\"" },
+            "-type": { "how_to_use": "Filtra por tipo (f=ficheiro, d=diretório).", "complete_command_to_use": "find . -type f" }
+        }
+    },
+    "chmod": {
+        "name": "chmod",
+        "description": "Altera permissões de ficheiros.",
+        "complete_command_to_use": "chmod 755 script.sh",
+        "args": {
+            "+x": { "how_to_use": "Adiciona permissão de execução.", "complete_command_to_use": "chmod +x script.sh" },
+            "-R": { "how_to_use": "Aplica recursivamente.", "complete_command_to_use": "chmod -R 644 pasta" }
+        }
+    },
+    "chown": {
+        "name": "chown",
+        "description": "Altera o proprietário e grupo de ficheiros.",
+        "complete_command_to_use": "chown user:group file.txt",
+        "args": {
+            "-R": { "how_to_use": "Aplica recursivamente.", "complete_command_to_use": "chown -R user:group pasta" }
+        }
+    },
+    "tar": {
+        "name": "tar",
+        "description": "Arquiva e extrai ficheiros.",
+        "complete_command_to_use": "tar -czvf arquivo.tar.gz pasta",
+        "args": {
+            "-c": { "how_to_use": "Cria um arquivo.", "complete_command_to_use": "tar -cvf backup.tar pasta" },
+            "-x": { "how_to_use": "Extrai um arquivo.", "complete_command_to_use": "tar -xvf backup.tar" },
+            "-z": { "how_to_use": "Comprime com gzip.", "complete_command_to_use": "tar -czvf backup.tar.gz pasta" }
+        }
+    },
+    "systemctl": {
+        "name": "systemctl",
+        "description": "Controla o systemd e serviços.",
+        "complete_command_to_use": "systemctl status sshd",
+        "args": {
+            "start": { "how_to_use": "Inicia um serviço.", "complete_command_to_use": "systemctl start httpd" },
+            "stop": { "how_to_use": "Para um serviço.", "complete_command_to_use": "systemctl stop httpd" },
+            "enable": { "how_to_use": "Ativa um serviço no arranque.", "complete_command_to_use": "systemctl enable httpd" },
+            "status": { "how_to_use": "Mostra o estado de um serviço.", "complete_command_to_use": "systemctl status sshd" }
+        }
+    },
+    "dnf": {
+        "name": "dnf",
+        "description": "Gestor de pacotes do Fedora.",
+        "complete_command_to_use": "dnf install httpd",
+        "args": {
+            "install": { "how_to_use": "Instala um pacote.", "complete_command_to_use": "dnf install nginx" },
+            "remove": { "how_to_use": "Remove um pacote.", "complete_command_to_use": "dnf remove nginx" },
+            "update": { "how_to_use": "Atualiza pacotes.", "complete_command_to_use": "dnf update" },
+            "search": { "how_to_use": "Procura pacotes.", "complete_command_to_use": "dnf search python3" },
+            "info": { "how_to_use": "Mostra informações de um pacote.", "complete_command_to_use": "dnf info httpd" }
+        }
+    },
+    "ip": {
+        "name": "ip",
+        "description": "Mostra e manipula configurações de rede.",
+        "complete_command_to_use": "ip addr show",
+        "args": {
+            "addr": { "how_to_use": "Mostra endereços IP.", "complete_command_to_use": "ip addr" },
+            "link": { "how_to_use": "Mostra interfaces de rede.", "complete_command_to_use": "ip link" },
+            "route": { "how_to_use": "Mostra a tabela de rotas.", "complete_command_to_use": "ip route" }
+        }
+    },
+    "ss": {
+        "name": "ss",
+        "description": "Mostra estatísticas de sockets.",
+        "complete_command_to_use": "ss -tuln",
+        "args": {
+            "-t": { "how_to_use": "Mostra sockets TCP.", "complete_command_to_use": "ss -t" },
+            "-u": { "how_to_use": "Mostra sockets UDP.", "complete_command_to_use": "ss -u" },
+            "-l": { "how_to_use": "Mostra sockets em escuta.", "complete_command_to_use": "ss -l" }
+        }
+    },
+    "ps": {
+        "name": "ps",
+        "description": "Mostra processos em execução.",
+        "complete_command_to_use": "ps aux",
+        "args": {
+            "aux": { "how_to_use": "Mostra todos os processos de todos os utilizadores.", "complete_command_to_use": "ps aux" },
+            "-ef": { "how_to_use": "Formato completo com hierarquia.", "complete_command_to_use": "ps -ef" }
+        }
+    },
+    "top": {
+        "name": "top",
+        "description": "Monitor de processos em tempo real.",
+        "complete_command_to_use": "top",
+        "args": {
+            "-u": { "how_to_use": "Filtra por utilizador.", "complete_command_to_use": "top -u root" }
+        }
+    },
+    "kill": {
+        "name": "kill",
+        "description": "Envia sinais para processos.",
+        "complete_command_to_use": "kill -9 1234",
+        "args": {
+            "-9": { "how_to_use": "Envia SIGKILL (força terminação).", "complete_command_to_use": "kill -9 5678" },
+            "-15": { "how_to_use": "Envia SIGTERM (terminação graceful).", "complete_command_to_use": "kill -15 5678" }
+        }
+    },
+    "curl": {
+        "name": "curl",
+        "description": "Transfere dados de/para servidores.",
+        "complete_command_to_use": "curl https://example.com",
+        "args": {
+            "-O": { "how_to_use": "Guarda com o nome remoto.", "complete_command_to_use": "curl -O https://example.com/file.zip" },
+            "-L": { "how_to_use": "Segue redirecionamentos.", "complete_command_to_use": "curl -L https://example.com" }
+        }
+    },
+    "wget": {
+        "name": "wget",
+        "description": "Descarrega ficheiros da web.",
+        "complete_command_to_use": "wget https://example.com/file.zip",
+        "args": {
+            "-O": { "how_to_use": "Especifica o nome do ficheiro de saída.", "complete_command_to_use": "wget -O novo.zip https://example.com/file.zip" }
+        }
+    },
+    "ssh": {
+        "name": "ssh",
+        "description": "Cliente SSH para ligações remotas.",
+        "complete_command_to_use": "ssh user@host",
+        "args": {
+            "-p": { "how_to_use": "Especifica a porta.", "complete_command_to_use": "ssh -p 2222 user@host" },
+            "-i": { "how_to_use": "Especifica a chave privada.", "complete_command_to_use": "ssh -i ~/.ssh/id_rsa user@host" }
+        }
+    }
+}

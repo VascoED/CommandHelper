@@ -1,0 +1,3339 @@
+{
+    "git": {
+        "name": "git",
+        "description": "Sistema de controlo de versões.",
+        "complete_command_to_use": "git status",
+        "args": {
+            "clone": {
+                "how_to_use": "Clona repositório.",
+                "complete_command_to_use": "git clone https://github.com/user/repo.git"
+            },
+            "init": {
+                "how_to_use": "Inicializa repositório.",
+                "complete_command_to_use": "git init -b main"
+            },
+            "status": {
+                "how_to_use": "Estado.",
+                "complete_command_to_use": "git status -sb"
+            },
+            "add": {
+                "how_to_use": "Staging.",
+                "complete_command_to_use": "git add -A"
+            },
+            "commit": {
+                "how_to_use": "Grava alterações.",
+                "complete_command_to_use": "git commit -am 'mensagem'"
+            },
+            "push": {
+                "how_to_use": "Envia para remoto.",
+                "complete_command_to_use": "git push -u origin main"
+            },
+            "pull": {
+                "how_to_use": "Recebe do remoto.",
+                "complete_command_to_use": "git pull --rebase origin main"
+            },
+            "fetch": {
+                "how_to_use": "Obtém atualizações.",
+                "complete_command_to_use": "git fetch --all --prune"
+            },
+            "merge": {
+                "how_to_use": "Funde.",
+                "complete_command_to_use": "git merge --no-ff feature"
+            },
+            "rebase": {
+                "how_to_use": "Reaplica.",
+                "complete_command_to_use": "git rebase -i HEAD~5"
+            },
+            "checkout": {
+                "how_to_use": "Muda de ramo.",
+                "complete_command_to_use": "git checkout -b novo"
+            },
+            "switch": {
+                "how_to_use": "Muda de ramo.",
+                "complete_command_to_use": "git switch -c novo"
+            },
+            "branch": {
+                "how_to_use": "Ramos.",
+                "complete_command_to_use": "git branch -avv"
+            },
+            "tag": {
+                "how_to_use": "Etiquetas.",
+                "complete_command_to_use": "git tag -a v1.0 -m 'release'"
+            },
+            "log": {
+                "how_to_use": "Histórico.",
+                "complete_command_to_use": "git log --oneline --graph --decorate --all"
+            },
+            "diff": {
+                "how_to_use": "Diferenças.",
+                "complete_command_to_use": "git diff --stat HEAD~1"
+            },
+            "reset": {
+                "how_to_use": "Repõe.",
+                "complete_command_to_use": "git reset --soft HEAD~1"
+            },
+            "revert": {
+                "how_to_use": "Reverte.",
+                "complete_command_to_use": "git revert --no-edit HEAD"
+            },
+            "stash": {
+                "how_to_use": "Guarda alterações.",
+                "complete_command_to_use": "git stash push -u -m 'wip'"
+            },
+            "clean": {
+                "how_to_use": "Remove untracked.",
+                "complete_command_to_use": "git clean -fdx"
+            },
+            "remote": {
+                "how_to_use": "Remotos.",
+                "complete_command_to_use": "git remote set-url origin git@github.com:user/repo.git"
+            },
+            "config": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "git config --global core.editor vim"
+            },
+            "show": {
+                "how_to_use": "Mostra objeto.",
+                "complete_command_to_use": "git show --stat HEAD"
+            },
+            "blame": {
+                "how_to_use": "Autoria por linha.",
+                "complete_command_to_use": "git blame -L 1,20 ficheiro.txt"
+            },
+            "bisect": {
+                "how_to_use": "Procura commit com bug.",
+                "complete_command_to_use": "git bisect run ./teste.sh"
+            },
+            "worktree": {
+                "how_to_use": "Worktrees.",
+                "complete_command_to_use": "git worktree add -b novo ../outro"
+            },
+            "submodule": {
+                "how_to_use": "Submódulos.",
+                "complete_command_to_use": "git submodule foreach 'git pull'"
+            },
+            "cherry-pick": {
+                "how_to_use": "Aplica commit.",
+                "complete_command_to_use": "git cherry-pick -x abc123"
+            },
+            "reflog": {
+                "how_to_use": "Reflog.",
+                "complete_command_to_use": "git reflog --date=iso"
+            },
+            "grep": {
+                "how_to_use": "Pesquisa no histórico.",
+                "complete_command_to_use": "git grep -n 'todo' HEAD"
+            },
+            "archive": {
+                "how_to_use": "Cria arquivo.",
+                "complete_command_to_use": "git archive --format=tar.gz HEAD -o release.tar.gz"
+            },
+            "apply": {
+                "how_to_use": "Aplica patch.",
+                "complete_command_to_use": "git apply --check patch.diff"
+            },
+            "am": {
+                "how_to_use": "Aplica série de patches.",
+                "complete_command_to_use": "git am --3way patches/"
+            },
+            "format-patch": {
+                "how_to_use": "Gera patches.",
+                "complete_command_to_use": "git format-patch -1 HEAD"
+            },
+            "notes": {
+                "how_to_use": "Notas.",
+                "complete_command_to_use": "git notes add -m 'nota' HEAD"
+            },
+            "describe": {
+                "how_to_use": "Descreve commit.",
+                "complete_command_to_use": "git describe --tags --always"
+            },
+            "shortlog": {
+                "how_to_use": "Resumo de commits.",
+                "complete_command_to_use": "git shortlog -sn --all"
+            },
+            "count-objects": {
+                "how_to_use": "Conta objetos.",
+                "complete_command_to_use": "git count-objects -v"
+            },
+            "fsck": {
+                "how_to_use": "Verifica integridade.",
+                "complete_command_to_use": "git fsck --full --no-reflogs"
+            },
+            "gc": {
+                "how_to_use": "Limpeza.",
+                "complete_command_to_use": "git gc --aggressive --prune=now"
+            },
+            "prune": {
+                "how_to_use": "Remove objetos.",
+                "complete_command_to_use": "git prune --expire=now"
+            },
+            "verify-pack": {
+                "how_to_use": "Verifica pack.",
+                "complete_command_to_use": "git verify-pack -v .git/objects/pack/*.idx"
+            },
+            "cat-file": {
+                "how_to_use": "Mostra objeto.",
+                "complete_command_to_use": "git cat-file -p HEAD"
+            },
+            "rev-parse": {
+                "how_to_use": "Resolve ref.",
+                "complete_command_to_use": "git rev-parse --verify HEAD"
+            },
+            "rev-list": {
+                "how_to_use": "Lista commits.",
+                "complete_command_to_use": "git rev-list --count HEAD"
+            },
+            "ls-tree": {
+                "how_to_use": "Lista árvore.",
+                "complete_command_to_use": "git ls-tree -r --name-only HEAD"
+            },
+            "update-index": {
+                "how_to_use": "Atualiza índice.",
+                "complete_command_to_use": "git update-index --assume-unchanged ficheiro"
+            },
+            "write-tree": {
+                "how_to_use": "Escreve árvore.",
+                "complete_command_to_use": "git write-tree"
+            },
+            "commit-tree": {
+                "how_to_use": "Cria commit.",
+                "complete_command_to_use": "git commit-tree <tree> -p <parent> -m msg"
+            },
+            "read-tree": {
+                "how_to_use": "Lê árvore.",
+                "complete_command_to_use": "git read-tree HEAD"
+            },
+            "hash-object": {
+                "how_to_use": "Calcula hash.",
+                "complete_command_to_use": "git hash-object -w ficheiro"
+            },
+            "mktree": {
+                "how_to_use": "Cria árvore.",
+                "complete_command_to_use": "git mktree"
+            },
+            "merge-tree": {
+                "how_to_use": "Simula merge.",
+                "complete_command_to_use": "git merge-tree main feature"
+            },
+            "merge-base": {
+                "how_to_use": "Base comum.",
+                "complete_command_to_use": "git merge-base main feature"
+            },
+            "for-each-ref": {
+                "how_to_use": "Itera refs.",
+                "complete_command_to_use": "git for-each-ref --format='%(refname)'"
+            },
+            "ls-remote": {
+                "how_to_use": "Lista refs remotas.",
+                "complete_command_to_use": "git ls-remote origin"
+            },
+            "show-ref": {
+                "how_to_use": "Mostra refs.",
+                "complete_command_to_use": "git show-ref --heads"
+            },
+            "symbolic-ref": {
+                "how_to_use": "Ref simbólica.",
+                "complete_command_to_use": "git symbolic-ref HEAD"
+            },
+            "name-rev": {
+                "how_to_use": "Nome da revisão.",
+                "complete_command_to_use": "git name-rev --name-only abc123"
+            },
+            "filter-branch": {
+                "how_to_use": "Reescreve histórico.",
+                "complete_command_to_use": "git filter-branch --tree-filter 'rm -f secrets.txt' HEAD"
+            },
+            "filter-repo": {
+                "how_to_use": "Reescreve histórico (moderno).",
+                "complete_command_to_use": "git filter-repo --strip-blobs-bigger-than 1M"
+            },
+            "replace": {
+                "how_to_use": "Substitui objeto.",
+                "complete_command_to_use": "git replace abc123 def456"
+            },
+            "bundle": {
+                "how_to_use": "Cria bundle.",
+                "complete_command_to_use": "git bundle create backup.bundle --all"
+            },
+            "verify-bundle": {
+                "how_to_use": "Verifica bundle.",
+                "complete_command_to_use": "git bundle verify backup.bundle"
+            },
+            "help": {
+                "how_to_use": "Ajuda.",
+                "complete_command_to_use": "git help -a"
+            },
+            "version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "git --version"
+            },
+            "-C": {
+                "how_to_use": "Diretório.",
+                "complete_command_to_use": "git -C /repo status"
+            },
+            "--git-dir": {
+                "how_to_use": "Diretório .git.",
+                "complete_command_to_use": "git --git-dir=/repo/.git log"
+            },
+            "--work-tree": {
+                "how_to_use": "Árvore.",
+                "complete_command_to_use": "git --work-tree=/repo status"
+            },
+            "--namespace": {
+                "how_to_use": "Namespace.",
+                "complete_command_to_use": "git --namespace=meu log"
+            },
+            "--literal-pathspecs": {
+                "how_to_use": "Pathspecs literais.",
+                "complete_command_to_use": "git --literal-pathspecs add 'a*b'"
+            },
+            "--no-pager": {
+                "how_to_use": "Sem paginador.",
+                "complete_command_to_use": "git --no-pager log"
+            },
+            "--exec-path": {
+                "how_to_use": "Caminho de execução.",
+                "complete_command_to_use": "git --exec-path"
+            },
+            "--html-path": {
+                "how_to_use": "Caminho HTML.",
+                "complete_command_to_use": "git --html-path"
+            },
+            "--man-path": {
+                "how_to_use": "Caminho man.",
+                "complete_command_to_use": "git --man-path"
+            },
+            "--info-path": {
+                "how_to_use": "Caminho info.",
+                "complete_command_to_use": "git --info-path"
+            },
+            "--bare": {
+                "how_to_use": "Repositório bare.",
+                "complete_command_to_use": "git --bare init"
+            },
+            "--separate-git-dir": {
+                "how_to_use": "Git dir separado.",
+                "complete_command_to_use": "git init --separate-git-dir=/gitdir"
+            },
+            "-c": {
+                "how_to_use": "Configuração temporária.",
+                "complete_command_to_use": "git -c user.name='Joao' commit -m msg"
+            }
+        }
+    },
+    "docker": {
+        "name": "docker",
+        "description": "Plataforma de contentores.",
+        "complete_command_to_use": "docker run hello-world",
+        "args": {
+            "run": {
+                "how_to_use": "Executa contentor.",
+                "complete_command_to_use": "docker run -d -p 80:80 --name web nginx"
+            },
+            "build": {
+                "how_to_use": "Constrói imagem.",
+                "complete_command_to_use": "docker build -t minha-imagem ."
+            },
+            "ps": {
+                "how_to_use": "Lista contentores.",
+                "complete_command_to_use": "docker ps -a"
+            },
+            "images": {
+                "how_to_use": "Lista imagens.",
+                "complete_command_to_use": "docker images -a"
+            },
+            "pull": {
+                "how_to_use": "Descarrega imagem.",
+                "complete_command_to_use": "docker pull ubuntu:22.04"
+            },
+            "push": {
+                "how_to_use": "Envia imagem.",
+                "complete_command_to_use": "docker push user/imagem:tag"
+            },
+            "exec": {
+                "how_to_use": "Executa em contentor.",
+                "complete_command_to_use": "docker exec -it web bash"
+            },
+            "stop": {
+                "how_to_use": "Para contentor.",
+                "complete_command_to_use": "docker stop web"
+            },
+            "start": {
+                "how_to_use": "Inicia contentor.",
+                "complete_command_to_use": "docker start web"
+            },
+            "restart": {
+                "how_to_use": "Reinicia.",
+                "complete_command_to_use": "docker restart web"
+            },
+            "kill": {
+                "how_to_use": "Mata contentor.",
+                "complete_command_to_use": "docker kill web"
+            },
+            "rm": {
+                "how_to_use": "Remove contentor.",
+                "complete_command_to_use": "docker rm -f web"
+            },
+            "rmi": {
+                "how_to_use": "Remove imagem.",
+                "complete_command_to_use": "docker rmi -f imagem"
+            },
+            "logs": {
+                "how_to_use": "Logs.",
+                "complete_command_to_use": "docker logs -f --tail 100 web"
+            },
+            "inspect": {
+                "how_to_use": "Inspeciona objeto.",
+                "complete_command_to_use": "docker inspect web"
+            },
+            "stats": {
+                "how_to_use": "Estatísticas.",
+                "complete_command_to_use": "docker stats --no-stream"
+            },
+            "top": {
+                "how_to_use": "Processos do contentor.",
+                "complete_command_to_use": "docker top web"
+            },
+            "attach": {
+                "how_to_use": "Anexa.",
+                "complete_command_to_use": "docker attach web"
+            },
+            "cp": {
+                "how_to_use": "Copia ficheiros.",
+                "complete_command_to_use": "docker cp web:/etc/hosts ./hosts"
+            },
+            "diff": {
+                "how_to_use": "Diferenças no filesystem.",
+                "complete_command_to_use": "docker diff web"
+            },
+            "commit": {
+                "how_to_use": "Cria imagem a partir de contentor.",
+                "complete_command_to_use": "docker commit web minha-imagem:v1"
+            },
+            "export": {
+                "how_to_use": "Exporta contentor.",
+                "complete_command_to_use": "docker export web > web.tar"
+            },
+            "import": {
+                "how_to_use": "Importa.",
+                "complete_command_to_use": "docker import web.tar minha-imagem"
+            },
+            "save": {
+                "how_to_use": "Guarda imagem.",
+                "complete_command_to_use": "docker save imagem > imagem.tar"
+            },
+            "load": {
+                "how_to_use": "Carrega imagem.",
+                "complete_command_to_use": "docker load < imagem.tar"
+            },
+            "tag": {
+                "how_to_use": "Etiqueta imagem.",
+                "complete_command_to_use": "docker tag imagem user/imagem:v1"
+            },
+            "history": {
+                "how_to_use": "Histórico da imagem.",
+                "complete_command_to_use": "docker history imagem"
+            },
+            "port": {
+                "how_to_use": "Mostra portas.",
+                "complete_command_to_use": "docker port web"
+            },
+            "wait": {
+                "how_to_use": "Espera parar.",
+                "complete_command_to_use": "docker wait web"
+            },
+            "pause": {
+                "how_to_use": "Pausa contentor.",
+                "complete_command_to_use": "docker pause web"
+            },
+            "unpause": {
+                "how_to_use": "Continua.",
+                "complete_command_to_use": "docker unpause web"
+            },
+            "rename": {
+                "how_to_use": "Renomeia.",
+                "complete_command_to_use": "docker rename web novo-web"
+            },
+            "update": {
+                "how_to_use": "Atualiza recursos.",
+                "complete_command_to_use": "docker update --memory 512m web"
+            },
+            "prune": {
+                "how_to_use": "Remove recursos não usados.",
+                "complete_command_to_use": "docker system prune -a --volumes"
+            },
+            "system": {
+                "how_to_use": "Gestão do sistema.",
+                "complete_command_to_use": "docker system df"
+            },
+            "network": {
+                "how_to_use": "Redes.",
+                "complete_command_to_use": "docker network ls"
+            },
+            "volume": {
+                "how_to_use": "Volumes.",
+                "complete_command_to_use": "docker volume ls"
+            },
+            "compose": {
+                "how_to_use": "Docker Compose.",
+                "complete_command_to_use": "docker compose up -d"
+            },
+            "swarm": {
+                "how_to_use": "Swarm.",
+                "complete_command_to_use": "docker swarm init"
+            },
+            "service": {
+                "how_to_use": "Serviços.",
+                "complete_command_to_use": "docker service ls"
+            },
+            "stack": {
+                "how_to_use": "Stacks.",
+                "complete_command_to_use": "docker stack deploy -c compose.yml meu"
+            },
+            "secret": {
+                "how_to_use": "Segredos.",
+                "complete_command_to_use": "docker secret create meu segredo.txt"
+            },
+            "config": {
+                "how_to_use": "Configurações.",
+                "complete_command_to_use": "docker config create minha config.txt"
+            },
+            "login": {
+                "how_to_use": "Autentica registry.",
+                "complete_command_to_use": "docker login"
+            },
+            "logout": {
+                "how_to_use": "Sai do registry.",
+                "complete_command_to_use": "docker logout"
+            },
+            "search": {
+                "how_to_use": "Pesquisa imagens.",
+                "complete_command_to_use": "docker search nginx"
+            },
+            "info": {
+                "how_to_use": "Info do Docker.",
+                "complete_command_to_use": "docker info"
+            },
+            "version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "docker version"
+            },
+            "-d": {
+                "how_to_use": "Detached.",
+                "complete_command_to_use": "docker run -d nginx"
+            },
+            "-it": {
+                "how_to_use": "Interativo + TTY.",
+                "complete_command_to_use": "docker run -it ubuntu bash"
+            },
+            "-p": {
+                "how_to_use": "Portas.",
+                "complete_command_to_use": "docker run -p 8080:80 nginx"
+            },
+            "-P": {
+                "how_to_use": "Publica todas.",
+                "complete_command_to_use": "docker run -P nginx"
+            },
+            "-v": {
+                "how_to_use": "Volume.",
+                "complete_command_to_use": "docker run -v /host:/container nginx"
+            },
+            "--name": {
+                "how_to_use": "Nome.",
+                "complete_command_to_use": "docker run --name web nginx"
+            },
+            "--rm": {
+                "how_to_use": "Remove ao sair.",
+                "complete_command_to_use": "docker run --rm alpine echo ola"
+            },
+            "--env": {
+                "how_to_use": "Variáveis.",
+                "complete_command_to_use": "docker run -e VAR=valor nginx"
+            },
+            "-e": {
+                "how_to_use": "Variável.",
+                "complete_command_to_use": "docker run -e DEBUG=1 nginx"
+            },
+            "--network": {
+                "how_to_use": "Rede.",
+                "complete_command_to_use": "docker run --network host nginx"
+            },
+            "--restart": {
+                "how_to_use": "Política de restart.",
+                "complete_command_to_use": "docker run --restart unless-stopped nginx"
+            },
+            "--memory": {
+                "how_to_use": "Limite de memória.",
+                "complete_command_to_use": "docker run --memory 512m nginx"
+            },
+            "--cpus": {
+                "how_to_use": "Limite de CPU.",
+                "complete_command_to_use": "docker run --cpus 1.5 nginx"
+            },
+            "--user": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "docker run -u 1000:1000 nginx"
+            },
+            "--entrypoint": {
+                "how_to_use": "Entry point.",
+                "complete_command_to_use": "docker run --entrypoint /bin/sh nginx"
+            },
+            "--workdir": {
+                "how_to_use": "Diretório de trabalho.",
+                "complete_command_to_use": "docker run -w /app node npm start"
+            },
+            "--privileged": {
+                "how_to_use": "Privilegiado.",
+                "complete_command_to_use": "docker run --privileged imagem"
+            },
+            "--cap-add": {
+                "how_to_use": "Adiciona capability.",
+                "complete_command_to_use": "docker run --cap-add NET_ADMIN imagem"
+            },
+            "--device": {
+                "how_to_use": "Dispositivo.",
+                "complete_command_to_use": "docker run --device /dev/sda imagem"
+            },
+            "--dns": {
+                "how_to_use": "DNS.",
+                "complete_command_to_use": "docker run --dns 8.8.8.8 imagem"
+            },
+            "--hostname": {
+                "how_to_use": "Hostname.",
+                "complete_command_to_use": "docker run --hostname web nginx"
+            },
+            "--label": {
+                "how_to_use": "Etiqueta.",
+                "complete_command_to_use": "docker run -l ambiente=prod nginx"
+            },
+            "--link": {
+                "how_to_use": "Ligação legada.",
+                "complete_command_to_use": "docker run --link db:db app"
+            },
+            "--volumes-from": {
+                "how_to_use": "Volumes de outro.",
+                "complete_command_to_use": "docker run --volumes-from db app"
+            },
+            "--expose": {
+                "how_to_use": "Expõe porta.",
+                "complete_command_to_use": "docker run --expose 8080 app"
+            },
+            "--add-host": {
+                "how_to_use": "Host extra.",
+                "complete_command_to_use": "docker run --add-host host:1.2.3.4 app"
+            },
+            "--log-driver": {
+                "how_to_use": "Driver de log.",
+                "complete_command_to_use": "docker run --log-driver json-file app"
+            },
+            "--health-cmd": {
+                "how_to_use": "Comando de healthcheck.",
+                "complete_command_to_use": "docker run --health-cmd 'curl -f localhost' app"
+            },
+            "--health-interval": {
+                "how_to_use": "Intervalo health.",
+                "complete_command_to_use": "docker run --health-interval 30s app"
+            },
+            "--pull": {
+                "how_to_use": "Política de pull.",
+                "complete_command_to_use": "docker run --pull always nginx"
+            },
+            "--platform": {
+                "how_to_use": "Plataforma.",
+                "complete_command_to_use": "docker build --platform linux/amd64 -t img ."
+            },
+            "--no-cache": {
+                "how_to_use": "Sem cache.",
+                "complete_command_to_use": "docker build --no-cache -t img ."
+            },
+            "--target": {
+                "how_to_use": "Alvo do build.",
+                "complete_command_to_use": "docker build --target builder -t img ."
+            },
+            "--build-arg": {
+                "how_to_use": "Argumento de build.",
+                "complete_command_to_use": "docker build --build-arg VERSION=1 -t img ."
+            },
+            "--file": {
+                "how_to_use": "Dockerfile.",
+                "complete_command_to_use": "docker build -f Dockerfile.prod -t img ."
+            },
+            "--tag": {
+                "how_to_use": "Tag.",
+                "complete_command_to_use": "docker build -t img:latest ."
+            },
+            "--squash": {
+                "how_to_use": "Squash layers.",
+                "complete_command_to_use": "docker build --squash -t img ."
+            },
+            "--progress": {
+                "how_to_use": "Progresso.",
+                "complete_command_to_use": "docker build --progress plain -t img ."
+            }
+        }
+    },
+    "kubectl": {
+        "name": "kubectl",
+        "description": "Cliente Kubernetes.",
+        "complete_command_to_use": "kubectl get pods",
+        "args": {
+            "get": {
+                "how_to_use": "Obtém recursos.",
+                "complete_command_to_use": "kubectl get pods -o wide"
+            },
+            "describe": {
+                "how_to_use": "Detalhes.",
+                "complete_command_to_use": "kubectl describe pod meu-pod"
+            },
+            "apply": {
+                "how_to_use": "Aplica configuração.",
+                "complete_command_to_use": "kubectl apply -f deployment.yaml"
+            },
+            "delete": {
+                "how_to_use": "Elimina.",
+                "complete_command_to_use": "kubectl delete -f deployment.yaml"
+            },
+            "logs": {
+                "how_to_use": "Logs.",
+                "complete_command_to_use": "kubectl logs -f meu-pod"
+            },
+            "exec": {
+                "how_to_use": "Executa em contentor.",
+                "complete_command_to_use": "kubectl exec -it meu-pod -- bash"
+            },
+            "scale": {
+                "how_to_use": "Escala.",
+                "complete_command_to_use": "kubectl scale deploy minha-app --replicas=3"
+            },
+            "create": {
+                "how_to_use": "Cria.",
+                "complete_command_to_use": "kubectl create deployment nginx --image=nginx"
+            },
+            "edit": {
+                "how_to_use": "Edita.",
+                "complete_command_to_use": "kubectl edit deployment nginx"
+            },
+            "patch": {
+                "how_to_use": "Aplica patch.",
+                "complete_command_to_use": "kubectl patch deploy nginx -p '{\"spec\":{\"replicas\":2}}'"
+            },
+            "replace": {
+                "how_to_use": "Substitui.",
+                "complete_command_to_use": "kubectl replace -f deployment.yaml"
+            },
+            "expose": {
+                "how_to_use": "Expõe serviço.",
+                "complete_command_to_use": "kubectl expose pod nginx --port=80 --type=NodePort"
+            },
+            "run": {
+                "how_to_use": "Executa imagem.",
+                "complete_command_to_use": "kubectl run nginx --image=nginx"
+            },
+            "cp": {
+                "how_to_use": "Copia ficheiros.",
+                "complete_command_to_use": "kubectl cp meu-pod:/tmp/f ./f"
+            },
+            "port-forward": {
+                "how_to_use": "Encaminha porta.",
+                "complete_command_to_use": "kubectl port-forward pod/nginx 8080:80"
+            },
+            "top": {
+                "how_to_use": "Uso de recursos.",
+                "complete_command_to_use": "kubectl top pods"
+            },
+            "diff": {
+                "how_to_use": "Diferenças.",
+                "complete_command_to_use": "kubectl diff -f deployment.yaml"
+            },
+            "wait": {
+                "how_to_use": "Espera condição.",
+                "complete_command_to_use": "kubectl wait --for=condition=Ready pod/meu-pod"
+            },
+            "rollout": {
+                "how_to_use": "Gestão de rollout.",
+                "complete_command_to_use": "kubectl rollout undo deployment/nginx"
+            },
+            "autoscale": {
+                "how_to_use": "Autoscaling.",
+                "complete_command_to_use": "kubectl autoscale deployment nginx --min=2 --max=10"
+            },
+            "label": {
+                "how_to_use": "Etiquetas.",
+                "complete_command_to_use": "kubectl label pod nginx app=web"
+            },
+            "annotate": {
+                "how_to_use": "Anotações.",
+                "complete_command_to_use": "kubectl annotate pod nginx descricao='teste'"
+            },
+            "taint": {
+                "how_to_use": "Taints.",
+                "complete_command_to_use": "kubectl taint nodes node1 chave=valor:NoSchedule"
+            },
+            "cordon": {
+                "how_to_use": "Cordona nó.",
+                "complete_command_to_use": "kubectl cordon node1"
+            },
+            "uncordon": {
+                "how_to_use": "Descordona.",
+                "complete_command_to_use": "kubectl uncordon node1"
+            },
+            "drain": {
+                "how_to_use": "Drena nó.",
+                "complete_command_to_use": "kubectl drain node1 --ignore-daemonsets"
+            },
+            "certificate": {
+                "how_to_use": "Certificados.",
+                "complete_command_to_use": "kubectl certificate approve meu-csr"
+            },
+            "cluster-info": {
+                "how_to_use": "Info do cluster.",
+                "complete_command_to_use": "kubectl cluster-info"
+            },
+            "config": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "kubectl config view"
+            },
+            "api-resources": {
+                "how_to_use": "Recursos da API.",
+                "complete_command_to_use": "kubectl api-resources"
+            },
+            "api-versions": {
+                "how_to_use": "Versões da API.",
+                "complete_command_to_use": "kubectl api-versions"
+            },
+            "explain": {
+                "how_to_use": "Explica recurso.",
+                "complete_command_to_use": "kubectl explain pod.spec"
+            },
+            "auth": {
+                "how_to_use": "Autenticação.",
+                "complete_command_to_use": "kubectl auth can-i create pods"
+            },
+            "version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "kubectl version"
+            },
+            "help": {
+                "how_to_use": "Ajuda.",
+                "complete_command_to_use": "kubectl help"
+            },
+            "-n": {
+                "how_to_use": "Namespace.",
+                "complete_command_to_use": "kubectl get pods -n default"
+            },
+            "--namespace": {
+                "how_to_use": "Namespace.",
+                "complete_command_to_use": "kubectl get pods --namespace kube-system"
+            },
+            "-A": {
+                "how_to_use": "Todos os namespaces.",
+                "complete_command_to_use": "kubectl get pods -A"
+            },
+            "--all-namespaces": {
+                "how_to_use": "Todos.",
+                "complete_command_to_use": "kubectl get pods --all-namespaces"
+            },
+            "-o": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "kubectl get pods -o json"
+            },
+            "--output": {
+                "how_to_use": "Saída.",
+                "complete_command_to_use": "kubectl get pods --output yaml"
+            },
+            "-l": {
+                "how_to_use": "Seletor.",
+                "complete_command_to_use": "kubectl get pods -l app=web"
+            },
+            "--selector": {
+                "how_to_use": "Seletor.",
+                "complete_command_to_use": "kubectl get pods --selector app=web"
+            },
+            "-f": {
+                "how_to_use": "Ficheiro.",
+                "complete_command_to_use": "kubectl apply -f recurso.yaml"
+            },
+            "-k": {
+                "how_to_use": "Kustomize.",
+                "complete_command_to_use": "kubectl apply -k ./overlay"
+            },
+            "--dry-run": {
+                "how_to_use": "Simulação.",
+                "complete_command_to_use": "kubectl apply -f f.yaml --dry-run=client"
+            },
+            "--force": {
+                "how_to_use": "Força.",
+                "complete_command_to_use": "kubectl delete pod meu --force --grace-period=0"
+            },
+            "--grace-period": {
+                "how_to_use": "Período de graça.",
+                "complete_command_to_use": "kubectl delete pod meu --grace-period=0"
+            },
+            "--wait": {
+                "how_to_use": "Espera.",
+                "complete_command_to_use": "kubectl delete pod meu --wait=true"
+            },
+            "--timeout": {
+                "how_to_use": "Timeout.",
+                "complete_command_to_use": "kubectl wait --timeout=60s --for=condition=Ready pod/meu"
+            },
+            "--context": {
+                "how_to_use": "Contexto.",
+                "complete_command_to_use": "kubectl --context=prod get pods"
+            },
+            "--user": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "kubectl --user=admin get pods"
+            },
+            "--cluster": {
+                "how_to_use": "Cluster.",
+                "complete_command_to_use": "kubectl --cluster=prod get pods"
+            },
+            "--kubeconfig": {
+                "how_to_use": "Ficheiro kubeconfig.",
+                "complete_command_to_use": "kubectl --kubeconfig=config get pods"
+            },
+            "--server": {
+                "how_to_use": "Servidor.",
+                "complete_command_to_use": "kubectl --server=https://api:6443 get pods"
+            },
+            "--insecure-skip-tls-verify": {
+                "how_to_use": "Sem TLS verify.",
+                "complete_command_to_use": "kubectl --insecure-skip-tls-verify get pods"
+            },
+            "--token": {
+                "how_to_use": "Token.",
+                "complete_command_to_use": "kubectl --token=abc get pods"
+            },
+            "--as": {
+                "how_to_use": "Impersonate.",
+                "complete_command_to_use": "kubectl --as=admin get pods"
+            },
+            "--as-group": {
+                "how_to_use": "Grupo.",
+                "complete_command_to_use": "kubectl --as-group=system:masters get pods"
+            },
+            "--request-timeout": {
+                "how_to_use": "Timeout de pedido.",
+                "complete_command_to_use": "kubectl --request-timeout=30s get pods"
+            },
+            "--v": {
+                "how_to_use": "Verbose.",
+                "complete_command_to_use": "kubectl get pods --v=5"
+            },
+            "--log-http": {
+                "how_to_use": "Log HTTP.",
+                "complete_command_to_use": "kubectl get pods --v=8"
+            }
+        }
+    },
+    "terraform": {
+        "name": "terraform",
+        "description": "Infraestrutura como código.",
+        "complete_command_to_use": "terraform init",
+        "args": {
+            "init": {
+                "how_to_use": "Inicializa.",
+                "complete_command_to_use": "terraform init -upgrade"
+            },
+            "plan": {
+                "how_to_use": "Plano.",
+                "complete_command_to_use": "terraform plan -out=plano.tfplan"
+            },
+            "apply": {
+                "how_to_use": "Aplica.",
+                "complete_command_to_use": "terraform apply -auto-approve"
+            },
+            "destroy": {
+                "how_to_use": "Destrói.",
+                "complete_command_to_use": "terraform destroy -auto-approve"
+            },
+            "validate": {
+                "how_to_use": "Valida.",
+                "complete_command_to_use": "terraform validate"
+            },
+            "fmt": {
+                "how_to_use": "Formata.",
+                "complete_command_to_use": "terraform fmt -recursive"
+            },
+            "show": {
+                "how_to_use": "Mostra plano/state.",
+                "complete_command_to_use": "terraform show plano.tfplan"
+            },
+            "state": {
+                "how_to_use": "Gere state.",
+                "complete_command_to_use": "terraform state list"
+            },
+            "output": {
+                "how_to_use": "Outputs.",
+                "complete_command_to_use": "terraform output -json"
+            },
+            "refresh": {
+                "how_to_use": "Atualiza state.",
+                "complete_command_to_use": "terraform refresh"
+            },
+            "import": {
+                "how_to_use": "Importa recurso.",
+                "complete_command_to_use": "terraform import aws_instance.web i-123"
+            },
+            "taint": {
+                "how_to_use": "Marca para recriar.",
+                "complete_command_to_use": "terraform taint aws_instance.web"
+            },
+            "untaint": {
+                "how_to_use": "Desmarca.",
+                "complete_command_to_use": "terraform untaint aws_instance.web"
+            },
+            "console": {
+                "how_to_use": "Consola interativa.",
+                "complete_command_to_use": "terraform console"
+            },
+            "graph": {
+                "how_to_use": "Grafo de dependências.",
+                "complete_command_to_use": "terraform graph | dot -Tpng > graph.png"
+            },
+            "providers": {
+                "how_to_use": "Providers.",
+                "complete_command_to_use": "terraform providers"
+            },
+            "version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "terraform version"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "terraform test"
+            },
+            "login": {
+                "how_to_use": "Login no registry.",
+                "complete_command_to_use": "terraform login"
+            },
+            "logout": {
+                "how_to_use": "Logout.",
+                "complete_command_to_use": "terraform logout"
+            },
+            "force-unlock": {
+                "how_to_use": "Desbloqueia state.",
+                "complete_command_to_use": "terraform force-unlock LOCK_ID"
+            },
+            "-var": {
+                "how_to_use": "Variável.",
+                "complete_command_to_use": "terraform apply -var 'regiao=us-east-1'"
+            },
+            "-var-file": {
+                "how_to_use": "Ficheiro de variáveis.",
+                "complete_command_to_use": "terraform apply -var-file=prod.tfvars"
+            },
+            "-auto-approve": {
+                "how_to_use": "Sem confirmação.",
+                "complete_command_to_use": "terraform apply -auto-approve"
+            },
+            "-target": {
+                "how_to_use": "Recurso específico.",
+                "complete_command_to_use": "terraform apply -target=aws_instance.web"
+            },
+            "-replace": {
+                "how_to_use": "Substitui recurso.",
+                "complete_command_to_use": "terraform apply -replace='aws_instance.web'"
+            },
+            "-refresh": {
+                "how_to_use": "Refresh.",
+                "complete_command_to_use": "terraform plan -refresh=false"
+            },
+            "-lock": {
+                "how_to_use": "Lock do state.",
+                "complete_command_to_use": "terraform apply -lock=false"
+            },
+            "-lock-timeout": {
+                "how_to_use": "Timeout do lock.",
+                "complete_command_to_use": "terraform apply -lock-timeout=2m"
+            },
+            "-parallelism": {
+                "how_to_use": "Paralelismo.",
+                "complete_command_to_use": "terraform apply -parallelism=10"
+            },
+            "-state": {
+                "how_to_use": "Ficheiro de state.",
+                "complete_command_to_use": "terraform state list -state=terraform.tfstate"
+            },
+            "-backend": {
+                "how_to_use": "Backend.",
+                "complete_command_to_use": "terraform init -backend=true"
+            },
+            "-backend-config": {
+                "how_to_use": "Config do backend.",
+                "complete_command_to_use": "terraform init -backend-config=backend.hcl"
+            },
+            "-migrate-state": {
+                "how_to_use": "Migra state.",
+                "complete_command_to_use": "terraform init -migrate-state"
+            },
+            "-reconfigure": {
+                "how_to_use": "Reconfigura backend.",
+                "complete_command_to_use": "terraform init -reconfigure"
+            },
+            "-upgrade": {
+                "how_to_use": "Atualiza providers.",
+                "complete_command_to_use": "terraform init -upgrade"
+            },
+            "-chdir": {
+                "how_to_use": "Diretório.",
+                "complete_command_to_use": "terraform -chdir=ambiente plan"
+            },
+            "-no-color": {
+                "how_to_use": "Sem cores.",
+                "complete_command_to_use": "terraform plan -no-color"
+            },
+            "-compact-warnings": {
+                "how_to_use": "Avisos compactos.",
+                "complete_command_to_use": "terraform plan -compact-warnings"
+            },
+            "-detailed-exitcode": {
+                "how_to_use": "Exit codes detalhados.",
+                "complete_command_to_use": "terraform plan -detailed-exitcode"
+            }
+        }
+    },
+    "ansible": {
+        "name": "ansible",
+        "description": "Automação e gestão de configuração.",
+        "complete_command_to_use": "ansible all -m ping",
+        "args": {
+            "all": {
+                "how_to_use": "Todos os hosts.",
+                "complete_command_to_use": "ansible all -m ping"
+            },
+            "-m": {
+                "how_to_use": "Módulo.",
+                "complete_command_to_use": "ansible all -m command -a 'uptime'"
+            },
+            "-a": {
+                "how_to_use": "Argumentos do módulo.",
+                "complete_command_to_use": "ansible all -m shell -a 'df -h'"
+            },
+            "-i": {
+                "how_to_use": "Inventário.",
+                "complete_command_to_use": "ansible all -i hosts.ini -m ping"
+            },
+            "-u": {
+                "how_to_use": "Utilizador remoto.",
+                "complete_command_to_use": "ansible all -u root -m ping"
+            },
+            "-b": {
+                "how_to_use": "Become (sudo).",
+                "complete_command_to_use": "ansible all -b -m ping"
+            },
+            "--become": {
+                "how_to_use": "Become.",
+                "complete_command_to_use": "ansible all --become -m ping"
+            },
+            "--become-user": {
+                "how_to_use": "Utilizador become.",
+                "complete_command_to_use": "ansible all -b --become-user=root -m ping"
+            },
+            "--ask-become-pass": {
+                "how_to_use": "Pede senha sudo.",
+                "complete_command_to_use": "ansible all -b --ask-become-pass -m ping"
+            },
+            "--ask-pass": {
+                "how_to_use": "Pede senha SSH.",
+                "complete_command_to_use": "ansible all --ask-pass -m ping"
+            },
+            "--private-key": {
+                "how_to_use": "Chave SSH.",
+                "complete_command_to_use": "ansible all --private-key=~/.ssh/id_rsa -m ping"
+            },
+            "-k": {
+                "how_to_use": "Pede senha.",
+                "complete_command_to_use": "ansible all -k -m ping"
+            },
+            "-K": {
+                "how_to_use": "Pede senha sudo.",
+                "complete_command_to_use": "ansible all -b -K -m ping"
+            },
+            "-f": {
+                "how_to_use": "Forks.",
+                "complete_command_to_use": "ansible all -f 10 -m ping"
+            },
+            "--timeout": {
+                "how_to_use": "Timeout.",
+                "complete_command_to_use": "ansible all --timeout=10 -m ping"
+            },
+            "--poll": {
+                "how_to_use": "Poll interval.",
+                "complete_command_to_use": "ansible all --poll=5 -m ping"
+            },
+            "-v": {
+                "how_to_use": "Verbose.",
+                "complete_command_to_use": "ansible all -vvv -m ping"
+            },
+            "-e": {
+                "how_to_use": "Extra vars.",
+                "complete_command_to_use": "ansible all -e 'var=valor' -m ping"
+            },
+            "--limit": {
+                "how_to_use": "Limite.",
+                "complete_command_to_use": "ansible all --limit 'grupo[0]' -m ping"
+            },
+            "--list-hosts": {
+                "how_to_use": "Lista hosts.",
+                "complete_command_to_use": "ansible all --list-hosts"
+            },
+            "--syntax-check": {
+                "how_to_use": "Verifica sintaxe.",
+                "complete_command_to_use": "ansible-playbook site.yml --syntax-check"
+            },
+            "--check": {
+                "how_to_use": "Dry run.",
+                "complete_command_to_use": "ansible-playbook site.yml --check"
+            },
+            "--diff": {
+                "how_to_use": "Mostra diferenças.",
+                "complete_command_to_use": "ansible-playbook site.yml --check --diff"
+            },
+            "--start-at-task": {
+                "how_to_use": "Começa em tarefa.",
+                "complete_command_to_use": "ansible-playbook site.yml --start-at-task='Instalar nginx'"
+            },
+            "--step": {
+                "how_to_use": "Passo a passo.",
+                "complete_command_to_use": "ansible-playbook site.yml --step"
+            },
+            "--tags": {
+                "how_to_use": "Tags.",
+                "complete_command_to_use": "ansible-playbook site.yml --tags=install"
+            },
+            "--skip-tags": {
+                "how_to_use": "Ignora tags.",
+                "complete_command_to_use": "ansible-playbook site.yml --skip-tags=debug"
+            },
+            "--list-tasks": {
+                "how_to_use": "Lista tarefas.",
+                "complete_command_to_use": "ansible-playbook site.yml --list-tasks"
+            },
+            "--list-tags": {
+                "how_to_use": "Lista tags.",
+                "complete_command_to_use": "ansible-playbook site.yml --list-tags"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "ansible --version"
+            }
+        }
+    },
+    "python3": {
+        "name": "python3",
+        "description": "Interpretador Python 3.",
+        "complete_command_to_use": "python3 script.py",
+        "args": {
+            "-m": {
+                "how_to_use": "Executa um módulo como script.",
+                "complete_command_to_use": "python3 -m venv venv"
+            },
+            "-c": {
+                "how_to_use": "Executa comandos passados como string.",
+                "complete_command_to_use": "python3 -c \"print('Olá')\""
+            },
+            "-O": {
+                "how_to_use": "Ativa otimizações básicas.",
+                "complete_command_to_use": "python3 -O script.py"
+            }
+        }
+    },
+    "pip": {
+        "name": "pip",
+        "description": "Gestor de pacotes Python.",
+        "complete_command_to_use": "pip install requests",
+        "args": {
+            "install": {
+                "how_to_use": "Instala.",
+                "complete_command_to_use": "pip install requests"
+            },
+            "uninstall": {
+                "how_to_use": "Desinstala.",
+                "complete_command_to_use": "pip uninstall requests -y"
+            },
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "pip list"
+            },
+            "freeze": {
+                "how_to_use": "Requisitos.",
+                "complete_command_to_use": "pip freeze > requirements.txt"
+            },
+            "show": {
+                "how_to_use": "Mostra.",
+                "complete_command_to_use": "pip show requests"
+            },
+            "search": {
+                "how_to_use": "Pesquisa.",
+                "complete_command_to_use": "pip search flask"
+            },
+            "check": {
+                "how_to_use": "Verifica dependências.",
+                "complete_command_to_use": "pip check"
+            },
+            "download": {
+                "how_to_use": "Descarrega.",
+                "complete_command_to_use": "pip download requests"
+            },
+            "wheel": {
+                "how_to_use": "Constrói wheel.",
+                "complete_command_to_use": "pip wheel ."
+            },
+            "index": {
+                "how_to_use": "Índice.",
+                "complete_command_to_use": "pip index versions flask"
+            },
+            "cache": {
+                "how_to_use": "Cache.",
+                "complete_command_to_use": "pip cache purge"
+            },
+            "config": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "pip config list"
+            },
+            "debug": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "pip debug"
+            },
+            "help": {
+                "how_to_use": "Ajuda.",
+                "complete_command_to_use": "pip help install"
+            },
+            "-r": {
+                "how_to_use": "Requirements.",
+                "complete_command_to_use": "pip install -r requirements.txt"
+            },
+            "-U": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "pip install -U requests"
+            },
+            "--upgrade": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "pip install --upgrade pip"
+            },
+            "--target": {
+                "how_to_use": "Destino.",
+                "complete_command_to_use": "pip install --target ./lib requests"
+            },
+            "--user": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "pip install --user requests"
+            },
+            "--no-deps": {
+                "how_to_use": "Sem deps.",
+                "complete_command_to_use": "pip download --no-deps requests"
+            },
+            "--no-cache-dir": {
+                "how_to_use": "Sem cache.",
+                "complete_command_to_use": "pip install --no-cache-dir requests"
+            },
+            "--force-reinstall": {
+                "how_to_use": "Força.",
+                "complete_command_to_use": "pip install --force-reinstall requests"
+            },
+            "--pre": {
+                "how_to_use": "Pré-lançamento.",
+                "complete_command_to_use": "pip install --pre flask"
+            },
+            "--index-url": {
+                "how_to_use": "Índice.",
+                "complete_command_to_use": "pip install --index-url https://pypi.org/simple requests"
+            },
+            "--extra-index-url": {
+                "how_to_use": "Índice extra.",
+                "complete_command_to_use": "pip install --extra-index-url URL requests"
+            },
+            "--trusted-host": {
+                "how_to_use": "Host confiável.",
+                "complete_command_to_use": "pip install --trusted-host pypi.org requests"
+            },
+            "--proxy": {
+                "how_to_use": "Proxy.",
+                "complete_command_to_use": "pip install --proxy http://proxy:8080 requests"
+            },
+            "--timeout": {
+                "how_to_use": "Timeout.",
+                "complete_command_to_use": "pip install --timeout 60 requests"
+            },
+            "--retries": {
+                "how_to_use": "Tentativas.",
+                "complete_command_to_use": "pip install --retries 5 requests"
+            },
+            "--dry-run": {
+                "how_to_use": "Simulação.",
+                "complete_command_to_use": "pip install --dry-run requests"
+            },
+            "--report": {
+                "how_to_use": "Relatório.",
+                "complete_command_to_use": "pip install --report=report.json requests"
+            },
+            "--require-hashes": {
+                "how_to_use": "Hashes.",
+                "complete_command_to_use": "pip install --require-hashes -r req.txt"
+            },
+            "--only-binary": {
+                "how_to_use": "Apenas binário.",
+                "complete_command_to_use": "pip install --only-binary=:all: requests"
+            },
+            "--no-binary": {
+                "how_to_use": "Sem binário.",
+                "complete_command_to_use": "pip install --no-binary=:all: requests"
+            },
+            "--prefer-binary": {
+                "how_to_use": "Prefere binário.",
+                "complete_command_to_use": "pip install --prefer-binary requests"
+            },
+            "--use-feature": {
+                "how_to_use": "Funcionalidade.",
+                "complete_command_to_use": "pip install --use-feature=2020-resolver requests"
+            },
+            "--exists-action": {
+                "how_to_use": "Ação existente.",
+                "complete_command_to_use": "pip install --exists-action=w requests"
+            },
+            "--src": {
+                "how_to_use": "Diretório source.",
+                "complete_command_to_use": "pip install --src=/src -e git+URL#egg=pacote"
+            },
+            "--editable": {
+                "how_to_use": "Editável.",
+                "complete_command_to_use": "pip install -e ."
+            },
+            "-e": {
+                "how_to_use": "Editável.",
+                "complete_command_to_use": "pip install -e ."
+            },
+            "--global-option": {
+                "how_to_use": "Opção global.",
+                "complete_command_to_use": "pip install --global-option='--verbose' pacote"
+            },
+            "--install-option": {
+                "how_to_use": "Opção de instalação.",
+                "complete_command_to_use": "pip install --install-option='--prefix=/usr' pacote"
+            },
+            "--root": {
+                "how_to_use": "Raiz.",
+                "complete_command_to_use": "pip install --root=/tmp/root requests"
+            },
+            "--prefix": {
+                "how_to_use": "Prefixo.",
+                "complete_command_to_use": "pip install --prefix=/usr/local requests"
+            },
+            "--platform": {
+                "how_to_use": "Plataforma.",
+                "complete_command_to_use": "pip download --platform linux_x86_64 requests"
+            },
+            "--python-version": {
+                "how_to_use": "Versão Python.",
+                "complete_command_to_use": "pip download --python-version 38 requests"
+            },
+            "--implementation": {
+                "how_to_use": "Implementação.",
+                "complete_command_to_use": "pip download --implementation cp requests"
+            },
+            "--abi": {
+                "how_to_use": "ABI.",
+                "complete_command_to_use": "pip download --abi cp38 requests"
+            },
+            "--dest": {
+                "how_to_use": "Destino.",
+                "complete_command_to_use": "pip download --dest ./downloads requests"
+            },
+            "--find-links": {
+                "how_to_use": "Links.",
+                "complete_command_to_use": "pip install --find-links ./wheels requests"
+            },
+            "--no-index": {
+                "how_to_use": "Sem índice.",
+                "complete_command_to_use": "pip install --no-index --find-links ./wheels requests"
+            },
+            "--allow-external": {
+                "how_to_use": "Externos.",
+                "complete_command_to_use": "pip install --allow-external pacote"
+            },
+            "--allow-all-external": {
+                "how_to_use": "Todos externos.",
+                "complete_command_to_use": "pip install --allow-all-external pacote"
+            },
+            "--process-dependency-links": {
+                "how_to_use": "Links de dependência.",
+                "complete_command_to_use": "pip install --process-dependency-links pacote"
+            },
+            "--isolated": {
+                "how_to_use": "Isolado.",
+                "complete_command_to_use": "pip install --isolated requests"
+            },
+            "--build": {
+                "how_to_use": "Build.",
+                "complete_command_to_use": "pip install --build requests"
+            },
+            "--no-build-isolation": {
+                "how_to_use": "Sem isolamento.",
+                "complete_command_to_use": "pip install --no-build-isolation requests"
+            },
+            "--config-settings": {
+                "how_to_use": "Configurações.",
+                "complete_command_to_use": "pip install --config-settings=--build-option=--foo ."
+            },
+            "--group": {
+                "how_to_use": "Grupo (pip 25).",
+                "complete_command_to_use": "pip install --group dev"
+            }
+        }
+    },
+    "ssh": {
+        "name": "ssh",
+        "description": "Cliente SSH.",
+        "complete_command_to_use": "ssh user@host",
+        "args": {
+            "-p": {
+                "how_to_use": "Porta alternativa.",
+                "complete_command_to_use": "ssh -p 2222 user@host"
+            },
+            "-i": {
+                "how_to_use": "Chave privada.",
+                "complete_command_to_use": "ssh -i ~/.ssh/id_ed25519 user@host"
+            },
+            "-L": {
+                "how_to_use": "Encaminhamento de porta local.",
+                "complete_command_to_use": "ssh -L 8080:localhost:80 user@host"
+            },
+            "-R": {
+                "how_to_use": "Encaminhamento de porta remoto.",
+                "complete_command_to_use": "ssh -R 9090:localhost:3000 user@host"
+            }
+        }
+    },
+    "ssh-keygen": {
+        "name": "ssh-keygen",
+        "description": "Gera, gere e converte chaves de autenticação SSH.",
+        "complete_command_to_use": "ssh-keygen -t ed25519",
+        "args": {
+            "-t": {
+                "how_to_use": "Tipo de chave (rsa, ed25519, etc.).",
+                "complete_command_to_use": "ssh-keygen -t rsa -b 4096"
+            },
+            "-f": {
+                "how_to_use": "Ficheiro de saída.",
+                "complete_command_to_use": "ssh-keygen -f ~/.ssh/minha_chave"
+            }
+        }
+    },
+    "jq": {
+        "name": "jq",
+        "description": "Processador de JSON em linha de comando.",
+        "complete_command_to_use": "cat data.json | jq '.campo'",
+        "args": {
+            ".": {
+                "how_to_use": "Filtro de identidade (formata JSON).",
+                "complete_command_to_use": "echo '{\"a\":1}' | jq '.'"
+            }
+        }
+    },
+    "tmux": {
+        "name": "tmux",
+        "description": "Multiplexador de terminais.",
+        "complete_command_to_use": "tmux new -s sessao",
+        "args": {
+            "new": {
+                "how_to_use": "Cria uma nova sessão.",
+                "complete_command_to_use": "tmux new -s trabalho"
+            },
+            "attach": {
+                "how_to_use": "Anexa a uma sessão existente.",
+                "complete_command_to_use": "tmux attach -t trabalho"
+            }
+        }
+    },
+    "vim": {
+        "name": "vim",
+        "description": "Editor de texto modal.",
+        "complete_command_to_use": "vim ficheiro.txt",
+        "args": {
+            "-R": {
+                "how_to_use": "Modo só de leitura.",
+                "complete_command_to_use": "vim -R ficheiro.txt"
+            }
+        }
+    },
+    "openssl": {
+        "name": "openssl",
+        "description": "Kit de ferramentas criptográficas.",
+        "complete_command_to_use": "openssl version",
+        "args": {
+            "req": {
+                "how_to_use": "Gere pedidos de certificado.",
+                "complete_command_to_use": "openssl req -new -key chave.pem -out pedido.csr"
+            },
+            "x509": {
+                "how_to_use": "Gere e assine certificados.",
+                "complete_command_to_use": "openssl x509 -in cert.pem -text -noout"
+            }
+        }
+    },
+    "helm": {
+        "name": "helm",
+        "description": "Gestor de pacotes Kubernetes.",
+        "complete_command_to_use": "helm install meu ./chart",
+        "args": {
+            "install": {
+                "how_to_use": "Instala chart.",
+                "complete_command_to_use": "helm install meu bitnami/nginx"
+            },
+            "uninstall": {
+                "how_to_use": "Desinstala.",
+                "complete_command_to_use": "helm uninstall meu"
+            },
+            "upgrade": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "helm upgrade meu bitnami/nginx"
+            },
+            "rollback": {
+                "how_to_use": "Reverte.",
+                "complete_command_to_use": "helm rollback meu 1"
+            },
+            "list": {
+                "how_to_use": "Lista releases.",
+                "complete_command_to_use": "helm list -A"
+            },
+            "status": {
+                "how_to_use": "Estado.",
+                "complete_command_to_use": "helm status meu"
+            },
+            "history": {
+                "how_to_use": "Histórico.",
+                "complete_command_to_use": "helm history meu"
+            },
+            "create": {
+                "how_to_use": "Cria chart.",
+                "complete_command_to_use": "helm create meu-chart"
+            },
+            "lint": {
+                "how_to_use": "Valida chart.",
+                "complete_command_to_use": "helm lint ./chart"
+            },
+            "template": {
+                "how_to_use": "Renderiza.",
+                "complete_command_to_use": "helm template meu ./chart"
+            },
+            "show": {
+                "how_to_use": "Mostra.",
+                "complete_command_to_use": "helm show values bitnami/nginx"
+            },
+            "search": {
+                "how_to_use": "Pesquisa.",
+                "complete_command_to_use": "helm search repo nginx"
+            },
+            "repo": {
+                "how_to_use": "Repositórios.",
+                "complete_command_to_use": "helm repo list"
+            },
+            "dependency": {
+                "how_to_use": "Dependências.",
+                "complete_command_to_use": "helm dependency update ./chart"
+            },
+            "get": {
+                "how_to_use": "Obtém.",
+                "complete_command_to_use": "helm get values meu"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "helm test meu"
+            },
+            "pull": {
+                "how_to_use": "Descarrega chart.",
+                "complete_command_to_use": "helm pull bitnami/nginx"
+            },
+            "package": {
+                "how_to_use": "Empacota.",
+                "complete_command_to_use": "helm package ./chart"
+            },
+            "verify": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "helm verify meu-chart-1.0.tgz"
+            },
+            "plugin": {
+                "how_to_use": "Plugins.",
+                "complete_command_to_use": "helm plugin list"
+            },
+            "env": {
+                "how_to_use": "Variáveis.",
+                "complete_command_to_use": "helm env"
+            },
+            "version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "helm version"
+            },
+            "--namespace": {
+                "how_to_use": "Namespace.",
+                "complete_command_to_use": "helm install meu ./chart -n prod"
+            },
+            "--create-namespace": {
+                "how_to_use": "Cria namespace.",
+                "complete_command_to_use": "helm install meu ./chart -n prod --create-namespace"
+            },
+            "--set": {
+                "how_to_use": "Define valor.",
+                "complete_command_to_use": "helm install meu ./chart --set replicaCount=3"
+            },
+            "--values": {
+                "how_to_use": "Ficheiro de valores.",
+                "complete_command_to_use": "helm install meu ./chart -f values.yaml"
+            },
+            "--atomic": {
+                "how_to_use": "Atômico.",
+                "complete_command_to_use": "helm upgrade meu ./chart --atomic"
+            },
+            "--wait": {
+                "how_to_use": "Espera.",
+                "complete_command_to_use": "helm install meu ./chart --wait"
+            },
+            "--timeout": {
+                "how_to_use": "Timeout.",
+                "complete_command_to_use": "helm install meu ./chart --timeout 5m"
+            },
+            "--debug": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "helm install meu ./chart --debug"
+            },
+            "--dry-run": {
+                "how_to_use": "Simulação.",
+                "complete_command_to_use": "helm install meu ./chart --dry-run"
+            },
+            "--kube-context": {
+                "how_to_use": "Contexto.",
+                "complete_command_to_use": "helm list --kube-context prod"
+            },
+            "--kubeconfig": {
+                "how_to_use": "Kubeconfig.",
+                "complete_command_to_use": "helm list --kubeconfig config"
+            }
+        }
+    },
+    "ansible-playbook": {
+        "name": "ansible-playbook",
+        "description": "Executa playbooks Ansible.",
+        "complete_command_to_use": "ansible-playbook site.yml",
+        "args": {
+            "-i": {
+                "how_to_use": "Inventário.",
+                "complete_command_to_use": "ansible-playbook -i hosts.ini site.yml"
+            },
+            "-e": {
+                "how_to_use": "Extra vars.",
+                "complete_command_to_use": "ansible-playbook site.yml -e 'var=valor'"
+            },
+            "-b": {
+                "how_to_use": "Become.",
+                "complete_command_to_use": "ansible-playbook -b site.yml"
+            },
+            "--check": {
+                "how_to_use": "Dry run.",
+                "complete_command_to_use": "ansible-playbook --check site.yml"
+            },
+            "--diff": {
+                "how_to_use": "Diferenças.",
+                "complete_command_to_use": "ansible-playbook --diff site.yml"
+            },
+            "--limit": {
+                "how_to_use": "Limite.",
+                "complete_command_to_use": "ansible-playbook site.yml --limit servidores"
+            },
+            "--tags": {
+                "how_to_use": "Tags.",
+                "complete_command_to_use": "ansible-playbook site.yml --tags=config"
+            },
+            "--skip-tags": {
+                "how_to_use": "Ignora tags.",
+                "complete_command_to_use": "ansible-playbook site.yml --skip-tags=test"
+            },
+            "--start-at-task": {
+                "how_to_use": "Tarefa inicial.",
+                "complete_command_to_use": "ansible-playbook site.yml --start-at-task='config'"
+            },
+            "--step": {
+                "how_to_use": "Passo a passo.",
+                "complete_command_to_use": "ansible-playbook site.yml --step"
+            },
+            "--syntax-check": {
+                "how_to_use": "Sintaxe.",
+                "complete_command_to_use": "ansible-playbook --syntax-check site.yml"
+            },
+            "--list-tasks": {
+                "how_to_use": "Lista tarefas.",
+                "complete_command_to_use": "ansible-playbook site.yml --list-tasks"
+            },
+            "--list-hosts": {
+                "how_to_use": "Lista hosts.",
+                "complete_command_to_use": "ansible-playbook site.yml --list-hosts"
+            },
+            "--vault-password-file": {
+                "how_to_use": "Ficheiro de senha vault.",
+                "complete_command_to_use": "ansible-playbook site.yml --vault-password-file=senha.txt"
+            },
+            "-v": {
+                "how_to_use": "Verbose.",
+                "complete_command_to_use": "ansible-playbook -vvv site.yml"
+            },
+            "-f": {
+                "how_to_use": "Forks.",
+                "complete_command_to_use": "ansible-playbook -f 20 site.yml"
+            },
+            "--timeout": {
+                "how_to_use": "Timeout.",
+                "complete_command_to_use": "ansible-playbook --timeout=30 site.yml"
+            }
+        }
+    },
+    "ansible-vault": {
+        "name": "ansible-vault",
+        "description": "Encripta ficheiros Ansible.",
+        "complete_command_to_use": "ansible-vault create segredo.yml",
+        "args": {
+            "create": {
+                "how_to_use": "Cria.",
+                "complete_command_to_use": "ansible-vault create segredo.yml"
+            },
+            "encrypt": {
+                "how_to_use": "Encripta.",
+                "complete_command_to_use": "ansible-vault encrypt ficheiro.yml"
+            },
+            "decrypt": {
+                "how_to_use": "Desencripta.",
+                "complete_command_to_use": "ansible-vault decrypt ficheiro.yml"
+            },
+            "view": {
+                "how_to_use": "Mostra.",
+                "complete_command_to_use": "ansible-vault view segredo.yml"
+            },
+            "edit": {
+                "how_to_use": "Edita.",
+                "complete_command_to_use": "ansible-vault edit segredo.yml"
+            },
+            "rekey": {
+                "how_to_use": "Muda senha.",
+                "complete_command_to_use": "ansible-vault rekey segredo.yml"
+            },
+            "--vault-password-file": {
+                "how_to_use": "Ficheiro de senha.",
+                "complete_command_to_use": "ansible-vault encrypt --vault-password-file=senha.txt ficheiro.yml"
+            },
+            "--ask-vault-pass": {
+                "how_to_use": "Pede senha.",
+                "complete_command_to_use": "ansible-vault encrypt --ask-vault-pass ficheiro.yml"
+            },
+            "--new-vault-password-file": {
+                "how_to_use": "Nova senha.",
+                "complete_command_to_use": "ansible-vault rekey --new-vault-password-file=nova.txt ficheiro.yml"
+            },
+            "--output": {
+                "how_to_use": "Saída.",
+                "complete_command_to_use": "ansible-vault encrypt --output=enc.yml ficheiro.yml"
+            }
+        }
+    },
+    "ansible-galaxy": {
+        "name": "ansible-galaxy",
+        "description": "Gere roles e collections.",
+        "complete_command_to_use": "ansible-galaxy collection install community.general",
+        "args": {
+            "install": {
+                "how_to_use": "Instala.",
+                "complete_command_to_use": "ansible-galaxy collection install community.general"
+            },
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "ansible-galaxy collection list"
+            },
+            "init": {
+                "how_to_use": "Inicializa.",
+                "complete_command_to_use": "ansible-galaxy role init meu-role"
+            },
+            "search": {
+                "how_to_use": "Pesquisa.",
+                "complete_command_to_use": "ansible-galaxy search nginx"
+            },
+            "info": {
+                "how_to_use": "Info.",
+                "complete_command_to_use": "ansible-galaxy info geerlingguy.nginx"
+            },
+            "remove": {
+                "how_to_use": "Remove.",
+                "complete_command_to_use": "ansible-galaxy collection remove community.general"
+            },
+            "--force": {
+                "how_to_use": "Força.",
+                "complete_command_to_use": "ansible-galaxy collection install community.general --force"
+            },
+            "-p": {
+                "how_to_use": "Caminho.",
+                "complete_command_to_use": "ansible-galaxy collection install community.general -p ./collections"
+            },
+            "-r": {
+                "how_to_use": "Requirements.",
+                "complete_command_to_use": "ansible-galaxy install -r requirements.yml"
+            }
+        }
+    },
+    "aws": {
+        "name": "aws",
+        "description": "AWS CLI.",
+        "complete_command_to_use": "aws s3 ls",
+        "args": {
+            "s3": {
+                "how_to_use": "S3.",
+                "complete_command_to_use": "aws s3 cp ficheiro.txt s3://bucket/"
+            },
+            "ec2": {
+                "how_to_use": "EC2.",
+                "complete_command_to_use": "aws ec2 describe-instances"
+            },
+            "iam": {
+                "how_to_use": "IAM.",
+                "complete_command_to_use": "aws iam list-users"
+            },
+            "lambda": {
+                "how_to_use": "Lambda.",
+                "complete_command_to_use": "aws lambda list-functions"
+            },
+            "rds": {
+                "how_to_use": "RDS.",
+                "complete_command_to_use": "aws rds describe-db-instances"
+            },
+            "cloudformation": {
+                "how_to_use": "CloudFormation.",
+                "complete_command_to_use": "aws cloudformation deploy --template-file t.yaml --stack-name meu"
+            },
+            "configure": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "aws configure"
+            },
+            "eks": {
+                "how_to_use": "EKS.",
+                "complete_command_to_use": "aws eks update-kubeconfig --name meu-cluster"
+            },
+            "sts": {
+                "how_to_use": "STS.",
+                "complete_command_to_use": "aws sts get-caller-identity"
+            },
+            "logs": {
+                "how_to_use": "CloudWatch Logs.",
+                "complete_command_to_use": "aws logs tail /aws/lambda/minha-funcao --follow"
+            },
+            "sns": {
+                "how_to_use": "SNS.",
+                "complete_command_to_use": "aws sns list-topics"
+            },
+            "sqs": {
+                "how_to_use": "SQS.",
+                "complete_command_to_use": "aws sqs list-queues"
+            },
+            "dynamodb": {
+                "how_to_use": "DynamoDB.",
+                "complete_command_to_use": "aws dynamodb list-tables"
+            },
+            "route53": {
+                "how_to_use": "Route53.",
+                "complete_command_to_use": "aws route53 list-hosted-zones"
+            },
+            "vpc": {
+                "how_to_use": "VPC.",
+                "complete_command_to_use": "aws ec2 describe-vpcs"
+            },
+            "--profile": {
+                "how_to_use": "Perfil.",
+                "complete_command_to_use": "aws s3 ls --profile producao"
+            },
+            "--region": {
+                "how_to_use": "Região.",
+                "complete_command_to_use": "aws ec2 describe-instances --region us-east-1"
+            },
+            "--output": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "aws ec2 describe-instances --output json"
+            },
+            "--query": {
+                "how_to_use": "Consulta JMESPath.",
+                "complete_command_to_use": "aws ec2 describe-instances --query 'Reservations[].Instances[].InstanceId'"
+            },
+            "--filter": {
+                "how_to_use": "Filtro.",
+                "complete_command_to_use": "aws ec2 describe-instances --filter Name=instance-state-name,Values=running"
+            },
+            "--no-cli-pager": {
+                "how_to_use": "Sem paginador.",
+                "complete_command_to_use": "aws ec2 describe-instances --no-cli-pager"
+            },
+            "--endpoint-url": {
+                "how_to_use": "Endpoint.",
+                "complete_command_to_use": "aws s3 ls --endpoint-url http://localhost:4566"
+            },
+            "--no-sign-request": {
+                "how_to_use": "Sem assinatura.",
+                "complete_command_to_use": "aws s3 ls s3://bucket --no-sign-request"
+            },
+            "--dryrun": {
+                "how_to_use": "Simulação.",
+                "complete_command_to_use": "aws ec2 terminate-instances --instance-ids i-123 --dryrun"
+            },
+            "--debug": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "aws s3 ls --debug"
+            }
+        }
+    },
+    "az": {
+        "name": "az",
+        "description": "Azure CLI.",
+        "complete_command_to_use": "az account show",
+        "args": {
+            "account": {
+                "how_to_use": "Conta.",
+                "complete_command_to_use": "az account list"
+            },
+            "login": {
+                "how_to_use": "Login.",
+                "complete_command_to_use": "az login"
+            },
+            "logout": {
+                "how_to_use": "Logout.",
+                "complete_command_to_use": "az logout"
+            },
+            "vm": {
+                "how_to_use": "Máquinas virtuais.",
+                "complete_command_to_use": "az vm list"
+            },
+            "storage": {
+                "how_to_use": "Armazenamento.",
+                "complete_command_to_use": "az storage account list"
+            },
+            "aks": {
+                "how_to_use": "AKS.",
+                "complete_command_to_use": "az aks get-credentials --name meu --resource-group rg"
+            },
+            "group": {
+                "how_to_use": "Grupos de recursos.",
+                "complete_command_to_use": "az group list"
+            },
+            "network": {
+                "how_to_use": "Rede.",
+                "complete_command_to_use": "az network vnet list"
+            },
+            "webapp": {
+                "how_to_use": "Web Apps.",
+                "complete_command_to_use": "az webapp list"
+            },
+            "functionapp": {
+                "how_to_use": "Functions.",
+                "complete_command_to_use": "az functionapp list"
+            },
+            "sql": {
+                "how_to_use": "SQL.",
+                "complete_command_to_use": "az sql server list"
+            },
+            "keyvault": {
+                "how_to_use": "Key Vault.",
+                "complete_command_to_use": "az keyvault list"
+            },
+            "monitor": {
+                "how_to_use": "Monitor.",
+                "complete_command_to_use": "az monitor metrics list --resource id"
+            },
+            "ad": {
+                "how_to_use": "Active Directory.",
+                "complete_command_to_use": "az ad user list"
+            },
+            "--output": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "az vm list --output table"
+            },
+            "--query": {
+                "how_to_use": "Consulta JMESPath.",
+                "complete_command_to_use": "az vm list --query '[].name'"
+            },
+            "--subscription": {
+                "how_to_use": "Subscrição.",
+                "complete_command_to_use": "az vm list --subscription id"
+            },
+            "-g": {
+                "how_to_use": "Resource group.",
+                "complete_command_to_use": "az vm list -g meu-rg"
+            },
+            "--resource-group": {
+                "how_to_use": "Resource group.",
+                "complete_command_to_use": "az vm create --resource-group rg --name vm --image Ubuntu2204"
+            },
+            "--location": {
+                "how_to_use": "Localização.",
+                "complete_command_to_use": "az group create --name rg --location westeurope"
+            },
+            "--yes": {
+                "how_to_use": "Sem confirmação.",
+                "complete_command_to_use": "az group delete --name rg --yes"
+            },
+            "--no-wait": {
+                "how_to_use": "Sem espera.",
+                "complete_command_to_use": "az vm delete --name vm --yes --no-wait"
+            },
+            "--debug": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "az vm list --debug"
+            },
+            "--verbose": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "az vm list --verbose"
+            }
+        }
+    },
+    "gcloud": {
+        "name": "gcloud",
+        "description": "Google Cloud CLI.",
+        "complete_command_to_use": "gcloud projects list",
+        "args": {
+            "projects": {
+                "how_to_use": "Projetos.",
+                "complete_command_to_use": "gcloud projects list"
+            },
+            "auth": {
+                "how_to_use": "Autenticação.",
+                "complete_command_to_use": "gcloud auth login"
+            },
+            "config": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "gcloud config list"
+            },
+            "compute": {
+                "how_to_use": "Compute Engine.",
+                "complete_command_to_use": "gcloud compute instances list"
+            },
+            "container": {
+                "how_to_use": "GKE.",
+                "complete_command_to_use": "gcloud container clusters list"
+            },
+            "storage": {
+                "how_to_use": "Cloud Storage.",
+                "complete_command_to_use": "gcloud storage ls"
+            },
+            "functions": {
+                "how_to_use": "Cloud Functions.",
+                "complete_command_to_use": "gcloud functions list"
+            },
+            "run": {
+                "how_to_use": "Cloud Run.",
+                "complete_command_to_use": "gcloud run services list"
+            },
+            "sql": {
+                "how_to_use": "Cloud SQL.",
+                "complete_command_to_use": "gcloud sql instances list"
+            },
+            "logging": {
+                "how_to_use": "Cloud Logging.",
+                "complete_command_to_use": "gcloud logging read 'resource.type=\"k8s_container\"'"
+            },
+            "pubsub": {
+                "how_to_use": "Pub/Sub.",
+                "complete_command_to_use": "gcloud pubsub topics list"
+            },
+            "dns": {
+                "how_to_use": "Cloud DNS.",
+                "complete_command_to_use": "gcloud dns managed-zones list"
+            },
+            "beta": {
+                "how_to_use": "Comandos beta.",
+                "complete_command_to_use": "gcloud beta compute instances list"
+            },
+            "--project": {
+                "how_to_use": "Projeto.",
+                "complete_command_to_use": "gcloud compute instances list --project meu-projeto"
+            },
+            "--zone": {
+                "how_to_use": "Zona.",
+                "complete_command_to_use": "gcloud compute instances list --zone us-central1-a"
+            },
+            "--region": {
+                "how_to_use": "Região.",
+                "complete_command_to_use": "gcloud compute instances list --region us-central1"
+            },
+            "--format": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "gcloud compute instances list --format=json"
+            },
+            "--filter": {
+                "how_to_use": "Filtro.",
+                "complete_command_to_use": "gcloud compute instances list --filter='status=RUNNING'"
+            },
+            "--quiet": {
+                "how_to_use": "Sem prompts.",
+                "complete_command_to_use": "gcloud compute instances delete vm --quiet"
+            },
+            "--no-user-output-enabled": {
+                "how_to_use": "Sem output.",
+                "complete_command_to_use": "gcloud compute instances list --no-user-output-enabled"
+            },
+            "--verbosity": {
+                "how_to_use": "Verbose.",
+                "complete_command_to_use": "gcloud compute instances list --verbosity=debug"
+            }
+        }
+    },
+    "docker-compose": {
+        "name": "docker-compose",
+        "description": "Define e executa aplicações multi-contentor.",
+        "complete_command_to_use": "docker-compose up -d",
+        "args": {
+            "up": {
+                "how_to_use": "Cria e inicia.",
+                "complete_command_to_use": "docker-compose up -d"
+            },
+            "down": {
+                "how_to_use": "Para e remove.",
+                "complete_command_to_use": "docker-compose down"
+            },
+            "build": {
+                "how_to_use": "Constrói imagens.",
+                "complete_command_to_use": "docker-compose build"
+            },
+            "logs": {
+                "how_to_use": "Logs.",
+                "complete_command_to_use": "docker-compose logs -f"
+            },
+            "ps": {
+                "how_to_use": "Lista contentores.",
+                "complete_command_to_use": "docker-compose ps"
+            },
+            "exec": {
+                "how_to_use": "Executa em serviço.",
+                "complete_command_to_use": "docker-compose exec web bash"
+            },
+            "run": {
+                "how_to_use": "Executa serviço pontual.",
+                "complete_command_to_use": "docker-compose run --rm web sh"
+            },
+            "stop": {
+                "how_to_use": "Para.",
+                "complete_command_to_use": "docker-compose stop"
+            },
+            "start": {
+                "how_to_use": "Inicia.",
+                "complete_command_to_use": "docker-compose start"
+            },
+            "restart": {
+                "how_to_use": "Reinicia.",
+                "complete_command_to_use": "docker-compose restart"
+            },
+            "config": {
+                "how_to_use": "Valida configuração.",
+                "complete_command_to_use": "docker-compose config"
+            },
+            "pull": {
+                "how_to_use": "Atualiza imagens.",
+                "complete_command_to_use": "docker-compose pull"
+            },
+            "push": {
+                "how_to_use": "Envia imagens.",
+                "complete_command_to_use": "docker-compose push"
+            },
+            "port": {
+                "how_to_use": "Mostra portas.",
+                "complete_command_to_use": "docker-compose port web 80"
+            },
+            "top": {
+                "how_to_use": "Processos.",
+                "complete_command_to_use": "docker-compose top"
+            },
+            "pause": {
+                "how_to_use": "Pausa.",
+                "complete_command_to_use": "docker-compose pause"
+            },
+            "unpause": {
+                "how_to_use": "Continua.",
+                "complete_command_to_use": "docker-compose unpause"
+            },
+            "rm": {
+                "how_to_use": "Remove contentores parados.",
+                "complete_command_to_use": "docker-compose rm -f"
+            },
+            "kill": {
+                "how_to_use": "Mata contentores.",
+                "complete_command_to_use": "docker-compose kill"
+            },
+            "images": {
+                "how_to_use": "Lista imagens.",
+                "complete_command_to_use": "docker-compose images"
+            },
+            "version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "docker-compose version"
+            },
+            "-f": {
+                "how_to_use": "Ficheiro.",
+                "complete_command_to_use": "docker-compose -f docker-compose.prod.yml up -d"
+            },
+            "-p": {
+                "how_to_use": "Projeto.",
+                "complete_command_to_use": "docker-compose -p meu up -d"
+            },
+            "--env-file": {
+                "how_to_use": "Ficheiro de ambiente.",
+                "complete_command_to_use": "docker-compose --env-file .env.prod up -d"
+            },
+            "--profile": {
+                "how_to_use": "Perfil.",
+                "complete_command_to_use": "docker-compose --profile debug up"
+            },
+            "--no-deps": {
+                "how_to_use": "Sem dependências.",
+                "complete_command_to_use": "docker-compose up --no-deps web"
+            },
+            "--force-recreate": {
+                "how_to_use": "Recria.",
+                "complete_command_to_use": "docker-compose up --force-recreate"
+            },
+            "--no-recreate": {
+                "how_to_use": "Não recria.",
+                "complete_command_to_use": "docker-compose up --no-recreate"
+            },
+            "--abort-on-container-exit": {
+                "how_to_use": "Aborta ao sair.",
+                "complete_command_to_use": "docker-compose up --abort-on-container-exit"
+            },
+            "--scale": {
+                "how_to_use": "Escala.",
+                "complete_command_to_use": "docker-compose up --scale web=3"
+            },
+            "-v": {
+                "how_to_use": "Remove volumes.",
+                "complete_command_to_use": "docker-compose down -v"
+            },
+            "--remove-orphans": {
+                "how_to_use": "Remove órfãos.",
+                "complete_command_to_use": "docker-compose up --remove-orphans"
+            }
+        }
+    },
+    "npm": {
+        "name": "npm",
+        "description": "Gestor de pacotes Node.js.",
+        "complete_command_to_use": "npm install",
+        "args": {
+            "install": {
+                "how_to_use": "Instala dependências.",
+                "complete_command_to_use": "npm install express"
+            },
+            "i": {
+                "how_to_use": "Alias.",
+                "complete_command_to_use": "npm i express"
+            },
+            "uninstall": {
+                "how_to_use": "Remove.",
+                "complete_command_to_use": "npm uninstall express"
+            },
+            "update": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "npm update"
+            },
+            "run": {
+                "how_to_use": "Executa script.",
+                "complete_command_to_use": "npm run build"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "npm test"
+            },
+            "start": {
+                "how_to_use": "Inicia.",
+                "complete_command_to_use": "npm start"
+            },
+            "init": {
+                "how_to_use": "Cria package.json.",
+                "complete_command_to_use": "npm init -y"
+            },
+            "list": {
+                "how_to_use": "Lista pacotes.",
+                "complete_command_to_use": "npm list --depth=0"
+            },
+            "ls": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "npm ls"
+            },
+            "outdated": {
+                "how_to_use": "Desatualizados.",
+                "complete_command_to_use": "npm outdated"
+            },
+            "audit": {
+                "how_to_use": "Auditoria.",
+                "complete_command_to_use": "npm audit fix"
+            },
+            "ci": {
+                "how_to_use": "Instalação limpa.",
+                "complete_command_to_use": "npm ci"
+            },
+            "publish": {
+                "how_to_use": "Publica.",
+                "complete_command_to_use": "npm publish"
+            },
+            "login": {
+                "how_to_use": "Login.",
+                "complete_command_to_use": "npm login"
+            },
+            "logout": {
+                "how_to_use": "Logout.",
+                "complete_command_to_use": "npm logout"
+            },
+            "whoami": {
+                "how_to_use": "Utilizador atual.",
+                "complete_command_to_use": "npm whoami"
+            },
+            "config": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "npm config list"
+            },
+            "cache": {
+                "how_to_use": "Cache.",
+                "complete_command_to_use": "npm cache clean --force"
+            },
+            "help": {
+                "how_to_use": "Ajuda.",
+                "complete_command_to_use": "npm help install"
+            },
+            "version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "npm version patch"
+            },
+            "pkg": {
+                "how_to_use": "Gere pacotes.",
+                "complete_command_to_use": "npm pkg set name=meu-app"
+            },
+            "--save": {
+                "how_to_use": "Salva em dependencies.",
+                "complete_command_to_use": "npm install express --save"
+            },
+            "--save-dev": {
+                "how_to_use": "Salva em devDependencies.",
+                "complete_command_to_use": "npm install jest --save-dev"
+            },
+            "--global": {
+                "how_to_use": "Global.",
+                "complete_command_to_use": "npm install -g typescript"
+            },
+            "-g": {
+                "how_to_use": "Global.",
+                "complete_command_to_use": "npm i -g yarn"
+            },
+            "--production": {
+                "how_to_use": "Apenas produção.",
+                "complete_command_to_use": "npm install --production"
+            },
+            "--no-save": {
+                "how_to_use": "Não salva.",
+                "complete_command_to_use": "npm install --no-save pacote"
+            },
+            "--force": {
+                "how_to_use": "Força.",
+                "complete_command_to_use": "npm install --force"
+            },
+            "--legacy-peer-deps": {
+                "how_to_use": "Ignora peer deps.",
+                "complete_command_to_use": "npm install --legacy-peer-deps"
+            },
+            "--dry-run": {
+                "how_to_use": "Simulação.",
+                "complete_command_to_use": "npm install --dry-run"
+            },
+            "--omit": {
+                "how_to_use": "Omite tipos.",
+                "complete_command_to_use": "npm install --omit=dev"
+            },
+            "--include": {
+                "how_to_use": "Inclui tipos.",
+                "complete_command_to_use": "npm install --include=dev"
+            },
+            "--workspace": {
+                "how_to_use": "Workspace.",
+                "complete_command_to_use": "npm install --workspace=packages/app"
+            },
+            "--workspaces": {
+                "how_to_use": "Workspaces.",
+                "complete_command_to_use": "npm run build --workspaces"
+            },
+            "--prefix": {
+                "how_to_use": "Prefixo.",
+                "complete_command_to_use": "npm install --prefix ./app"
+            },
+            "--registry": {
+                "how_to_use": "Registry.",
+                "complete_command_to_use": "npm install --registry=https://registry.npmjs.org"
+            }
+        }
+    },
+    "yarn": {
+        "name": "yarn",
+        "description": "Gestor de pacotes Yarn.",
+        "complete_command_to_use": "yarn install",
+        "args": {
+            "install": {
+                "how_to_use": "Instala.",
+                "complete_command_to_use": "yarn install"
+            },
+            "add": {
+                "how_to_use": "Adiciona.",
+                "complete_command_to_use": "yarn add express"
+            },
+            "remove": {
+                "how_to_use": "Remove.",
+                "complete_command_to_use": "yarn remove express"
+            },
+            "upgrade": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "yarn upgrade"
+            },
+            "run": {
+                "how_to_use": "Executa script.",
+                "complete_command_to_use": "yarn build"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "yarn test"
+            },
+            "start": {
+                "how_to_use": "Inicia.",
+                "complete_command_to_use": "yarn start"
+            },
+            "init": {
+                "how_to_use": "Inicializa.",
+                "complete_command_to_use": "yarn init -y"
+            },
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "yarn list --depth=0"
+            },
+            "why": {
+                "how_to_use": "Explica dependência.",
+                "complete_command_to_use": "yarn why express"
+            },
+            "audit": {
+                "how_to_use": "Auditoria.",
+                "complete_command_to_use": "yarn audit"
+            },
+            "cache": {
+                "how_to_use": "Cache.",
+                "complete_command_to_use": "yarn cache clean"
+            },
+            "global": {
+                "how_to_use": "Global.",
+                "complete_command_to_use": "yarn global add typescript"
+            },
+            "--dev": {
+                "how_to_use": "Dev dependency.",
+                "complete_command_to_use": "yarn add -D jest"
+            },
+            "--exact": {
+                "how_to_use": "Versão exata.",
+                "complete_command_to_use": "yarn add express --exact"
+            },
+            "--ignore-scripts": {
+                "how_to_use": "Sem scripts.",
+                "complete_command_to_use": "yarn install --ignore-scripts"
+            },
+            "--frozen-lockfile": {
+                "how_to_use": "Lockfile fixo.",
+                "complete_command_to_use": "yarn install --frozen-lockfile"
+            },
+            "--production": {
+                "how_to_use": " Produção.",
+                "complete_command_to_use": "yarn install --production"
+            },
+            "--silent": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "yarn install --silent"
+            },
+            "--verbose": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "yarn install --verbose"
+            }
+        }
+    },
+    "pnpm": {
+        "name": "pnpm",
+        "description": "Gestor de pacotes rápido.",
+        "complete_command_to_use": "pnpm install",
+        "args": {
+            "install": {
+                "how_to_use": "Instala.",
+                "complete_command_to_use": "pnpm install"
+            },
+            "add": {
+                "how_to_use": "Adiciona.",
+                "complete_command_to_use": "pnpm add express"
+            },
+            "remove": {
+                "how_to_use": "Remove.",
+                "complete_command_to_use": "pnpm remove express"
+            },
+            "update": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "pnpm update"
+            },
+            "run": {
+                "how_to_use": "Executa script.",
+                "complete_command_to_use": "pnpm run build"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "pnpm test"
+            },
+            "exec": {
+                "how_to_use": "Executa binário.",
+                "complete_command_to_use": "pnpm exec tsc"
+            },
+            "dlx": {
+                "how_to_use": "Executa pacote remoto.",
+                "complete_command_to_use": "pnpm dlx create-react-app app"
+            },
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "pnpm list"
+            },
+            "why": {
+                "how_to_use": "Explica.",
+                "complete_command_to_use": "pnpm why express"
+            },
+            "audit": {
+                "how_to_use": "Auditoria.",
+                "complete_command_to_use": "pnpm audit"
+            },
+            "store": {
+                "how_to_use": "Store.",
+                "complete_command_to_use": "pnpm store prune"
+            },
+            "--save-dev": {
+                "how_to_use": "Dev.",
+                "complete_command_to_use": "pnpm add -D jest"
+            },
+            "--global": {
+                "how_to_use": "Global.",
+                "complete_command_to_use": "pnpm add -g typescript"
+            },
+            "--frozen-lockfile": {
+                "how_to_use": "Lockfile.",
+                "complete_command_to_use": "pnpm install --frozen-lockfile"
+            },
+            "--ignore-scripts": {
+                "how_to_use": "Sem scripts.",
+                "complete_command_to_use": "pnpm install --ignore-scripts"
+            },
+            "--recursive": {
+                "how_to_use": "Recursivo.",
+                "complete_command_to_use": "pnpm install -r"
+            },
+            "--filter": {
+                "how_to_use": "Filtro.",
+                "complete_command_to_use": "pnpm --filter app run build"
+            }
+        }
+    },
+    "go": {
+        "name": "go",
+        "description": "Linguagem Go.",
+        "complete_command_to_use": "go build",
+        "args": {
+            "build": {
+                "how_to_use": "Compila.",
+                "complete_command_to_use": "go build -o app ."
+            },
+            "run": {
+                "how_to_use": "Executa.",
+                "complete_command_to_use": "go run main.go"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "go test ./..."
+            },
+            "get": {
+                "how_to_use": "Obtém pacote.",
+                "complete_command_to_use": "go get github.com/gin-gonic/gin"
+            },
+            "mod": {
+                "how_to_use": "Módulos.",
+                "complete_command_to_use": "go mod init meuapp"
+            },
+            "fmt": {
+                "how_to_use": "Formata.",
+                "complete_command_to_use": "go fmt ./..."
+            },
+            "vet": {
+                "how_to_use": "Analisa.",
+                "complete_command_to_use": "go vet ./..."
+            },
+            "list": {
+                "how_to_use": "Lista pacotes.",
+                "complete_command_to_use": "go list ./..."
+            },
+            "env": {
+                "how_to_use": "Ambiente.",
+                "complete_command_to_use": "go env GOPATH"
+            },
+            "install": {
+                "how_to_use": "Instala.",
+                "complete_command_to_use": "go install ./cmd/app"
+            },
+            "generate": {
+                "how_to_use": "Gera código.",
+                "complete_command_to_use": "go generate ./..."
+            },
+            "clean": {
+                "how_to_use": "Limpa cache.",
+                "complete_command_to_use": "go clean -cache"
+            },
+            "version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "go version"
+            },
+            "doc": {
+                "how_to_use": "Documentação.",
+                "complete_command_to_use": "go doc fmt.Println"
+            },
+            "-race": {
+                "how_to_use": "Detector de race.",
+                "complete_command_to_use": "go test -race ./..."
+            },
+            "-v": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "go test -v ./..."
+            },
+            "-cover": {
+                "how_to_use": "Cobertura.",
+                "complete_command_to_use": "go test -cover ./..."
+            },
+            "-count": {
+                "how_to_use": "Repetições.",
+                "complete_command_to_use": "go test -count=1 ./..."
+            },
+            "-ldflags": {
+                "how_to_use": "Linker flags.",
+                "complete_command_to_use": "go build -ldflags '-s -w' -o app ."
+            },
+            "-tags": {
+                "how_to_use": "Build tags.",
+                "complete_command_to_use": "go build -tags=prod ./..."
+            }
+        }
+    },
+    "cargo": {
+        "name": "cargo",
+        "description": "Gestor de pacotes Rust.",
+        "complete_command_to_use": "cargo build",
+        "args": {
+            "build": {
+                "how_to_use": "Compila.",
+                "complete_command_to_use": "cargo build --release"
+            },
+            "run": {
+                "how_to_use": "Executa.",
+                "complete_command_to_use": "cargo run"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "cargo test"
+            },
+            "check": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "cargo check"
+            },
+            "new": {
+                "how_to_use": "Novo projeto.",
+                "complete_command_to_use": "cargo new meuapp"
+            },
+            "init": {
+                "how_to_use": "Inicializa.",
+                "complete_command_to_use": "cargo init"
+            },
+            "add": {
+                "how_to_use": "Adiciona dependência.",
+                "complete_command_to_use": "cargo add serde"
+            },
+            "remove": {
+                "how_to_use": "Remove.",
+                "complete_command_to_use": "cargo remove serde"
+            },
+            "update": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "cargo update"
+            },
+            "fmt": {
+                "how_to_use": "Formata.",
+                "complete_command_to_use": "cargo fmt"
+            },
+            "clippy": {
+                "how_to_use": "Lint.",
+                "complete_command_to_use": "cargo clippy -- -D warnings"
+            },
+            "doc": {
+                "how_to_use": "Documentação.",
+                "complete_command_to_use": "cargo doc --open"
+            },
+            "publish": {
+                "how_to_use": "Publica.",
+                "complete_command_to_use": "cargo publish"
+            },
+            "install": {
+                "how_to_use": "Instala binário.",
+                "complete_command_to_use": "cargo install ripgrep"
+            },
+            "tree": {
+                "how_to_use": "Árvore de dependências.",
+                "complete_command_to_use": "cargo tree"
+            },
+            "metadata": {
+                "how_to_use": "Metadados.",
+                "complete_command_to_use": "cargo metadata --format-version 1"
+            },
+            "clean": {
+                "how_to_use": "Limpa.",
+                "complete_command_to_use": "cargo clean"
+            },
+            "search": {
+                "how_to_use": "Pesquisa.",
+                "complete_command_to_use": "cargo search serde"
+            },
+            "--release": {
+                "how_to_use": "Release.",
+                "complete_command_to_use": "cargo build --release"
+            },
+            "--all-targets": {
+                "how_to_use": "Todos os alvos.",
+                "complete_command_to_use": "cargo check --all-targets"
+            },
+            "--all-features": {
+                "how_to_use": "Todas as features.",
+                "complete_command_to_use": "cargo test --all-features"
+            },
+            "--no-default-features": {
+                "how_to_use": "Sem features padrão.",
+                "complete_command_to_use": "cargo build --no-default-features"
+            },
+            "--target": {
+                "how_to_use": "Alvo.",
+                "complete_command_to_use": "cargo build --target x86_64-unknown-linux-gnu"
+            },
+            "--locked": {
+                "how_to_use": "Lockfile.",
+                "complete_command_to_use": "cargo build --locked"
+            },
+            "--frozen": {
+                "how_to_use": "Frozen.",
+                "complete_command_to_use": "cargo build --frozen"
+            },
+            "--offline": {
+                "how_to_use": "Offline.",
+                "complete_command_to_use": "cargo build --offline"
+            },
+            "--manifest-path": {
+                "how_to_use": "Manifesto.",
+                "complete_command_to_use": "cargo build --manifest-path Cargo.toml"
+            }
+        }
+    },
+    "mvn": {
+        "name": "mvn",
+        "description": "Apache Maven.",
+        "complete_command_to_use": "mvn clean install",
+        "args": {
+            "clean": {
+                "how_to_use": "Limpa.",
+                "complete_command_to_use": "mvn clean"
+            },
+            "compile": {
+                "how_to_use": "Compila.",
+                "complete_command_to_use": "mvn compile"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "mvn test"
+            },
+            "package": {
+                "how_to_use": "Empacota.",
+                "complete_command_to_use": "mvn package"
+            },
+            "install": {
+                "how_to_use": "Instala no repositório local.",
+                "complete_command_to_use": "mvn install"
+            },
+            "deploy": {
+                "how_to_use": "Deploy.",
+                "complete_command_to_use": "mvn deploy"
+            },
+            "validate": {
+                "how_to_use": "Valida.",
+                "complete_command_to_use": "mvn validate"
+            },
+            "verify": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "mvn verify"
+            },
+            "site": {
+                "how_to_use": "Gera site.",
+                "complete_command_to_use": "mvn site"
+            },
+            "dependency": {
+                "how_to_use": "Dependências.",
+                "complete_command_to_use": "mvn dependency:tree"
+            },
+            "exec": {
+                "how_to_use": "Executa.",
+                "complete_command_to_use": "mvn exec:java -Dexec.mainClass=Main"
+            },
+            "spring-boot": {
+                "how_to_use": "Spring Boot.",
+                "complete_command_to_use": "mvn spring-boot:run"
+            },
+            "-DskipTests": {
+                "how_to_use": "Sem testes.",
+                "complete_command_to_use": "mvn install -DskipTests"
+            },
+            "-Dmaven.test.skip": {
+                "how_to_use": "Sem compilar testes.",
+                "complete_command_to_use": "mvn package -Dmaven.test.skip=true"
+            },
+            "-P": {
+                "how_to_use": "Perfil.",
+                "complete_command_to_use": "mvn package -P producao"
+            },
+            "-pl": {
+                "how_to_use": "Módulo.",
+                "complete_command_to_use": "mvn install -pl modulo-a"
+            },
+            "-am": {
+                "how_to_use": "Com dependências.",
+                "complete_command_to_use": "mvn install -pl modulo-a -am"
+            },
+            "-o": {
+                "how_to_use": "Offline.",
+                "complete_command_to_use": "mvn -o compile"
+            },
+            "-U": {
+                "how_to_use": "Força atualização.",
+                "complete_command_to_use": "mvn -U clean install"
+            },
+            "-X": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "mvn -X compile"
+            },
+            "-q": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "mvn -q compile"
+            },
+            "-f": {
+                "how_to_use": "POM.",
+                "complete_command_to_use": "mvn -f caminho/pom.xml compile"
+            },
+            "-T": {
+                "how_to_use": "Threads.",
+                "complete_command_to_use": "mvn -T 4 clean install"
+            }
+        }
+    },
+    "gradle": {
+        "name": "gradle",
+        "description": "Gradle build tool.",
+        "complete_command_to_use": "gradle build",
+        "args": {
+            "build": {
+                "how_to_use": "Constrói.",
+                "complete_command_to_use": "gradle build"
+            },
+            "clean": {
+                "how_to_use": "Limpa.",
+                "complete_command_to_use": "gradle clean"
+            },
+            "test": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "gradle test"
+            },
+            "run": {
+                "how_to_use": "Executa.",
+                "complete_command_to_use": "gradle run"
+            },
+            "assemble": {
+                "how_to_use": "Monta.",
+                "complete_command_to_use": "gradle assemble"
+            },
+            "check": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "gradle check"
+            },
+            "tasks": {
+                "how_to_use": "Lista tarefas.",
+                "complete_command_to_use": "gradle tasks"
+            },
+            "dependencies": {
+                "how_to_use": "Dependências.",
+                "complete_command_to_use": "gradle dependencies"
+            },
+            "projects": {
+                "how_to_use": "Projetos.",
+                "complete_command_to_use": "gradle projects"
+            },
+            "properties": {
+                "how_to_use": "Propriedades.",
+                "complete_command_to_use": "gradle properties"
+            },
+            "init": {
+                "how_to_use": "Inicializa.",
+                "complete_command_to_use": "gradle init"
+            },
+            "wrapper": {
+                "how_to_use": "Gera wrapper.",
+                "complete_command_to_use": "gradle wrapper"
+            },
+            "--offline": {
+                "how_to_use": "Offline.",
+                "complete_command_to_use": "gradle build --offline"
+            },
+            "--refresh-dependencies": {
+                "how_to_use": "Atualiza dependências.",
+                "complete_command_to_use": "gradle build --refresh-dependencies"
+            },
+            "--parallel": {
+                "how_to_use": "Paralelo.",
+                "complete_command_to_use": "gradle build --parallel"
+            },
+            "--continue": {
+                "how_to_use": "Continua após erro.",
+                "complete_command_to_use": "gradle build --continue"
+            },
+            "--dry-run": {
+                "how_to_use": "Simulação.",
+                "complete_command_to_use": "gradle build --dry-run"
+            },
+            "--info": {
+                "how_to_use": "Info.",
+                "complete_command_to_use": "gradle build --info"
+            },
+            "--debug": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "gradle build --debug"
+            },
+            "--quiet": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "gradle build --quiet"
+            },
+            "--no-daemon": {
+                "how_to_use": "Sem daemon.",
+                "complete_command_to_use": "gradle build --no-daemon"
+            },
+            "--daemon": {
+                "how_to_use": "Com daemon.",
+                "complete_command_to_use": "gradle build --daemon"
+            },
+            "--stacktrace": {
+                "how_to_use": "Stacktrace.",
+                "complete_command_to_use": "gradle build --stacktrace"
+            },
+            "--scan": {
+                "how_to_use": "Build scan.",
+                "complete_command_to_use": "gradle build --scan"
+            },
+            "-P": {
+                "how_to_use": "Propriedade.",
+                "complete_command_to_use": "gradle build -Pversao=1.0"
+            },
+            "-D": {
+                "how_to_use": "System property.",
+                "complete_command_to_use": "gradle build -Dorg.gradle.daemon=false"
+            },
+            "-p": {
+                "how_to_use": "Diretório.",
+                "complete_command_to_use": "gradle -p meu-projeto build"
+            }
+        }
+    },
+    "composer": {
+        "name": "composer",
+        "description": "Gestor de pacotes PHP.",
+        "complete_command_to_use": "composer install",
+        "args": {
+            "install": {
+                "how_to_use": "Instala.",
+                "complete_command_to_use": "composer install"
+            },
+            "update": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "composer update"
+            },
+            "require": {
+                "how_to_use": "Adiciona pacote.",
+                "complete_command_to_use": "composer require monolog/monolog"
+            },
+            "remove": {
+                "how_to_use": "Remove.",
+                "complete_command_to_use": "composer remove monolog/monolog"
+            },
+            "create-project": {
+                "how_to_use": "Cria projeto.",
+                "complete_command_to_use": "composer create-project laravel/laravel app"
+            },
+            "dump-autoload": {
+                "how_to_use": "Gera autoload.",
+                "complete_command_to_use": "composer dump-autoload -o"
+            },
+            "validate": {
+                "how_to_use": "Valida.",
+                "complete_command_to_use": "composer validate"
+            },
+            "show": {
+                "how_to_use": "Mostra.",
+                "complete_command_to_use": "composer show"
+            },
+            "search": {
+                "how_to_use": "Pesquisa.",
+                "complete_command_to_use": "composer search monolog"
+            },
+            "check-platform-reqs": {
+                "how_to_use": "Verifica requisitos.",
+                "complete_command_to_use": "composer check-platform-reqs"
+            },
+            "clear-cache": {
+                "how_to_use": "Limpa cache.",
+                "complete_command_to_use": "composer clear-cache"
+            },
+            "diagnose": {
+                "how_to_use": "Diagnóstico.",
+                "complete_command_to_use": "composer diagnose"
+            },
+            "self-update": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "composer self-update"
+            },
+            "--no-dev": {
+                "how_to_use": "Sem dev.",
+                "complete_command_to_use": "composer install --no-dev"
+            },
+            "--optimize-autoloader": {
+                "how_to_use": "Otimiza autoload.",
+                "complete_command_to_use": "composer install -o"
+            },
+            "--no-interaction": {
+                "how_to_use": "Sem interação.",
+                "complete_command_to_use": "composer install -n"
+            },
+            "--prefer-dist": {
+                "how_to_use": "Prefere dist.",
+                "complete_command_to_use": "composer install --prefer-dist"
+            },
+            "--no-scripts": {
+                "how_to_use": "Sem scripts.",
+                "complete_command_to_use": "composer install --no-scripts"
+            },
+            "--dry-run": {
+                "how_to_use": "Simulação.",
+                "complete_command_to_use": "composer update --dry-run"
+            },
+            "--working-dir": {
+                "how_to_use": "Diretório.",
+                "complete_command_to_use": "composer --working-dir=/app install"
+            },
+            "--profile": {
+                "how_to_use": "Perfil.",
+                "complete_command_to_use": "composer install --profile"
+            },
+            "--verbose": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "composer install -vvv"
+            }
+        }
+    },
+    "bundle": {
+        "name": "bundle",
+        "description": "Gestor de gems Ruby.",
+        "complete_command_to_use": "bundle install",
+        "args": {
+            "install": {
+                "how_to_use": "Instala gems.",
+                "complete_command_to_use": "bundle install"
+            },
+            "update": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "bundle update"
+            },
+            "exec": {
+                "how_to_use": "Executa.",
+                "complete_command_to_use": "bundle exec rails server"
+            },
+            "add": {
+                "how_to_use": "Adiciona gem.",
+                "complete_command_to_use": "bundle add rails"
+            },
+            "remove": {
+                "how_to_use": "Remove gem.",
+                "complete_command_to_use": "bundle remove rails"
+            },
+            "show": {
+                "how_to_use": "Mostra.",
+                "complete_command_to_use": "bundle show rails"
+            },
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "bundle list"
+            },
+            "check": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "bundle check"
+            },
+            "clean": {
+                "how_to_use": "Limpa.",
+                "complete_command_to_use": "bundle clean --force"
+            },
+            "config": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "bundle config list"
+            },
+            "init": {
+                "how_to_use": "Inicializa.",
+                "complete_command_to_use": "bundle init"
+            },
+            "lock": {
+                "how_to_use": "Gera lockfile.",
+                "complete_command_to_use": "bundle lock"
+            },
+            "platform": {
+                "how_to_use": "Plataformas.",
+                "complete_command_to_use": "bundle platform"
+            },
+            "viz": {
+                "how_to_use": "Grafo.",
+                "complete_command_to_use": "bundle viz"
+            },
+            "--path": {
+                "how_to_use": "Caminho.",
+                "complete_command_to_use": "bundle config set path vendor/bundle"
+            },
+            "--without": {
+                "how_to_use": "Sem grupo.",
+                "complete_command_to_use": "bundle install --without development test"
+            },
+            "--deployment": {
+                "how_to_use": "Deploy.",
+                "complete_command_to_use": "bundle install --deployment"
+            },
+            "--frozen": {
+                "how_to_use": "Frozen.",
+                "complete_command_to_use": "bundle install --frozen"
+            },
+            "--jobs": {
+                "how_to_use": "Paralelismo.",
+                "complete_command_to_use": "bundle install -j4"
+            },
+            "--retry": {
+                "how_to_use": "Tentativas.",
+                "complete_command_to_use": "bundle install --retry=3"
+            },
+            "--quiet": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "bundle install --quiet"
+            },
+            "--verbose": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "bundle install --verbose"
+            }
+        }
+    },
+    "gem": {
+        "name": "gem",
+        "description": "Gestor de pacotes RubyGems.",
+        "complete_command_to_use": "gem install rails",
+        "args": {
+            "install": {
+                "how_to_use": "Instala gem.",
+                "complete_command_to_use": "gem install rails"
+            },
+            "uninstall": {
+                "how_to_use": "Desinstala.",
+                "complete_command_to_use": "gem uninstall rails"
+            },
+            "update": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "gem update --system"
+            },
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "gem list"
+            },
+            "search": {
+                "how_to_use": "Pesquisa.",
+                "complete_command_to_use": "gem search -r rails"
+            },
+            "info": {
+                "how_to_use": "Info.",
+                "complete_command_to_use": "gem info rails"
+            },
+            "which": {
+                "how_to_use": "Localiza.",
+                "complete_command_to_use": "gem which rails"
+            },
+            "contents": {
+                "how_to_use": "Conteúdo.",
+                "complete_command_to_use": "gem contents rails"
+            },
+            "environment": {
+                "how_to_use": "Ambiente.",
+                "complete_command_to_use": "gem environment"
+            },
+            "sources": {
+                "how_to_use": "Fontes.",
+                "complete_command_to_use": "gem sources --list"
+            },
+            "build": {
+                "how_to_use": "Constrói gem.",
+                "complete_command_to_use": "gem build meu.gemspec"
+            },
+            "specification": {
+                "how_to_use": "Especificação.",
+                "complete_command_to_use": "gem specification rails"
+            },
+            "prune": {
+                "how_to_use": "Remove versões antigas.",
+                "complete_command_to_use": "gem prune"
+            },
+            "cleanup": {
+                "how_to_use": "Limpa.",
+                "complete_command_to_use": "gem cleanup"
+            },
+            "-v": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "gem install rails -v 7.0.0"
+            },
+            "--no-document": {
+                "how_to_use": "Sem documentação.",
+                "complete_command_to_use": "gem install rails --no-document"
+            },
+            "--local": {
+                "how_to_use": "Local.",
+                "complete_command_to_use": "gem install --local meu.gem"
+            },
+            "--remote": {
+                "how_to_use": "Remoto.",
+                "complete_command_to_use": "gem install --remote rails"
+            },
+            "--force": {
+                "how_to_use": "Força.",
+                "complete_command_to_use": "gem install rails --force"
+            },
+            "--install-dir": {
+                "how_to_use": "Diretório.",
+                "complete_command_to_use": "gem install rails --install-dir /gems"
+            },
+            "--source": {
+                "how_to_use": "Fonte.",
+                "complete_command_to_use": "gem install rails --source https://rubygems.org"
+            },
+            "--user-install": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "gem install rails --user-install"
+            }
+        }
+    }
+}

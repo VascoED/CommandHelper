@@ -1,0 +1,32 @@
+{
+    "python": {
+        "name": "python",
+        "description": "Executa o interpretador Python / scripts.",
+        "complete_command_to_use": "python CommandHelper.py",
+        "args": {
+            "-m": {
+                "how_to_use": "Executa um módulo como script (ex: venv, pip, nuitka).",
+                "complete_command_to_use": "python -m venv .venv"
+            },
+            "-c": {
+                "how_to_use": "Executa código Python diretamente na linha de comando.",
+                "complete_command_to_use": "python -c \"print('ola')\""
+            }
+        }
+    },
+    "pip": {
+        "name": "pip",
+        "description": "Gestor de pacotes do Python.",
+        "complete_command_to_use": "pip install requests",
+        "args": {
+            "install": {
+                "how_to_use": "Instala um pacote (use -r para requirements.txt).",
+                "complete_command_to_use": "pip install -r requirements.txt"
+            },
+            "list": {
+                "how_to_use": "Lista os pacotes instalados.",
+                "complete_command_to_use": "pip list"
+            }
+        }
+    }
+}

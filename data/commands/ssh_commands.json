@@ -1,0 +1,47 @@
+{
+    "ssh": {
+        "name": "ssh",
+        "description": "Liga-se a uma máquina remota por Secure Shell.",
+        "complete_command_to_use": "ssh utilizador@servidor",
+        "args": {
+            "-p": {
+                "how_to_use": "Especifica a porta SSH (padrão: 22).",
+                "complete_command_to_use": "ssh -p 2222 utilizador@servidor"
+            },
+            "-i": {
+                "how_to_use": "Usa um ficheiro de chave privada específico.",
+                "complete_command_to_use": "ssh -i ~/.ssh/id_ed25519 utilizador@servidor"
+            },
+            "-L": {
+                "how_to_use": "Túnel local: redireciona uma porta local para o servidor remoto.",
+                "complete_command_to_use": "ssh -L 8080:localhost:80 utilizador@servidor"
+            }
+        }
+    },
+    "scp": {
+        "name": "scp",
+        "description": "Copia ficheiros entre máquinas via SSH.",
+        "complete_command_to_use": "scp ficheiro.txt utilizador@servidor:/tmp/",
+        "args": {
+            "-r": {
+                "how_to_use": "Copia diretórios recursivamente.",
+                "complete_command_to_use": "scp -r ./pasta utilizador@servidor:/tmp/"
+            },
+            "-P": {
+                "how_to_use": "Especifica a porta SSH (maiúscula, diferente do 'ssh -p').",
+                "complete_command_to_use": "scp -P 2222 ficheiro.txt utilizador@servidor:/tmp/"
+            }
+        }
+    },
+    "ssh-keygen": {
+        "name": "ssh-keygen",
+        "description": "Gere pares de chaves SSH (pública/privada).",
+        "complete_command_to_use": "ssh-keygen -t ed25519",
+        "args": {
+            "-t": {
+                "how_to_use": "Tipo de chave: ed25519, rsa, ecdsa.",
+                "complete_command_to_use": "ssh-keygen -t ed25519 -C \"email@exemplo.com\""
+            }
+        }
+    }
+}

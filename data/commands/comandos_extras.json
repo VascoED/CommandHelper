@@ -1,0 +1,4428 @@
+{
+    "bash": {
+        "name": "bash",
+        "description": "Interpretador de comandos Bourne Again.",
+        "complete_command_to_use": "bash -c 'echo ola'",
+        "args": {
+            "-c": {
+                "how_to_use": "Executa comando.",
+                "complete_command_to_use": "bash -c 'echo ola'"
+            },
+            "-i": {
+                "how_to_use": "Interativo.",
+                "complete_command_to_use": "bash -i"
+            },
+            "-l": {
+                "how_to_use": "Login shell.",
+                "complete_command_to_use": "bash -l"
+            },
+            "-r": {
+                "how_to_use": "Modo restrito.",
+                "complete_command_to_use": "bash -r"
+            },
+            "-n": {
+                "how_to_use": "Verifica sintaxe.",
+                "complete_command_to_use": "bash -n script.sh"
+            },
+            "-v": {
+                "how_to_use": "Imprime linhas lidas.",
+                "complete_command_to_use": "bash -v script.sh"
+            },
+            "-x": {
+                "how_to_use": "Rastreia comandos.",
+                "complete_command_to_use": "bash -x script.sh"
+            },
+            "-e": {
+                "how_to_use": "Sai em erro.",
+                "complete_command_to_use": "bash -e script.sh"
+            },
+            "-u": {
+                "how_to_use": "Erro em variável não definida.",
+                "complete_command_to_use": "bash -u script.sh"
+            },
+            "-o": {
+                "how_to_use": "Opção.",
+                "complete_command_to_use": "bash -o pipefail script.sh"
+            },
+            "-O": {
+                "how_to_use": "Opção de shopt.",
+                "complete_command_to_use": "bash -O extglob script.sh"
+            },
+            "-s": {
+                "how_to_use": "Lê da stdin.",
+                "complete_command_to_use": "echo 'echo ola' | bash -s"
+            },
+            "--noprofile": {
+                "how_to_use": "Sem perfil.",
+                "complete_command_to_use": "bash --noprofile"
+            },
+            "--norc": {
+                "how_to_use": "Sem .bashrc.",
+                "complete_command_to_use": "bash --norc"
+            },
+            "--rcfile": {
+                "how_to_use": "Ficheiro rc.",
+                "complete_command_to_use": "bash --rcfile /tmp/rc"
+            },
+            "--init-file": {
+                "how_to_use": "Ficheiro init.",
+                "complete_command_to_use": "bash --init-file /tmp/init"
+            },
+            "--posix": {
+                "how_to_use": "Modo POSIX.",
+                "complete_command_to_use": "bash --posix"
+            },
+            "--debugger": {
+                "how_to_use": "Modo debugger.",
+                "complete_command_to_use": "bash --debugger script.sh"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "bash --version"
+            }
+        }
+    },
+    "sh": {
+        "name": "sh",
+        "description": "Interpretador POSIX sh.",
+        "complete_command_to_use": "sh script.sh",
+        "args": {
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "sh -c 'echo ola'"
+            },
+            "-i": {
+                "how_to_use": "Interativo.",
+                "complete_command_to_use": "sh -i"
+            },
+            "-n": {
+                "how_to_use": "Sintaxe.",
+                "complete_command_to_use": "sh -n script.sh"
+            },
+            "-u": {
+                "how_to_use": "Variáveis não definidas.",
+                "complete_command_to_use": "sh -u script.sh"
+            },
+            "-x": {
+                "how_to_use": "Trace.",
+                "complete_command_to_use": "sh -x script.sh"
+            },
+            "-e": {
+                "how_to_use": "Sai em erro.",
+                "complete_command_to_use": "sh -e script.sh"
+            },
+            "-s": {
+                "how_to_use": "Stdin.",
+                "complete_command_to_use": "echo 'echo ola' | sh -s"
+            }
+        }
+    },
+    "zsh": {
+        "name": "zsh",
+        "description": "Interpretador Z shell.",
+        "complete_command_to_use": "zsh -c 'echo ola'",
+        "args": {
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "zsh -c 'echo ola'"
+            },
+            "-i": {
+                "how_to_use": "Interativo.",
+                "complete_command_to_use": "zsh -i"
+            },
+            "-l": {
+                "how_to_use": "Login.",
+                "complete_command_to_use": "zsh -l"
+            },
+            "-f": {
+                "how_to_use": "Sem rc.",
+                "complete_command_to_use": "zsh -f"
+            },
+            "-n": {
+                "how_to_use": "Sintaxe.",
+                "complete_command_to_use": "zsh -n script.zsh"
+            },
+            "-x": {
+                "how_to_use": "Trace.",
+                "complete_command_to_use": "zsh -x script.zsh"
+            },
+            "-d": {
+                "how_to_use": "Fica no diretório.",
+                "complete_command_to_use": "zsh -d"
+            }
+        }
+    },
+    "fish": {
+        "name": "fish",
+        "description": "Shell amigável fish.",
+        "complete_command_to_use": "fish -c 'echo ola'",
+        "args": {
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "fish -c 'echo ola'"
+            },
+            "-i": {
+                "how_to_use": "Interativo.",
+                "complete_command_to_use": "fish -i"
+            },
+            "-l": {
+                "how_to_use": "Login.",
+                "complete_command_to_use": "fish -l"
+            },
+            "-n": {
+                "how_to_use": "Sintaxe.",
+                "complete_command_to_use": "fish -n script.fish"
+            },
+            "-N": {
+                "how_to_use": "Sem config.",
+                "complete_command_to_use": "fish -N"
+            },
+            "-d": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "fish -d"
+            }
+        }
+    },
+    "dash": {
+        "name": "dash",
+        "description": "Shell POSIX leve.",
+        "complete_command_to_use": "dash -c 'echo ola'",
+        "args": {
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "dash -c 'echo ola'"
+            },
+            "-n": {
+                "how_to_use": "Sintaxe.",
+                "complete_command_to_use": "dash -n script.sh"
+            },
+            "-i": {
+                "how_to_use": "Interativo.",
+                "complete_command_to_use": "dash -i"
+            }
+        }
+    },
+    "ksh": {
+        "name": "ksh",
+        "description": "Korn shell.",
+        "complete_command_to_use": "ksh -c 'echo ola'",
+        "args": {
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "ksh -c 'echo ola'"
+            },
+            "-i": {
+                "how_to_use": "Interativo.",
+                "complete_command_to_use": "ksh -i"
+            },
+            "-l": {
+                "how_to_use": "Login.",
+                "complete_command_to_use": "ksh -l"
+            },
+            "-n": {
+                "how_to_use": "Sintaxe.",
+                "complete_command_to_use": "ksh -n script.ksh"
+            },
+            "-x": {
+                "how_to_use": "Trace.",
+                "complete_command_to_use": "ksh -x script.ksh"
+            }
+        }
+    },
+    "tcsh": {
+        "name": "tcsh",
+        "description": "C shell melhorado.",
+        "complete_command_to_use": "tcsh -c 'echo ola'",
+        "args": {
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "tcsh -c 'echo ola'"
+            },
+            "-i": {
+                "how_to_use": "Interativo.",
+                "complete_command_to_use": "tcsh -i"
+            },
+            "-f": {
+                "how_to_use": "Sem rc.",
+                "complete_command_to_use": "tcsh -f"
+            },
+            "-n": {
+                "how_to_use": "Sintaxe.",
+                "complete_command_to_use": "tcsh -n script.csh"
+            }
+        }
+    },
+    "csh": {
+        "name": "csh",
+        "description": "C shell.",
+        "complete_command_to_use": "csh -c 'echo ola'",
+        "args": {
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "csh -c 'echo ola'"
+            },
+            "-i": {
+                "how_to_use": "Interativo.",
+                "complete_command_to_use": "csh -i"
+            },
+            "-f": {
+                "how_to_use": "Sem rc.",
+                "complete_command_to_use": "csh -f"
+            },
+            "-n": {
+                "how_to_use": "Sintaxe.",
+                "complete_command_to_use": "csh -n script.csh"
+            }
+        }
+    },
+    "screen": {
+        "name": "screen",
+        "description": "Multiplexador de terminal.",
+        "complete_command_to_use": "screen -S trabalho",
+        "args": {
+            "-S": {
+                "how_to_use": "Nome da sessão.",
+                "complete_command_to_use": "screen -S trabalho"
+            },
+            "-r": {
+                "how_to_use": "Retoma sessão.",
+                "complete_command_to_use": "screen -r trabalho"
+            },
+            "-R": {
+                "how_to_use": "Retoma ou cria.",
+                "complete_command_to_use": "screen -R trabalho"
+            },
+            "-d": {
+                "how_to_use": "Destaca sessão.",
+                "complete_command_to_use": "screen -d trabalho"
+            },
+            "-d -r": {
+                "how_to_use": "Destaca e retoma.",
+                "complete_command_to_use": "screen -d -r trabalho"
+            },
+            "-ls": {
+                "how_to_use": "Lista sessões.",
+                "complete_command_to_use": "screen -ls"
+            },
+            "-list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "screen -list"
+            },
+            "-X": {
+                "how_to_use": "Comando em sessão.",
+                "complete_command_to_use": "screen -S trabalho -X quit"
+            },
+            "-x": {
+                "how_to_use": "Anexa a sessão já anexada.",
+                "complete_command_to_use": "screen -x trabalho"
+            },
+            "-a": {
+                "how_to_use": "Mostra todas.",
+                "complete_command_to_use": "screen -a"
+            },
+            "-A": {
+                "how_to_use": "Ajusta window size.",
+                "complete_command_to_use": "screen -A"
+            },
+            "-D": {
+                "how_to_use": "Desconecta tudo.",
+                "complete_command_to_use": "screen -D"
+            },
+            "-e": {
+                "how_to_use": "Define tecla de escape.",
+                "complete_command_to_use": "screen -e ^Jj"
+            },
+            "-h": {
+                "how_to_use": "Define histórico.",
+                "complete_command_to_use": "screen -h 1000"
+            },
+            "-O": {
+                "how_to_use": "Otimiza.",
+                "complete_command_to_use": "screen -O"
+            },
+            "-s": {
+                "how_to_use": "Define shell.",
+                "complete_command_to_use": "screen -s /bin/zsh"
+            },
+            "-t": {
+                "how_to_use": "Título.",
+                "complete_command_to_use": "screen -t 'meu titulo'"
+            },
+            "-U": {
+                "how_to_use": "UTF-8.",
+                "complete_command_to_use": "screen -U"
+            },
+            "-w": {
+                "how_to_use": "Trava escrita.",
+                "complete_command_to_use": "screen -w"
+            },
+            "-W": {
+                "how_to_use": "Muda dir de trabalho.",
+                "complete_command_to_use": "screen -W /tmp"
+            }
+        }
+    },
+    "tmux": {
+        "name": "tmux",
+        "description": "Multiplexador de terminal moderno.",
+        "complete_command_to_use": "tmux new -s trabalho",
+        "args": {
+            "new": {
+                "how_to_use": "Nova sessão.",
+                "complete_command_to_use": "tmux new -s trabalho"
+            },
+            "new-session": {
+                "how_to_use": "Nova sessão.",
+                "complete_command_to_use": "tmux new-session -d -s trabalho"
+            },
+            "attach": {
+                "how_to_use": "Anexa.",
+                "complete_command_to_use": "tmux attach -t trabalho"
+            },
+            "a": {
+                "how_to_use": "Anexa.",
+                "complete_command_to_use": "tmux a -t trabalho"
+            },
+            "detach": {
+                "how_to_use": "Destaca.",
+                "complete_command_to_use": "tmux detach"
+            },
+            "ls": {
+                "how_to_use": "Lista sessões.",
+                "complete_command_to_use": "tmux ls"
+            },
+            "list-sessions": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "tmux list-sessions"
+            },
+            "kill-session": {
+                "how_to_use": "Mata sessão.",
+                "complete_command_to_use": "tmux kill-session -t trabalho"
+            },
+            "kill-server": {
+                "how_to_use": "Mata servidor.",
+                "complete_command_to_use": "tmux kill-server"
+            },
+            "switch": {
+                "how_to_use": "Troca sessão.",
+                "complete_command_to_use": "tmux switch -t trabalho"
+            },
+            "rename": {
+                "how_to_use": "Renomeia.",
+                "complete_command_to_use": "tmux rename-session -t trabalho novo"
+            },
+            "new-window": {
+                "how_to_use": "Nova janela.",
+                "complete_command_to_use": "tmux new-window -n editor"
+            },
+            "split-window": {
+                "how_to_use": "Divide janela.",
+                "complete_command_to_use": "tmux split-window -h"
+            },
+            "list-windows": {
+                "how_to_use": "Lista janelas.",
+                "complete_command_to_use": "tmux list-windows"
+            },
+            "select-window": {
+                "how_to_use": "Seleciona janela.",
+                "complete_command_to_use": "tmux select-window -t 1"
+            },
+            "rename-window": {
+                "how_to_use": "Renomeia janela.",
+                "complete_command_to_use": "tmux rename-window -t 1 editor"
+            },
+            "kill-window": {
+                "how_to_use": "Mata janela.",
+                "complete_command_to_use": "tmux kill-window -t 1"
+            },
+            "split-pane": {
+                "how_to_use": "Divide painel.",
+                "complete_command_to_use": "tmux split-window -v"
+            },
+            "list-panes": {
+                "how_to_use": "Lista painéis.",
+                "complete_command_to_use": "tmux list-panes"
+            },
+            "select-pane": {
+                "how_to_use": "Seleciona painel.",
+                "complete_command_to_use": "tmux select-pane -t 0"
+            },
+            "send-keys": {
+                "how_to_use": "Envia teclas.",
+                "complete_command_to_use": "tmux send-keys -t 0 'ls' Enter"
+            },
+            "capture-pane": {
+                "how_to_use": "Captura painel.",
+                "complete_command_to_use": "tmux capture-pane -p"
+            },
+            "display-message": {
+                "how_to_use": "Mensagem.",
+                "complete_command_to_use": "tmux display-message 'ola'"
+            },
+            "set": {
+                "how_to_use": "Define opção.",
+                "complete_command_to_use": "tmux set -g mouse on"
+            },
+            "set-option": {
+                "how_to_use": "Opção.",
+                "complete_command_to_use": "tmux set-option -g status-utf8 on"
+            },
+            "set-hook": {
+                "how_to_use": "Hook.",
+                "complete_command_to_use": "tmux set-hook -g after-split-window 'select-pane -L'"
+            },
+            "show": {
+                "how_to_use": "Mostra opções.",
+                "complete_command_to_use": "tmux show -g"
+            },
+            "show-options": {
+                "how_to_use": "Mostra.",
+                "complete_command_to_use": "tmux show-options -g"
+            },
+            "source-file": {
+                "how_to_use": "Carrega config.",
+                "complete_command_to_use": "tmux source-file ~/.tmux.conf"
+            },
+            "server-info": {
+                "how_to_use": "Info do servidor.",
+                "complete_command_to_use": "tmux server-info"
+            },
+            "info": {
+                "how_to_use": "Info.",
+                "complete_command_to_use": "tmux info"
+            },
+            "-f": {
+                "how_to_use": "Ficheiro config.",
+                "complete_command_to_use": "tmux -f /tmp/tmux.conf new"
+            },
+            "-L": {
+                "how_to_use": "Socket.",
+                "complete_command_to_use": "tmux -L meu new"
+            },
+            "-S": {
+                "how_to_use": "Socket path.",
+                "complete_command_to_use": "tmux -S /tmp/tmux.sock new"
+            },
+            "-u": {
+                "how_to_use": "UTF-8.",
+                "complete_command_to_use": "tmux -u new"
+            },
+            "-w": {
+                "how_to_use": "Large mode.",
+                "complete_command_to_use": "tmux -w new"
+            },
+            "-2": {
+                "how_to_use": "256 cores.",
+                "complete_command_to_use": "tmux -2 new"
+            },
+            "-8": {
+                "how_to_use": "True color.",
+                "complete_command_to_use": "tmux -8 new"
+            },
+            "-C": {
+                "how_to_use": "Control mode.",
+                "complete_command_to_use": "tmux -C attach"
+            },
+            "-V": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "tmux -V"
+            },
+            "-d": {
+                "how_to_use": "Desanexado.",
+                "complete_command_to_use": "tmux new -d -s bg"
+            }
+        }
+    },
+    "vim": {
+        "name": "vim",
+        "description": "Editor de texto modal.",
+        "complete_command_to_use": "vim ficheiro.txt",
+        "args": {
+            "-R": {
+                "how_to_use": "Só leitura.",
+                "complete_command_to_use": "vim -R ficheiro.txt"
+            },
+            "-r": {
+                "how_to_use": "Recupera swap.",
+                "complete_command_to_use": "vim -r ficheiro.txt"
+            },
+            "-d": {
+                "how_to_use": "Diff mode.",
+                "complete_command_to_use": "vim -d a.txt b.txt"
+            },
+            "-D": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "vim -D ficheiro.txt"
+            },
+            "-e": {
+                "how_to_use": "Modo Ex.",
+                "complete_command_to_use": "vim -e ficheiro.txt"
+            },
+            "-E": {
+                "how_to_use": "Modo Ex melhorado.",
+                "complete_command_to_use": "vim -E ficheiro.txt"
+            },
+            "-s": {
+                "how_to_use": "Script silencioso.",
+                "complete_command_to_use": "vim -s script.vim ficheiro.txt"
+            },
+            "-t": {
+                "how_to_use": "Vai para tag.",
+                "complete_command_to_use": "vim -t nome_tag"
+            },
+            "-T": {
+                "how_to_use": "Terminal.",
+                "complete_command_to_use": "vim -T dumb"
+            },
+            "-u": {
+                "how_to_use": "Vimrc.",
+                "complete_command_to_use": "vim -u NONE ficheiro.txt"
+            },
+            "-U": {
+                "how_to_use": "Vimrc remoto.",
+                "complete_command_to_use": "vim -U NONE ficheiro.txt"
+            },
+            "-i": {
+                "how_to_use": "Viminfo.",
+                "complete_command_to_use": "vim -i NONE ficheiro.txt"
+            },
+            "-n": {
+                "how_to_use": "Sem swap.",
+                "complete_command_to_use": "vim -n ficheiro.txt"
+            },
+            "-N": {
+                "how_to_use": "Sem compatibilidade.",
+                "complete_command_to_use": "vim -N ficheiro.txt"
+            },
+            "-b": {
+                "how_to_use": "Modo binário.",
+                "complete_command_to_use": "vim -b ficheiro.bin"
+            },
+            "-B": {
+                "how_to_use": "Modobinary.",
+                "complete_command_to_use": "vim -B ficheiro.bin"
+            },
+            "-C": {
+                "how_to_use": "Modo compatibilidade.",
+                "complete_command_to_use": "vim -C ficheiro.txt"
+            },
+            "-F": {
+                "how_to_use": "Startinsert.",
+                "complete_command_to_use": "vim -F ficheiro.txt"
+            },
+            "-g": {
+                "how_to_use": "GUI.",
+                "complete_command_to_use": "vim -g ficheiro.txt"
+            },
+            "-f": {
+                "how_to_use": "Foreground.",
+                "complete_command_to_use": "vim -f ficheiro.txt"
+            },
+            "-v": {
+                "how_to_use": "Modo vi.",
+                "complete_command_to_use": "vim -v ficheiro.txt"
+            },
+            "-y": {
+                "how_to_use": "Modo simples.",
+                "complete_command_to_use": "vim -y ficheiro.txt"
+            },
+            "-Z": {
+                "how_to_use": "Modo restrito.",
+                "complete_command_to_use": "vim -Z ficheiro.txt"
+            },
+            "--clean": {
+                "how_to_use": "Sem config.",
+                "complete_command_to_use": "vim --clean ficheiro.txt"
+            },
+            "--not-a-term": {
+                "how_to_use": "Não é terminal.",
+                "complete_command_to_use": "vim --not-a-term ficheiro.txt"
+            },
+            "--cmd": {
+                "how_to_use": "Comando inicial.",
+                "complete_command_to_use": "vim --cmd 'set number' ficheiro.txt"
+            },
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "vim -c 'set number' ficheiro.txt"
+            },
+            "+": {
+                "how_to_use": "Vai para linha.",
+                "complete_command_to_use": "vim +10 ficheiro.txt"
+            },
+            "+/": {
+                "how_to_use": "Procura.",
+                "complete_command_to_use": "vim +/erro ficheiro.txt"
+            }
+        }
+    },
+    "nvim": {
+        "name": "nvim",
+        "description": "Neovim - editor moderno.",
+        "complete_command_to_use": "nvim ficheiro.txt",
+        "args": {
+            "--clean": {
+                "how_to_use": "Sem config.",
+                "complete_command_to_use": "nvim --clean ficheiro.txt"
+            },
+            "-u": {
+                "how_to_use": "Config.",
+                "complete_command_to_use": "nvim -u init.lua ficheiro.txt"
+            },
+            "--headless": {
+                "how_to_use": "Sem interface.",
+                "complete_command_to_use": "nvim --headless -c 'qa!'"
+            },
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "nvim -c 'set number' ficheiro.txt"
+            },
+            "-i": {
+                "how_to_use": "Shada.",
+                "complete_command_to_use": "nvim -i NONE ficheiro.txt"
+            },
+            "-n": {
+                "how_to_use": "Sem swap.",
+                "complete_command_to_use": "nvim -n ficheiro.txt"
+            },
+            "-R": {
+                "how_to_use": "Só leitura.",
+                "complete_command_to_use": "nvim -R ficheiro.txt"
+            },
+            "-d": {
+                "how_to_use": "Diff.",
+                "complete_command_to_use": "nvim -d a.txt b.txt"
+            },
+            "-e": {
+                "how_to_use": "Ex mode.",
+                "complete_command_to_use": "nvim -e ficheiro.txt"
+            },
+            "-s": {
+                "how_to_use": "Silent.",
+                "complete_command_to_use": "nvim -s script.vim"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "nvim --version"
+            }
+        }
+    },
+    "nano": {
+        "name": "nano",
+        "description": "Editor de texto simples.",
+        "complete_command_to_use": "nano ficheiro.txt",
+        "args": {
+            "-B": {
+                "how_to_use": "Sem backup.",
+                "complete_command_to_use": "nano -B ficheiro.txt"
+            },
+            "-C": {
+                "how_to_use": "Suspende ao trocar buffer.",
+                "complete_command_to_use": "nano -C ficheiro.txt"
+            },
+            "-D": {
+                "how_to_use": "Anula autoindent.",
+                "complete_command_to_use": "nano -D ficheiro.txt"
+            },
+            "-E": {
+                "how_to_use": "Tab para espaços.",
+                "complete_command_to_use": "nano -E ficheiro.txt"
+            },
+            "-F": {
+                "how_to_use": "Suaves.",
+                "complete_command_to_use": "nano -F ficheiro.txt"
+            },
+            "-G": {
+                "how_to_use": "Não quebra linhas longas.",
+                "complete_command_to_use": "nano -G ficheiro.txt"
+            },
+            "-H": {
+                "how_to_use": "Sem help.",
+                "complete_command_to_use": "nano -H ficheiro.txt"
+            },
+            "-I": {
+                "how_to_use": "Sem autoindent.",
+                "complete_command_to_use": "nano -I ficheiro.txt"
+            },
+            "-K": {
+                "how_to_use": "Muda atalhos.",
+                "complete_command_to_use": "nano -K ficheiro.txt"
+            },
+            "-L": {
+                "how_to_use": "Mostra linhas.",
+                "complete_command_to_use": "nano -L ficheiro.txt"
+            },
+            "-M": {
+                "how_to_use": "Modo mouse.",
+                "complete_command_to_use": "nano -M ficheiro.txt"
+            },
+            "-N": {
+                "how_to_use": "Números.",
+                "complete_command_to_use": "nano -N ficheiro.txt"
+            },
+            "-O": {
+                "how_to_use": "Define atalhos.",
+                "complete_command_to_use": "nano -O ficheiro.txt"
+            },
+            "-P": {
+                "how_to_use": "Pergunta ao sair.",
+                "complete_command_to_use": "nano -P ficheiro.txt"
+            },
+            "-Q": {
+                "how_to_use": "Quebra linhas com N colunas.",
+                "complete_command_to_use": "nano -Q 80 ficheiro.txt"
+            },
+            "-R": {
+                "how_to_use": "Só leitura.",
+                "complete_command_to_use": "nano -R ficheiro.txt"
+            },
+            "-S": {
+                "how_to_use": "Suave scrolling.",
+                "complete_command_to_use": "nano -S ficheiro.txt"
+            },
+            "-T": {
+                "how_to_use": "Tamanho do tab.",
+                "complete_command_to_use": "nano -T 4 ficheiro.txt"
+            },
+            "-U": {
+                "how_to_use": "Sem update de registo.",
+                "complete_command_to_use": "nano -U ficheiro.txt"
+            },
+            "-V": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "nano -V"
+            },
+            "-W": {
+                "how_to_use": "Não wraps.",
+                "complete_command_to_use": "nano -W ficheiro.txt"
+            },
+            "-X": {
+                "how_to_use": "Navegação rápida.",
+                "complete_command_to_use": "nano -X ficheiro.txt"
+            },
+            "-Y": {
+                "how_to_use": "Syntax highlighting.",
+                "complete_command_to_use": "nano -Y sh ficheiro.txt"
+            },
+            "-Z": {
+                "how_to_use": "Espaço antes de nova linha.",
+                "complete_command_to_use": "nano -Z ficheiro.txt"
+            },
+            "-a": {
+                "how_to_use": "Mostra invisíveis.",
+                "complete_command_to_use": "nano -a ficheiro.txt"
+            },
+            "-b": {
+                "how_to_use": "Sem backups.",
+                "complete_command_to_use": "nano -b ficheiro.txt"
+            },
+            "-c": {
+                "how_to_use": "Confirma ao gravar.",
+                "complete_command_to_use": "nano -c ficheiro.txt"
+            },
+            "-d": {
+                "how_to_use": "Não usa sync.",
+                "complete_command_to_use": "nano -d ficheiro.txt"
+            },
+            "-e": {
+                "how_to_use": "Modo Emacs.",
+                "complete_command_to_use": "nano -e ficheiro.txt"
+            },
+            "-f": {
+                "how_to_use": "Múltiplos ficheiros.",
+                "complete_command_to_use": "nano -f a.txt b.txt"
+            },
+            "-g": {
+                "how_to_use": "Primeira linha do arquivo.",
+                "complete_command_to_use": "nano -g ficheiro.txt"
+            },
+            "-i": {
+                "how_to_use": "Autoindent.",
+                "complete_command_to_use": "nano -i ficheiro.txt"
+            },
+            "-j": {
+                "how_to_use": "Corrige行列.",
+                "complete_command_to_use": "nano -j ficheiro.txt"
+            },
+            "-k": {
+                "how_to_use": "Define atalhos.",
+                "complete_command_to_use": "nano -k ficheiro.txt"
+            },
+            "-l": {
+                "how_to_use": "Usa layout.",
+                "complete_command_to_use": "nano -l ficheiro.txt"
+            },
+            "-m": {
+                "how_to_use": "Modo mouse.",
+                "complete_command_to_use": "nano -m ficheiro.txt"
+            },
+            "-o": {
+                "how_to_use": "Diretório de backups.",
+                "complete_command_to_use": "nano -o /tmp ficheiro.txt"
+            },
+            "-p": {
+                "how_to_use": "Preserva",
+                "complete_command_to_use": "nano -p ficheiro.txt"
+            },
+            "-r": {
+                "how_to_use": "Regex search.",
+                "complete_command_to_use": "nano -r ficheiro.txt"
+            },
+            "-s": {
+                "how_to_use": "Suave.",
+                "complete_command_to_use": "nano -s ficheiro.txt"
+            },
+            "-t": {
+                "how_to_use": "Tamanho do tab.",
+                "complete_command_to_use": "nano -t 4 ficheiro.txt"
+            },
+            "-u": {
+                "how_to_use": "Config.",
+                "complete_command_to_use": "nano -u ~/.nanorc ficheiro.txt"
+            },
+            "-v": {
+                "how_to_use": "Visual mode.",
+                "complete_command_to_use": "nano -v ficheiro.txt"
+            },
+            "-w": {
+                "how_to_use": "Não adiciona newline.",
+                "complete_command_to_use": "nano -w ficheiro.txt"
+            },
+            "-x": {
+                "how_to_use": "Sem help de teclas.",
+                "complete_command_to_use": "nano -x ficheiro.txt"
+            },
+            "-y": {
+                "how_to_use": "Syntax.",
+                "complete_command_to_use": "nano -y sh ficheiro.txt"
+            },
+            "-z": {
+                "how_to_use": "Suspende.",
+                "complete_command_to_use": "nano -z ficheiro.txt"
+            }
+        }
+    },
+    "emacs": {
+        "name": "emacs",
+        "description": "Editor Emacs.",
+        "complete_command_to_use": "emacs ficheiro.txt",
+        "args": {
+            "-nw": {
+                "how_to_use": "Sem GUI (terminal).",
+                "complete_command_to_use": "emacs -nw ficheiro.txt"
+            },
+            "-Q": {
+                "how_to_use": "Sem init.",
+                "complete_command_to_use": "emacs -Q ficheiro.txt"
+            },
+            "-q": {
+                "how_to_use": "Sem ~/.emacs.",
+                "complete_command_to_use": "emacs -q ficheiro.txt"
+            },
+            "-l": {
+                "how_to_use": "Carrega Lisp.",
+                "complete_command_to_use": "emacs -l init.el ficheiro.txt"
+            },
+            "-f": {
+                "how_to_use": "Executa função.",
+                "complete_command_to_use": "emacs -f text-mode ficheiro.txt"
+            },
+            "--batch": {
+                "how_to_use": "Modo batch.",
+                "complete_command_to_use": "emacs --batch -l script.el"
+            },
+            "--daemon": {
+                "how_to_use": "Modo daemon.",
+                "complete_command_to_use": "emacs --daemon"
+            },
+            "-c": {
+                "how_to_use": "Novo frame.",
+                "complete_command_to_use": "emacsclient -c ficheiro.txt"
+            },
+            "-t": {
+                "how_to_use": "Terminal.",
+                "complete_command_to_use": "emacsclient -t ficheiro.txt"
+            },
+            "-a": {
+                "how_to_use": "Editor alternativo.",
+                "complete_command_to_use": "emacsclient -a '' ficheiro.txt"
+            },
+            "-e": {
+                "how_to_use": "Avalia.",
+                "complete_command_to_use": "emacsclient -e '(message \"ola\")'"
+            },
+            "-s": {
+                "how_to_use": "Socket.",
+                "complete_command_to_use": "emacsclient -s /tmp/emacs.sock ficheiro.txt"
+            },
+            "-n": {
+                "how_to_use": "Não espera.",
+                "complete_command_to_use": "emacsclient -n ficheiro.txt"
+            },
+            "-w": {
+                "how_to_use": "Espera.",
+                "complete_command_to_use": "emacsclient -w ficheiro.txt"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "emacs --version"
+            }
+        }
+    },
+    "ed": {
+        "name": "ed",
+        "description": "Editor de linha simples.",
+        "complete_command_to_use": "ed ficheiro.txt",
+        "args": {
+            "-p": {
+                "how_to_use": "Mostra prompt.",
+                "complete_command_to_use": "ed -p '> ' ficheiro.txt"
+            },
+            "-s": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "ed -s ficheiro.txt"
+            },
+            "-v": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "ed -v ficheiro.txt"
+            }
+        }
+    },
+    "ex": {
+        "name": "ex",
+        "description": "Editor Ex (vi).",
+        "complete_command_to_use": "ex ficheiro.txt",
+        "args": {
+            "-s": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "ex -s ficheiro.txt"
+            },
+            "-R": {
+                "how_to_use": "Só leitura.",
+                "complete_command_to_use": "ex -R ficheiro.txt"
+            },
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "ex -c 'wq' ficheiro.txt"
+            }
+        }
+    },
+    "joe": {
+        "name": "joe",
+        "description": "Editor de texto Joe.",
+        "complete_command_to_use": "joe ficheiro.txt",
+        "args": {
+            "-asis": {
+                "how_to_use": "Sem conversão.",
+                "complete_command_to_use": "joe -asis ficheiro.txt"
+            },
+            "-autoindent": {
+                "how_to_use": "Autoindent.",
+                "complete_command_to_use": "joe -autoindent ficheiro.txt"
+            },
+            "-backpath": {
+                "how_to_use": "Path de backup.",
+                "complete_command_to_use": "joe -backpath /tmp ficheiro.txt"
+            },
+            "-beep": {
+                "how_to_use": "Beep.",
+                "complete_command_to_use": "joe -beep ficheiro.txt"
+            },
+            "-help": {
+                "how_to_use": "Ajuda.",
+                "complete_command_to_use": "joe --help"
+            },
+            "-keymap": {
+                "how_to_use": "Mapa de teclas.",
+                "complete_command_to_use": "joe -keymap emacs ficheiro.txt"
+            },
+            "-lines": {
+                "how_to_use": "Linhas.",
+                "complete_command_to_use": "joe -lines 40 ficheiro.txt"
+            },
+            "-nobackup": {
+                "how_to_use": "Sem backup.",
+                "complete_command_to_use": "joe -nobackup ficheiro.txt"
+            },
+            "-nonotab": {
+                "how_to_use": "Sem tabs.",
+                "complete_command_to_use": "joe -nonotab ficheiro.txt"
+            },
+            "-skiptop": {
+                "how_to_use": "Linhas no topo.",
+                "complete_command_to_use": "joe -skiptop 2 ficheiro.txt"
+            },
+            "-tabs": {
+                "how_to_use": "Tabs.",
+                "complete_command_to_use": "joe -tabs 4 ficheiro.txt"
+            },
+            "-version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "joe -version"
+            },
+            "-wordwrap": {
+                "how_to_use": "Word wrap.",
+                "complete_command_to_use": "joe -wordwrap ficheiro.txt"
+            }
+        }
+    },
+    "micro": {
+        "name": "micro",
+        "description": "Editor de terminal moderno.",
+        "complete_command_to_use": "micro ficheiro.txt",
+        "args": {
+            "-config": {
+                "how_to_use": "Ficheiro de configuração.",
+                "complete_command_to_use": "micro -config ~/.config/micro/settings.json ficheiro.txt"
+            },
+            "-version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "micro -version"
+            },
+            "-help": {
+                "how_to_use": "Ajuda.",
+                "complete_command_to_use": "micro -help"
+            }
+        }
+    },
+    "sqlite3": {
+        "name": "sqlite3",
+        "description": "Base de dados SQLite.",
+        "complete_command_to_use": "sqlite3 base.db",
+        "args": {
+            ".tables": {
+                "how_to_use": "Lista tabelas.",
+                "complete_command_to_use": "sqlite3 base.db '.tables'"
+            },
+            ".schema": {
+                "how_to_use": "Mostra esquema.",
+                "complete_command_to_use": "sqlite3 base.db '.schema'"
+            },
+            ".mode": {
+                "how_to_use": "Modo de saída.",
+                "complete_command_to_use": "sqlite3 base.db '.mode csv'"
+            },
+            ".import": {
+                "how_to_use": "Importa CSV.",
+                "complete_command_to_use": "sqlite3 base.db '.import dados.csv tabela'"
+            },
+            ".output": {
+                "how_to_use": "Ficheiro de saída.",
+                "complete_command_to_use": "sqlite3 base.db '.output saida.txt'"
+            },
+            ".backup": {
+                "how_to_use": "Backup.",
+                "complete_command_to_use": "sqlite3 base.db '.backup backup.db'"
+            },
+            ".restore": {
+                "how_to_use": "Restaura.",
+                "complete_command_to_use": "sqlite3 base.db '.restore backup.db'"
+            },
+            ".dump": {
+                "how_to_use": "Despeja base.",
+                "complete_command_to_use": "sqlite3 base.db '.dump'"
+            },
+            ".indices": {
+                "how_to_use": "Lista índices.",
+                "complete_command_to_use": "sqlite3 base.db '.indices'"
+            },
+            ".databases": {
+                "how_to_use": "Lista bases.",
+                "complete_command_to_use": "sqlite3 base.db '.databases'"
+            },
+            ".timeout": {
+                "how_to_use": "Timeout.",
+                "complete_command_to_use": "sqlite3 base.db '.timeout 5000'"
+            },
+            ".headers": {
+                "how_to_use": "Cabeçalhos.",
+                "complete_command_to_use": "sqlite3 base.db '.headers on'"
+            },
+            ".nullvalue": {
+                "how_to_use": "NULL.",
+                "complete_command_to_use": "sqlite3 base.db '.nullvalue N/A'"
+            },
+            ".exit": {
+                "how_to_use": "Sai.",
+                "complete_command_to_use": "sqlite3 base.db '.exit'"
+            }
+        }
+    },
+    "psql": {
+        "name": "psql",
+        "description": "Cliente PostgreSQL.",
+        "complete_command_to_use": "psql -U user -d base",
+        "args": {
+            "\\l": {
+                "how_to_use": "Lista bases.",
+                "complete_command_to_use": "psql -c '\\l'"
+            },
+            "\\dt": {
+                "how_to_use": "Lista tabelas.",
+                "complete_command_to_use": "psql -c '\\dt'"
+            },
+            "\\d": {
+                "how_to_use": "Descreve tabela.",
+                "complete_command_to_use": "psql -c '\\d tabela'"
+            },
+            "\\du": {
+                "how_to_use": "Lista utilizadores.",
+                "complete_command_to_use": "psql -c '\\du'"
+            },
+            "\\dn": {
+                "how_to_use": "Lista schemas.",
+                "complete_command_to_use": "psql -c '\\dn'"
+            },
+            "\\dv": {
+                "how_to_use": "Lista views.",
+                "complete_command_to_use": "psql -c '\\dv'"
+            },
+            "\\df": {
+                "how_to_use": "Lista funções.",
+                "complete_command_to_use": "psql -c '\\df'"
+            },
+            "\\x": {
+                "how_to_use": "Expandido.",
+                "complete_command_to_use": "psql -c '\\x on'"
+            },
+            "\\timing": {
+                "how_to_use": "Timing.",
+                "complete_command_to_use": "psql -c '\\timing on'"
+            },
+            "\\copy": {
+                "how_to_use": "Copy.",
+                "complete_command_to_use": "psql -c '\\copy tabela FROM ficheiro.csv CSV HEADER'"
+            },
+            "\\q": {
+                "how_to_use": "Sai.",
+                "complete_command_to_use": "psql -c '\\q'"
+            },
+            "\\conninfo": {
+                "how_to_use": "Info.",
+                "complete_command_to_use": "psql -c '\\conninfo'"
+            },
+            "\\encoding": {
+                "how_to_use": "Codificação.",
+                "complete_command_to_use": "psql -c '\\encoding UTF8'"
+            },
+            "\\pset": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "psql -c '\\pset format json'"
+            }
+        }
+    },
+    "mysql": {
+        "name": "mysql",
+        "description": "Cliente MySQL.",
+        "complete_command_to_use": "mysql -u user -p",
+        "args": {
+            "SHOW DATABASES": {
+                "how_to_use": "Lista bases.",
+                "complete_command_to_use": "mysql -e 'SHOW DATABASES;'"
+            },
+            "SHOW TABLES": {
+                "how_to_use": "Lista tabelas.",
+                "complete_command_to_use": "mysql -e 'SHOW TABLES;'"
+            },
+            "DESCRIBE": {
+                "how_to_use": "Descreve tabela.",
+                "complete_command_to_use": "mysql -e 'DESCRIBE tabela;'"
+            },
+            "CREATE DATABASE": {
+                "how_to_use": "Cria base.",
+                "complete_command_to_use": "mysql -e 'CREATE DATABASE minha;'"
+            },
+            "DROP DATABASE": {
+                "how_to_use": "Elimina base.",
+                "complete_command_to_use": "mysql -e 'DROP DATABASE minha;'"
+            },
+            "SELECT": {
+                "how_to_use": "Consulta.",
+                "complete_command_to_use": "mysql -e 'SELECT * FROM tabela;'"
+            },
+            "INSERT": {
+                "how_to_use": "Insere.",
+                "complete_command_to_use": "mysql -e \"INSERT INTO t VALUES (1,'a');\""
+            },
+            "UPDATE": {
+                "how_to_use": "Atualiza.",
+                "complete_command_to_use": "mysql -e \"UPDATE t SET a=1;\""
+            },
+            "DELETE": {
+                "how_to_use": "Elimina.",
+                "complete_command_to_use": "mysql -e 'DELETE FROM t WHERE a=1;'"
+            },
+            "GRANT": {
+                "how_to_use": "Permissões.",
+                "complete_command_to_use": "mysql -e \"GRANT ALL ON base.* TO 'user'@'localhost';\""
+            },
+            "CREATE USER": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "mysql -e \"CREATE USER 'joao'@'localhost' IDENTIFIED BY 'senha';\""
+            },
+            "FLUSH PRIVILEGES": {
+                "how_to_use": "Recarrega permissões.",
+                "complete_command_to_use": "mysql -e 'FLUSH PRIVILEGES;'"
+            },
+            "EXPLAIN": {
+                "how_to_use": "Plano de consulta.",
+                "complete_command_to_use": "mysql -e 'EXPLAIN SELECT * FROM t;'"
+            }
+        }
+    },
+    "mongod": {
+        "name": "mongod",
+        "description": "Servidor MongoDB.",
+        "complete_command_to_use": "mongod --dbpath /data/db",
+        "args": {
+            "--dbpath": {
+                "how_to_use": "Diretório de dados.",
+                "complete_command_to_use": "mongod --dbpath /data/db"
+            },
+            "--port": {
+                "how_to_use": "Porta.",
+                "complete_command_to_use": "mongod --port 27018"
+            },
+            "--bind_ip": {
+                "how_to_use": "Interface.",
+                "complete_command_to_use": "mongod --bind_ip 0.0.0.0"
+            },
+            "--logpath": {
+                "how_to_use": "Log.",
+                "complete_command_to_use": "mongod --logpath /var/log/mongod.log"
+            },
+            "--fork": {
+                "how_to_use": "Segundo plano.",
+                "complete_command_to_use": "mongod --fork --logpath /var/log/mongod.log"
+            },
+            "--auth": {
+                "how_to_use": "Autenticação.",
+                "complete_command_to_use": "mongod --auth --dbpath /data/db"
+            },
+            "--replSet": {
+                "how_to_use": "Replica set.",
+                "complete_command_to_use": "mongod --replSet rs0 --dbpath /data/db"
+            },
+            "--config": {
+                "how_to_use": "Ficheiro de config.",
+                "complete_command_to_use": "mongod --config /etc/mongod.conf"
+            },
+            "--shutdown": {
+                "how_to_use": "Desliga.",
+                "complete_command_to_use": "mongod --shutdown --dbpath /data/db"
+            },
+            "--upgrade": {
+                "how_to_use": "Atualiza dados.",
+                "complete_command_to_use": "mongod --upgrade --dbpath /data/db"
+            },
+            "--repair": {
+                "how_to_use": "Repara.",
+                "complete_command_to_use": "mongod --repair --dbpath /data/db"
+            },
+            "--quiet": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "mongod --quiet"
+            },
+            "--verbose": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "mongod -v"
+            }
+        }
+    },
+    "redis-server": {
+        "name": "redis-server",
+        "description": "Servidor Redis.",
+        "complete_command_to_use": "redis-server",
+        "args": {
+            "--port": {
+                "how_to_use": "Porta.",
+                "complete_command_to_use": "redis-server --port 6380"
+            },
+            "--bind": {
+                "how_to_use": "Endereço.",
+                "complete_command_to_use": "redis-server --bind 127.0.0.1"
+            },
+            "--daemonize": {
+                "how_to_use": "Daemon.",
+                "complete_command_to_use": "redis-server --daemonize yes"
+            },
+            "--requirepass": {
+                "how_to_use": "Senha.",
+                "complete_command_to_use": "redis-server --requirepass senha"
+            },
+            "--maxmemory": {
+                "how_to_use": "Memória máxima.",
+                "complete_command_to_use": "redis-server --maxmemory 512mb"
+            },
+            "--maxmemory-policy": {
+                "how_to_use": "Política.",
+                "complete_command_to_use": "redis-server --maxmemory-policy allkeys-lru"
+            },
+            "--appendonly": {
+                "how_to_use": "AOF.",
+                "complete_command_to_use": "redis-server --appendonly yes"
+            },
+            "--save": {
+                "how_to_use": "Persistência.",
+                "complete_command_to_use": "redis-server --save 60 1"
+            },
+            "--dir": {
+                "how_to_use": "Diretório.",
+                "complete_command_to_use": "redis-server --dir /var/lib/redis"
+            },
+            "--logfile": {
+                "how_to_use": "Log.",
+                "complete_command_to_use": "redis-server --logfile /var/log/redis.log"
+            },
+            "--config": {
+                "how_to_use": "Config.",
+                "complete_command_to_use": "redis-server /etc/redis/redis.conf"
+            },
+            "--cluster-enabled": {
+                "how_to_use": "Cluster.",
+                "complete_command_to_use": "redis-server --cluster-enabled yes"
+            },
+            "--tls-port": {
+                "how_to_use": "TLS.",
+                "complete_command_to_use": "redis-server --tls-port 6379"
+            },
+            "--test-memory": {
+                "how_to_use": "Teste de memória.",
+                "complete_command_to_use": "redis-server --test-memory 1024"
+            }
+        }
+    },
+    "postgres": {
+        "name": "postgres",
+        "description": "Servidor PostgreSQL.",
+        "complete_command_to_use": "postgres -D /var/lib/pgsql/data",
+        "args": {
+            "-D": {
+                "how_to_use": "Diretório de dados.",
+                "complete_command_to_use": "postgres -D /var/lib/pgsql/data"
+            },
+            "-c": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "postgres -c shared_buffers=256MB"
+            },
+            "-h": {
+                "how_to_use": "Host.",
+                "complete_command_to_use": "postgres -h localhost"
+            },
+            "-p": {
+                "how_to_use": "Porta.",
+                "complete_command_to_use": "postgres -p 5433"
+            },
+            "-k": {
+                "how_to_use": "Socket dir.",
+                "complete_command_to_use": "postgres -k /tmp"
+            },
+            "-F": {
+                "how_to_use": "Sem fsync.",
+                "complete_command_to_use": "postgres -F"
+            },
+            "-N": {
+                "how_to_use": "Sem texto.",
+                "complete_command_to_use": "postgres -N 100"
+            },
+            "-B": {
+                "how_to_use": "Buffers.",
+                "complete_command_to_use": "postgres -B 1000"
+            },
+            "-C": {
+                "how_to_use": "Mostra configuração.",
+                "complete_command_to_use": "postgres -C shared_buffers"
+            },
+            "-d": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "postgres -d 3"
+            },
+            "-e": {
+                "how_to_use": "Echo.",
+                "complete_command_to_use": "postgres -e"
+            },
+            "-s": {
+                "how_to_use": "Single-user.",
+                "complete_command_to_use": "postgres --single -D /data"
+            },
+            "-V": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "postgres -V"
+            }
+        }
+    },
+    "mysqld": {
+        "name": "mysqld",
+        "description": "Servidor MySQL.",
+        "complete_command_to_use": "mysqld --user=mysql",
+        "args": {
+            "--user": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "mysqld --user=mysql"
+            },
+            "--datadir": {
+                "how_to_use": "Dados.",
+                "complete_command_to_use": "mysqld --datadir=/var/lib/mysql"
+            },
+            "--socket": {
+                "how_to_use": "Socket.",
+                "complete_command_to_use": "mysqld --socket=/tmp/mysql.sock"
+            },
+            "--port": {
+                "how_to_use": "Porta.",
+                "complete_command_to_use": "mysqld --port=3307"
+            },
+            "--bind-address": {
+                "how_to_use": "Endereço.",
+                "complete_command_to_use": "mysqld --bind-address=0.0.0.0"
+            },
+            "--skip-networking": {
+                "how_to_use": "Sem rede.",
+                "complete_command_to_use": "mysqld --skip-networking"
+            },
+            "--default-storage-engine": {
+                "how_to_use": "Engine.",
+                "complete_command_to_use": "mysqld --default-storage-engine=InnoDB"
+            },
+            "--character-set-server": {
+                "how_to_use": "Charset.",
+                "complete_command_to_use": "mysqld --character-set-server=utf8mb4"
+            },
+            "--max-connections": {
+                "how_to_use": "Conexões.",
+                "complete_command_to_use": "mysqld --max-connections=200"
+            },
+            "--log-error": {
+                "how_to_use": "Log.",
+                "complete_command_to_use": "mysqld --log-error=/var/log/mysql/error.log"
+            },
+            "--slow-query-log": {
+                "how_to_use": "Slow log.",
+                "complete_command_to_use": "mysqld --slow-query-log=1"
+            },
+            "--long-query-time": {
+                "how_to_use": "Tempo slow.",
+                "complete_command_to_use": "mysqld --long-query-time=2"
+            },
+            "--console": {
+                "how_to_use": "Console.",
+                "complete_command_to_use": "mysqld --console"
+            },
+            "--verbose": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "mysqld --verbose"
+            },
+            "--initialize": {
+                "how_to_use": "Inicializa.",
+                "complete_command_to_use": "mysqld --initialize --user=mysql"
+            }
+        }
+    },
+    "nmap": {
+        "name": "nmap",
+        "description": "Scanner de rede e descoberta de hosts.",
+        "complete_command_to_use": "nmap -sV 192.168.1.0/24",
+        "args": {
+            "-sP": {
+                "how_to_use": "Ping scan.",
+                "complete_command_to_use": "nmap -sP 192.168.1.0/24"
+            },
+            "-sS": {
+                "how_to_use": "SYN scan.",
+                "complete_command_to_use": "sudo nmap -sS 192.168.1.1"
+            },
+            "-sT": {
+                "how_to_use": "TCP connect scan.",
+                "complete_command_to_use": "nmap -sT 192.168.1.1"
+            },
+            "-sU": {
+                "how_to_use": "UDP scan.",
+                "complete_command_to_use": "sudo nmap -sU 192.168.1.1"
+            },
+            "-sV": {
+                "how_to_use": "Versões de serviços.",
+                "complete_command_to_use": "nmap -sV 192.168.1.1"
+            },
+            "-O": {
+                "how_to_use": "Deteta SO.",
+                "complete_command_to_use": "sudo nmap -O 192.168.1.1"
+            },
+            "-A": {
+                "how_to_use": "Scan agressivo.",
+                "complete_command_to_use": "nmap -A 192.168.1.1"
+            },
+            "-p": {
+                "how_to_use": "Portas.",
+                "complete_command_to_use": "nmap -p 22,80,443 192.168.1.1"
+            },
+            "-p-": {
+                "how_to_use": "Todas as portas.",
+                "complete_command_to_use": "nmap -p- 192.168.1.1"
+            },
+            "-F": {
+                "how_to_use": "Scan rápido.",
+                "complete_command_to_use": "nmap -F 192.168.1.1"
+            },
+            "-n": {
+                "how_to_use": "Sem DNS.",
+                "complete_command_to_use": "nmap -n 192.168.1.1"
+            },
+            "-R": {
+                "how_to_use": "DNS reverso.",
+                "complete_command_to_use": "nmap -R 192.168.1.1"
+            },
+            "-v": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "nmap -v 192.168.1.1"
+            },
+            "-vv": {
+                "how_to_use": "Muito verboso.",
+                "complete_command_to_use": "nmap -vv 192.168.1.1"
+            },
+            "-d": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "nmap -d 192.168.1.1"
+            },
+            "-oN": {
+                "how_to_use": "Saída normal.",
+                "complete_command_to_use": "nmap -oN scan.txt 192.168.1.1"
+            },
+            "-oX": {
+                "how_to_use": "Saída XML.",
+                "complete_command_to_use": "nmap -oX scan.xml 192.168.1.1"
+            },
+            "-oG": {
+                "how_to_use": "Saída greppable.",
+                "complete_command_to_use": "nmap -oG scan.grep 192.168.1.1"
+            },
+            "-iL": {
+                "how_to_use": "Lista de hosts.",
+                "complete_command_to_use": "nmap -iL hosts.txt"
+            },
+            "--exclude": {
+                "how_to_use": "Exclui host.",
+                "complete_command_to_use": "nmap 192.168.1.0/24 --exclude 192.168.1.5"
+            },
+            "--excludefile": {
+                "how_to_use": "Ficheiro de exclusão.",
+                "complete_command_to_use": "nmap 192.168.1.0/24 --excludefile excluir.txt"
+            },
+            "--max-retries": {
+                "how_to_use": "Tentativas.",
+                "complete_command_to_use": "nmap --max-retries 2 192.168.1.1"
+            },
+            "--host-timeout": {
+                "how_to_use": "Timeout.",
+                "complete_command_to_use": "nmap --host-timeout 30s 192.168.1.1"
+            },
+            "--scan-delay": {
+                "how_to_use": "Delay.",
+                "complete_command_to_use": "nmap --scan-delay 1s 192.168.1.1"
+            },
+            "--parallelism": {
+                "how_to_use": "Paralelismo.",
+                "complete_command_to_use": "nmap --parallelism 4 192.168.1.1"
+            },
+            "--open": {
+                "how_to_use": "Apenas abertas.",
+                "complete_command_to_use": "nmap --open 192.168.1.1"
+            },
+            "--reason": {
+                "how_to_use": "Motivo.",
+                "complete_command_to_use": "nmap --reason 192.168.1.1"
+            },
+            "--script": {
+                "how_to_use": "Script NSE.",
+                "complete_command_to_use": "nmap --script http-title 192.168.1.1"
+            },
+            "--script-args": {
+                "how_to_use": "Argumentos NSE.",
+                "complete_command_to_use": "nmap --script http-auth --script-args 'http-auth.path=/admin' 192.168.1.1"
+            },
+            "--version-light": {
+                "how_to_use": "Versão leve.",
+                "complete_command_to_use": "nmap -sV --version-light 192.168.1.1"
+            },
+            "--version-all": {
+                "how_to_use": "Versão completa.",
+                "complete_command_to_use": "nmap -sV --version-all 192.168.1.1"
+            },
+            "-6": {
+                "how_to_use": "IPv6.",
+                "complete_command_to_use": "nmap -6 2001:db8::1"
+            },
+            "-4": {
+                "how_to_use": "IPv4.",
+                "complete_command_to_use": "nmap -4 192.168.1.1"
+            }
+        }
+    },
+    "masscan": {
+        "name": "masscan",
+        "description": "Scanner de portas rápido.",
+        "complete_command_to_use": "masscan -p80 192.168.1.0/24 --rate=1000",
+        "args": {
+            "-p": {
+                "how_to_use": "Portas.",
+                "complete_command_to_use": "masscan -p80,443 192.168.1.0/24"
+            },
+            "-p-": {
+                "how_to_use": "Todas.",
+                "complete_command_to_use": "masscan -p- 192.168.1.1"
+            },
+            "--rate": {
+                "how_to_use": "Taxa.",
+                "complete_command_to_use": "masscan -p80 192.168.1.0/24 --rate=10000"
+            },
+            "--wait": {
+                "how_to_use": "Tempo de espera.",
+                "complete_command_to_use": "masscan -p80 192.168.1.0/24 --wait=5"
+            },
+            "-oL": {
+                "how_to_use": "Saída lista.",
+                "complete_command_to_use": "masscan -p80 192.168.1.0/24 -oL scan.txt"
+            },
+            "-oJ": {
+                "how_to_use": "Saída JSON.",
+                "complete_command_to_use": "masscan -p80 192.168.1.0/24 -oJ scan.json"
+            },
+            "--exclude": {
+                "how_to_use": "Exclui.",
+                "complete_command_to_use": "masscan -p80 192.168.1.0/24 --exclude 192.168.1.5"
+            },
+            "--excludefile": {
+                "how_to_use": "Ficheiro.",
+                "complete_command_to_use": "masscan -p80 192.168.1.0/24 --excludefile excluir.txt"
+            },
+            "--top-ports": {
+                "how_to_use": "Top ports.",
+                "complete_command_to_use": "masscan --top-ports 100 192.168.1.1"
+            },
+            "-v": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "masscan -v -p80 192.168.1.1"
+            },
+            "--interface": {
+                "how_to_use": "Interface.",
+                "complete_command_to_use": "masscan -p80 192.168.1.0/24 --interface eth0"
+            },
+            "--router-ip": {
+                "how_to_use": "Router.",
+                "complete_command_to_use": "masscan --router-ip 192.168.1.1"
+            },
+            "--seed": {
+                "how_to_use": "Semente.",
+                "complete_command_to_use": "masscan --seed 12345 -p80 192.168.1.1"
+            }
+        }
+    },
+    "nikto": {
+        "name": "nikto",
+        "description": "Scanner de vulnerabilidades web.",
+        "complete_command_to_use": "nikto -h http://exemplo.com",
+        "args": {
+            "-h": {
+                "how_to_use": "Host.",
+                "complete_command_to_use": "nikto -h http://exemplo.com"
+            },
+            "-C": {
+                "how_to_use": "Caminhos CGI.",
+                "complete_command_to_use": "nikto -h host -C cgi"
+            },
+            "-p": {
+                "how_to_use": "Porta.",
+                "complete_command_to_use": "nikto -h host -p 8080"
+            },
+            "-ssl": {
+                "how_to_use": "SSL.",
+                "complete_command_to_use": "nikto -h host -ssl"
+            },
+            "-v": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "nikto -h host -v"
+            },
+            "-o": {
+                "how_to_use": "Saída.",
+                "complete_command_to_use": "nikto -h host -o relatorio.txt"
+            },
+            "-F": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "nikto -h host -F json"
+            },
+            "-H": {
+                "how_to_use": "Ajuda.",
+                "complete_command_to_use": "nikto -H"
+            },
+            "-T": {
+                "how_to_use": "Testes.",
+                "complete_command_to_use": "nikto -h host -T 2"
+            },
+            "-eval": {
+                "how_to_use": "Plugin.",
+                "complete_command_to_use": "nikto -h host -eval plugins/test.db"
+            },
+            "-exitcode": {
+                "how_to_use": "Exit code.",
+                "complete_command_to_use": "nikto -h host -exitcode 1"
+            },
+            "-timeout": {
+                "how_to_use": "Timeout.",
+                "complete_command_to_use": "nikto -h host -timeout 10"
+            },
+            "-useragent": {
+                "how_to_use": "User-Agent.",
+                "complete_command_to_use": "nikto -h host -useragent 'MeuBot'"
+            },
+            "-proxy": {
+                "how_to_use": "Proxy.",
+                "complete_command_to_use": "nikto -h host -proxy http://proxy:8080"
+            },
+            "-id": {
+                "how_to_use": "Auth.",
+                "complete_command_to_use": "nikto -h host -id user:senha"
+            },
+            "-noauth": {
+                "how_to_use": "Sem auth.",
+                "complete_command_to_use": "nikto -h host -noauth"
+            },
+            "-Display": {
+                "how_to_use": "Display.",
+                "complete_command_to_use": "nikto -h host -Display 2"
+            },
+            "-Verbose": {
+                "how_to_use": "Verbose.",
+                "complete_command_to_use": "nikto -h host -Verbose"
+            }
+        }
+    },
+    "wireshark": {
+        "name": "wireshark",
+        "description": "Analisador gráfico de protocolos.",
+        "complete_command_to_use": "wireshark captura.pcap",
+        "args": {
+            "-r": {
+                "how_to_use": "Read file.",
+                "complete_command_to_use": "wireshark -r captura.pcap"
+            },
+            "-i": {
+                "how_to_use": "Captura.",
+                "complete_command_to_use": "wireshark -i eth0"
+            },
+            "-k": {
+                "how_to_use": "Inicia.",
+                "complete_command_to_use": "wireshark -k -i eth0"
+            },
+            "-a": {
+                "how_to_use": "Condição de paragem.",
+                "complete_command_to_use": "wireshark -a duration:60 -i eth0"
+            },
+            "-b": {
+                "how_to_use": "Rotação de ficheiros.",
+                "complete_command_to_use": "wireshark -b filesize:1024 -i eth0"
+            },
+            "-c": {
+                "how_to_use": "Packet count.",
+                "complete_command_to_use": "wireshark -c 1000 -i eth0"
+            },
+            "-f": {
+                "how_to_use": "Filtro de captura.",
+                "complete_command_to_use": "wireshark -f 'port 80' -i eth0"
+            },
+            "-g": {
+                "how_to_use": "Go to packet.",
+                "complete_command_to_use": "wireshark -g 100 captura.pcap"
+            },
+            "-h": {
+                "how_to_use": "Ajuda.",
+                "complete_command_to_use": "wireshark -h"
+            },
+            "-H": {
+                "how_to_use": "Home dir.",
+                "complete_command_to_use": "wireshark -H /tmp/home"
+            },
+            "-I": {
+                "how_to_use": "Monitor mode.",
+                "complete_command_to_use": "sudo wireshark -I -i wlan0"
+            },
+            "-m": {
+                "how_to_use": "Font.",
+                "complete_command_to_use": "wireshark -m monospace"
+            },
+            "-o": {
+                "how_to_use": "Preferência.",
+                "complete_command_to_use": "wireshark -o gui.geometry:800x600"
+            },
+            "-P": {
+                "how_to_use": "Posição.",
+                "complete_command_to_use": "wireshark -P 10,10"
+            },
+            "-S": {
+                "how_to_use": "Snapshot length.",
+                "complete_command_to_use": "wireshark -S 128 -i eth0"
+            },
+            "-s": {
+                "how_to_use": "Snaplen.",
+                "complete_command_to_use": "wireshark -s 65535 -i eth0"
+            },
+            "-t": {
+                "how_to_use": "Time stamp.",
+                "complete_command_to_use": "wireshark -t r"
+            },
+            "-v": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "wireshark -v"
+            },
+            "-w": {
+                "how_to_use": "Ficheiro.",
+                "complete_command_to_use": "wireshark -w saida.pcap -i eth0"
+            },
+            "-X": {
+                "how_to_use": "Extensão.",
+                "complete_command_to_use": "wireshark -X lua_script:script.lua"
+            },
+            "-z": {
+                "how_to_use": "Estatística.",
+                "complete_command_to_use": "wireshark -z io,phs -r captura.pcap"
+            }
+        }
+    },
+    "md5sum": {
+        "name": "md5sum",
+        "description": "Calcula hashes MD5.",
+        "complete_command_to_use": "md5sum ficheiro.txt",
+        "args": {
+            "-b": {
+                "how_to_use": "Modo binário.",
+                "complete_command_to_use": "md5sum -b ficheiro"
+            },
+            "-t": {
+                "how_to_use": "Modo texto.",
+                "complete_command_to_use": "md5sum -t ficheiro"
+            },
+            "-c": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "md5sum -c hashes.txt"
+            },
+            "--status": {
+                "how_to_use": "Sem saída.",
+                "complete_command_to_use": "md5sum -c --status hashes.txt"
+            },
+            "--quiet": {
+                "how_to_use": "Sem OK.",
+                "complete_command_to_use": "md5sum -c --quiet hashes.txt"
+            },
+            "--strict": {
+                "how_to_use": "Modo estrito.",
+                "complete_command_to_use": "md5sum -c --strict hashes.txt"
+            },
+            "--tag": {
+                "how_to_use": "Formato GNU.",
+                "complete_command_to_use": "md5sum --tag ficheiro"
+            },
+            "--zero": {
+                "how_to_use": "Separa por NUL.",
+                "complete_command_to_use": "md5sum --zero ficheiro"
+            },
+            "--ignore-missing": {
+                "how_to_use": "Ignora ausentes.",
+                "complete_command_to_use": "md5sum -c --ignore-missing hashes.txt"
+            }
+        }
+    },
+    "sha256sum": {
+        "name": "sha256sum",
+        "description": "Calcula hashes SHA-256.",
+        "complete_command_to_use": "sha256sum ficheiro.txt",
+        "args": {
+            "-b": {
+                "how_to_use": "Binário.",
+                "complete_command_to_use": "sha256sum -b ficheiro"
+            },
+            "-t": {
+                "how_to_use": "Texto.",
+                "complete_command_to_use": "sha256sum -t ficheiro"
+            },
+            "-c": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "sha256sum -c hashes.txt"
+            },
+            "--status": {
+                "how_to_use": "Sem saída.",
+                "complete_command_to_use": "sha256sum -c --status hashes.txt"
+            },
+            "--quiet": {
+                "how_to_use": "Sem OK.",
+                "complete_command_to_use": "sha256sum -c --quiet hashes.txt"
+            },
+            "--strict": {
+                "how_to_use": "Estrito.",
+                "complete_command_to_use": "sha256sum -c --strict hashes.txt"
+            },
+            "--tag": {
+                "how_to_use": "GNU.",
+                "complete_command_to_use": "sha256sum --tag ficheiro"
+            },
+            "--zero": {
+                "how_to_use": "NUL.",
+                "complete_command_to_use": "sha256sum --zero ficheiro"
+            }
+        }
+    },
+    "sha1sum": {
+        "name": "sha1sum",
+        "description": "Calcula hashes SHA-1.",
+        "complete_command_to_use": "sha1sum ficheiro.txt",
+        "args": {
+            "-c": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "sha1sum -c hashes.txt"
+            },
+            "-b": {
+                "how_to_use": "Binário.",
+                "complete_command_to_use": "sha1sum -b ficheiro"
+            },
+            "-t": {
+                "how_to_use": "Texto.",
+                "complete_command_to_use": "sha1sum -t ficheiro"
+            },
+            "--status": {
+                "how_to_use": "Sem saída.",
+                "complete_command_to_use": "sha1sum -c --status hashes.txt"
+            },
+            "--tag": {
+                "how_to_use": "GNU.",
+                "complete_command_to_use": "sha1sum --tag ficheiro"
+            }
+        }
+    },
+    "sha512sum": {
+        "name": "sha512sum",
+        "description": "Calcula hashes SHA-512.",
+        "complete_command_to_use": "sha512sum ficheiro.txt",
+        "args": {
+            "-c": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "sha512sum -c hashes.txt"
+            },
+            "-b": {
+                "how_to_use": "Binário.",
+                "complete_command_to_use": "sha512sum -b ficheiro"
+            },
+            "--tag": {
+                "how_to_use": "GNU.",
+                "complete_command_to_use": "sha512sum --tag ficheiro"
+            }
+        }
+    },
+    "shasum": {
+        "name": "shasum",
+        "description": "Calcula vários hashes SHA (Perl).",
+        "complete_command_to_use": "shasum -a 256 ficheiro.txt",
+        "args": {
+            "-a": {
+                "how_to_use": "Algoritmo.",
+                "complete_command_to_use": "shasum -a 512 ficheiro"
+            },
+            "-b": {
+                "how_to_use": "Binário.",
+                "complete_command_to_use": "shasum -b ficheiro"
+            },
+            "-t": {
+                "how_to_use": "Texto.",
+                "complete_command_to_use": "shasum -t ficheiro"
+            },
+            "-c": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "shasum -c hashes.txt"
+            },
+            "-p": {
+                "how_to_use": "Portável.",
+                "complete_command_to_use": "shasum -p ficheiro"
+            },
+            "-0": {
+                "how_to_use": "NUL.",
+                "complete_command_to_use": "shasum -0 ficheiro"
+            },
+            "-U": {
+                "how_to_use": "Sem nomes.",
+                "complete_command_to_use": "shasum -U < ficheiro"
+            }
+        }
+    },
+    "b2sum": {
+        "name": "b2sum",
+        "description": "Calcula hashes BLAKE2.",
+        "complete_command_to_use": "b2sum ficheiro.txt",
+        "args": {
+            "-l": {
+                "how_to_use": "Bits.",
+                "complete_command_to_use": "b2sum -l 256 ficheiro"
+            },
+            "-c": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "b2sum -c hashes.txt"
+            },
+            "--tag": {
+                "how_to_use": "GNU.",
+                "complete_command_to_use": "b2sum --tag ficheiro"
+            }
+        }
+    },
+    "cksum": {
+        "name": "cksum",
+        "description": "Calcula checksum CRC e tamanho.",
+        "complete_command_to_use": "cksum ficheiro.txt",
+        "args": {}
+    },
+    "sum": {
+        "name": "sum",
+        "description": "Calcula checksum e contagem de blocos.",
+        "complete_command_to_use": "sum ficheiro.txt",
+        "args": {
+            "-r": {
+                "how_to_use": "Algoritmo BSD.",
+                "complete_command_to_use": "sum -r ficheiro"
+            },
+            "-s": {
+                "how_to_use": "Algoritmo System V.",
+                "complete_command_to_use": "sum -s ficheiro"
+            }
+        }
+    },
+    "convert": {
+        "name": "convert",
+        "description": "Converte e manipula imagens (ImageMagick).",
+        "complete_command_to_use": "convert entrada.jpg saida.png",
+        "args": {
+            "-resize": {
+                "how_to_use": "Resize.",
+                "complete_command_to_use": "convert img.jpg -resize 800x600 saida.jpg"
+            },
+            "-rotate": {
+                "how_to_use": "Roda.",
+                "complete_command_to_use": "convert img.jpg -rotate 90 saida.jpg"
+            },
+            "-quality": {
+                "how_to_use": "Qualidade.",
+                "complete_command_to_use": "convert img.jpg -quality 95 saida.jpg"
+            },
+            "-crop": {
+                "how_to_use": "Recorta.",
+                "complete_command_to_use": "convert img.jpg -crop 100x100+0+0 saida.jpg"
+            },
+            "-format": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "convert img.jpg -format png saida.png"
+            },
+            "-strip": {
+                "how_to_use": "Strip.",
+                "complete_command_to_use": "convert img.jpg -strip saida.jpg"
+            },
+            "-flip": {
+                "how_to_use": "Inverte verticalmente.",
+                "complete_command_to_use": "convert img.jpg -flip saida.jpg"
+            },
+            "-flop": {
+                "how_to_use": "Inverte horizontalmente.",
+                "complete_command_to_use": "convert img.jpg -flop saida.jpg"
+            },
+            "-blur": {
+                "how_to_use": "Desfoca.",
+                "complete_command_to_use": "convert img.jpg -blur 0x8 saida.jpg"
+            },
+            "-sharpen": {
+                "how_to_use": "Aguca.",
+                "complete_command_to_use": "convert img.jpg -sharpen 0x1 saida.jpg"
+            },
+            "-colorspace": {
+                "how_to_use": "Espaço de cor.",
+                "complete_command_to_use": "convert img.jpg -colorspace Gray saida.jpg"
+            },
+            "-threshold": {
+                "how_to_use": "Limiar.",
+                "complete_command_to_use": "convert img.jpg -threshold 50% saida.png"
+            },
+            "-append": {
+                "how_to_use": "Junta verticalmente.",
+                "complete_command_to_use": "convert a.jpg b.jpg -append saida.jpg"
+            },
+            "+append": {
+                "how_to_use": "Junta horizontalmente.",
+                "complete_command_to_use": "convert a.jpg b.jpg +append saida.jpg"
+            },
+            "-border": {
+                "how_to_use": "Borda.",
+                "complete_command_to_use": "convert img.jpg -border 10 saida.jpg"
+            },
+            "-gravity": {
+                "how_to_use": "Gravidade.",
+                "complete_command_to_use": "convert img.jpg -gravity center -crop 100x100+0+0 saida.jpg"
+            },
+            "-background": {
+                "how_to_use": "Fundo.",
+                "complete_command_to_use": "convert img.jpg -background white -flatten saida.jpg"
+            },
+            "-density": {
+                "how_to_use": "DPI.",
+                "complete_command_to_use": "convert -density 300 doc.pdf saida.png"
+            },
+            "-trim": {
+                "how_to_use": "Remove bordas.",
+                "complete_command_to_use": "convert img.jpg -trim saida.jpg"
+            },
+            "-alpha": {
+                "how_to_use": "Canal alpha.",
+                "complete_command_to_use": "convert img.png -alpha remove saida.jpg"
+            },
+            "-fill": {
+                "how_to_use": "Cor de preenchimento.",
+                "complete_command_to_use": "convert -size 100x100 xc:red -fill blue -draw 'circle 50,50 50,10' saida.png"
+            },
+            "-font": {
+                "how_to_use": "Fonte.",
+                "complete_command_to_use": "convert -font DejaVu-Sans -pointsize 24 label:'Ola' saida.png"
+            },
+            "-pointsize": {
+                "how_to_use": "Tamanho da fonte.",
+                "complete_command_to_use": "convert -pointsize 24 label:'Ola' saida.png"
+            },
+            "-antialias": {
+                "how_to_use": "Antialias.",
+                "complete_command_to_use": "convert -antialias label:'Ola' saida.png"
+            },
+            "-sample": {
+                "how_to_use": "Amostra.",
+                "complete_command_to_use": "convert img.jpg -sample 50% saida.jpg"
+            },
+            "-scale": {
+                "how_to_use": "Escala.",
+                "complete_command_to_use": "convert img.jpg -scale 200% saida.jpg"
+            },
+            "-adaptive-resize": {
+                "how_to_use": "Resize adaptativo.",
+                "complete_command_to_use": "convert img.jpg -adaptive-resize 50% saida.jpg"
+            },
+            "-liquid-rescale": {
+                "how_to_use": "Liquid rescale.",
+                "complete_command_to_use": "convert img.jpg -liquid-rescale 50% saida.jpg"
+            },
+            "-distort": {
+                "how_to_use": "Distorção.",
+                "complete_command_to_use": "convert img.jpg -distort Perspective '0,0 0,0' saida.jpg"
+            },
+            "-wave": {
+                "how_to_use": "Onda.",
+                "complete_command_to_use": "convert img.jpg -wave 5x100 saida.jpg"
+            },
+            "-swirl": {
+                "how_to_use": "Redemoinho.",
+                "complete_command_to_use": "convert img.jpg -swirl 45 saida.jpg"
+            },
+            "-solarize": {
+                "how_to_use": "Solariza.",
+                "complete_command_to_use": "convert img.jpg -solarize 50% saida.jpg"
+            },
+            "-negate": {
+                "how_to_use": "Inverte cores.",
+                "complete_command_to_use": "convert img.jpg -negate saida.jpg"
+            },
+            "-modulate": {
+                "how_to_use": "Brilho/saturação.",
+                "complete_command_to_use": "convert img.jpg -modulate 120,80 saida.jpg"
+            },
+            "-gamma": {
+                "how_to_use": "Gamma.",
+                "complete_command_to_use": "convert img.jpg -gamma 1.2 saida.jpg"
+            },
+            "-contrast": {
+                "how_to_use": "Contraste.",
+                "complete_command_to_use": "convert img.jpg -contrast saida.jpg"
+            },
+            "-normalize": {
+                "how_to_use": "Normaliza.",
+                "complete_command_to_use": "convert img.jpg -normalize saida.jpg"
+            },
+            "-equalize": {
+                "how_to_use": "Equaliza.",
+                "complete_command_to_use": "convert img.jpg -equalize saida.jpg"
+            },
+            "-colors": {
+                "how_to_use": "Reduz cores.",
+                "complete_command_to_use": "convert img.jpg -colors 16 saida.png"
+            },
+            "-dither": {
+                "how_to_use": "Dithering.",
+                "complete_command_to_use": "convert img.jpg -colors 16 -dither None saida.png"
+            },
+            "-define": {
+                "how_to_use": "Define parâmetro.",
+                "complete_command_to_use": "convert -define png:compression-level=9 img.png saida.png"
+            },
+            "-interlace": {
+                "how_to_use": "Interlace.",
+                "complete_command_to_use": "convert img.jpg -interlace Plane saida.jpg"
+            },
+            "-profile": {
+                "how_to_use": "Perfil ICC.",
+                "complete_command_to_use": "convert img.jpg -profile perfil.icc saida.jpg"
+            },
+            "-comment": {
+                "how_to_use": "Comentário.",
+                "complete_command_to_use": "convert img.jpg -comment 'texto' saida.jpg"
+            }
+        }
+    },
+    "magick": {
+        "name": "magick",
+        "description": "ImageMagick 7 CLI.",
+        "complete_command_to_use": "magick entrada.jpg saida.png",
+        "args": {
+            "convert": {
+                "how_to_use": "Converte.",
+                "complete_command_to_use": "magick convert img.jpg saida.png"
+            },
+            "identify": {
+                "how_to_use": "Identifica.",
+                "complete_command_to_use": "magick identify img.jpg"
+            },
+            "mogrify": {
+                "how_to_use": "Edita no local.",
+                "complete_command_to_use": "magick mogrify -resize 50% *.jpg"
+            },
+            "-resize": {
+                "how_to_use": "Redimensiona.",
+                "complete_command_to_use": "magick img.jpg -resize 50% saida.jpg"
+            },
+            "-format": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "magick identify -format '%w %h' img.jpg"
+            }
+        }
+    },
+    "identify": {
+        "name": "identify",
+        "description": "Mostra informações de imagens.",
+        "complete_command_to_use": "identify ficheiro.jpg",
+        "args": {
+            "-format": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "identify -format '%f %wx%h %b' *.jpg"
+            },
+            "-verbose": {
+                "how_to_use": "Detalhado.",
+                "complete_command_to_use": "identify -verbose img.jpg"
+            },
+            "-ping": {
+                "how_to_use": "Sem ler imagem completa.",
+                "complete_command_to_use": "identify -ping img.jpg"
+            },
+            "-unique": {
+                "how_to_use": "Remove duplicados.",
+                "complete_command_to_use": "identify -unique img.jpg"
+            },
+            "-quiet": {
+                "how_to_use": "Sem erros.",
+                "complete_command_to_use": "identify -quiet img.jpg"
+            }
+        }
+    },
+    "ffmpeg": {
+        "name": "ffmpeg",
+        "description": "Converte e processa áudio/vídeo.",
+        "complete_command_to_use": "ffmpeg -i entrada.mp4 saida.mp4",
+        "args": {
+            "-i": {
+                "how_to_use": "Ficheiro de entrada.",
+                "complete_command_to_use": "ffmpeg -i entrada.mp4 saida.mp4"
+            },
+            "-c:v": {
+                "how_to_use": "Codec de vídeo.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -c:v libx264 out.mp4"
+            },
+            "-c:a": {
+                "how_to_use": "Codec de áudio.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -c:a aac out.mp4"
+            },
+            "-crf": {
+                "how_to_use": "Qualidade.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -crf 23 out.mp4"
+            },
+            "-preset": {
+                "how_to_use": "Preset.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -preset fast out.mp4"
+            },
+            "-r": {
+                "how_to_use": "Frame rate.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -r 30 out.mp4"
+            },
+            "-s": {
+                "how_to_use": "Tamanho.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -s 1280x720 out.mp4"
+            },
+            "-vf": {
+                "how_to_use": "Filtro de vídeo.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -vf scale=1280:-1 out.mp4"
+            },
+            "-af": {
+                "how_to_use": "Filtro de áudio.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -af volume=0.5 out.mp4"
+            },
+            "-b:v": {
+                "how_to_use": "Bitrate vídeo.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -b:v 2M out.mp4"
+            },
+            "-b:a": {
+                "how_to_use": "Bitrate áudio.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -b:a 192k out.mp4"
+            },
+            "-ss": {
+                "how_to_use": "Procurar até.",
+                "complete_command_to_use": "ffmpeg -ss 00:01:00 -i in.mp4 -t 10 out.mp4"
+            },
+            "-t": {
+                "how_to_use": "Duração.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -t 30 out.mp4"
+            },
+            "-to": {
+                "how_to_use": "Até.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -to 00:02:00 out.mp4"
+            },
+            "-an": {
+                "how_to_use": "Sem áudio.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -an out.mp4"
+            },
+            "-vn": {
+                "how_to_use": "Sem vídeo.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -vn saida.mp3"
+            },
+            "-sn": {
+                "how_to_use": "Sem legendas.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -sn out.mp4"
+            },
+            "-map": {
+                "how_to_use": "Seleciona streams.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -map 0:v:0 -map 0:a:0 out.mp4"
+            },
+            "-f": {
+                "how_to_use": "Formato forçado.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -f mp3 out.mp3"
+            },
+            "-y": {
+                "how_to_use": "Sobrescreve.",
+                "complete_command_to_use": "ffmpeg -y -i in.mp4 out.mp4"
+            },
+            "-n": {
+                "how_to_use": "Não sobrescreve.",
+                "complete_command_to_use": "ffmpeg -n -i in.mp4 out.mp4"
+            },
+            "-v": {
+                "how_to_use": "Verbose.",
+                "complete_command_to_use": "ffmpeg -v error -i in.mp4 out.mp4"
+            },
+            "-hide_banner": {
+                "how_to_use": "Sem banner.",
+                "complete_command_to_use": "ffmpeg -hide_banner -i in.mp4 out.mp4"
+            },
+            "-hwaccel": {
+                "how_to_use": "Aceleração.",
+                "complete_command_to_use": "ffmpeg -hwaccel cuda -i in.mp4 out.mp4"
+            },
+            "-threads": {
+                "how_to_use": "Threads.",
+                "complete_command_to_use": "ffmpeg -threads 4 -i in.mp4 out.mp4"
+            },
+            "-filter_complex": {
+                "how_to_use": "Filtro complexo.",
+                "complete_command_to_use": "ffmpeg -i a.mp4 -i b.mp4 -filter_complex hstack out.mp4"
+            },
+            "-c": {
+                "how_to_use": "Copy.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -c copy out.mp4"
+            },
+            "-movflags": {
+                "how_to_use": "Faststart.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4"
+            },
+            "-metadata": {
+                "how_to_use": "Metadados.",
+                "complete_command_to_use": "ffmpeg -i in.mp4 -metadata title='Titulo' out.mp4"
+            },
+            "-shortest": {
+                "how_to_use": "Mais curto.",
+                "complete_command_to_use": "ffmpeg -i a.mp4 -i b.mp3 -shortest out.mp4"
+            }
+        }
+    },
+    "ffprobe": {
+        "name": "ffprobe",
+        "description": "Mostra informação de ficheiros multimédia.",
+        "complete_command_to_use": "ffprobe ficheiro.mp4",
+        "args": {
+            "-v": {
+                "how_to_use": "Verbose.",
+                "complete_command_to_use": "ffprobe -v error ficheiro.mp4"
+            },
+            "-show_format": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "ffprobe -show_format ficheiro.mp4"
+            },
+            "-show_streams": {
+                "how_to_use": "Streams.",
+                "complete_command_to_use": "ffprobe -show_streams ficheiro.mp4"
+            },
+            "-show_frames": {
+                "how_to_use": "Frames.",
+                "complete_command_to_use": "ffprobe -show_frames ficheiro.mp4"
+            },
+            "-show_packets": {
+                "how_to_use": "Pacotes.",
+                "complete_command_to_use": "ffprobe -show_packets ficheiro.mp4"
+            },
+            "-of": {
+                "how_to_use": "Formato.",
+                "complete_command_to_use": "ffprobe -of json ficheiro.mp4"
+            },
+            "-select_streams": {
+                "how_to_use": "Streams.",
+                "complete_command_to_use": "ffprobe -select_streams v:0 -show_streams ficheiro.mp4"
+            },
+            "-show_entries": {
+                "how_to_use": "Entradas.",
+                "complete_command_to_use": "ffprobe -show_entries format=duration,size ficheiro.mp4"
+            },
+            "-count_frames": {
+                "how_to_use": "Conta frames.",
+                "complete_command_to_use": "ffprobe -count_frames -show_entries stream=nb_read_frames ficheiro.mp4"
+            },
+            "-read_intervals": {
+                "how_to_use": "Intervalo.",
+                "complete_command_to_use": "ffprobe -read_intervals 10%+5 ficheiro.mp4"
+            }
+        }
+    },
+    "sox": {
+        "name": "sox",
+        "description": "Processador de áudio.",
+        "complete_command_to_use": "sox entrada.wav saida.mp3",
+        "args": {
+            "-r": {
+                "how_to_use": "Taxa de amostragem.",
+                "complete_command_to_use": "sox in.wav -r 44100 out.wav"
+            },
+            "-c": {
+                "how_to_use": "Canais.",
+                "complete_command_to_use": "sox in.wav -c 1 out.wav"
+            },
+            "-b": {
+                "how_to_use": "Bits.",
+                "complete_command_to_use": "sox in.wav -b 16 out.wav"
+            },
+            "-e": {
+                "how_to_use": "Codificação.",
+                "complete_command_to_use": "sox in.wav -e signed out.wav"
+            },
+            "trim": {
+                "how_to_use": "Corta.",
+                "complete_command_to_use": "sox in.wav out.wav trim 10 5"
+            },
+            "vol": {
+                "how_to_use": "Volume.",
+                "complete_command_to_use": "sox in.wav out.wav vol 0.5"
+            },
+            "fade": {
+                "how_to_use": "Fade.",
+                "complete_command_to_use": "sox in.wav out.wav fade h 2 0 2"
+            },
+            "norm": {
+                "how_to_use": "Normaliza.",
+                "complete_command_to_use": "sox in.wav out.wav norm"
+            },
+            "rate": {
+                "how_to_use": "Altera taxa.",
+                "complete_command_to_use": "sox in.wav out.wav rate 44100"
+            },
+            "channels": {
+                "how_to_use": "Canais.",
+                "complete_command_to_use": "sox in.wav out.wav channels 1"
+            },
+            "reverse": {
+                "how_to_use": "Inverte.",
+                "complete_command_to_use": "sox in.wav out.wav reverse"
+            },
+            "echo": {
+                "how_to_use": "Echo.",
+                "complete_command_to_use": "sox in.wav out.wav echo 0.8 0.7 100 0.3"
+            },
+            "chorus": {
+                "how_to_use": "Chorus.",
+                "complete_command_to_use": "sox in.wav out.wav chorus 0.7 0.9 55 75 0.4 0.25 2 -s"
+            },
+            "bass": {
+                "how_to_use": "Graves.",
+                "complete_command_to_use": "sox in.wav out.wav bass +3"
+            },
+            "treble": {
+                "how_to_use": "Agudos.",
+                "complete_command_to_use": "sox in.wav out.wav treble -3"
+            },
+            "speed": {
+                "how_to_use": "Velocidade.",
+                "complete_command_to_use": "sox in.wav out.wav speed 1.2"
+            },
+            "pitch": {
+                "how_to_use": "Tom.",
+                "complete_command_to_use": "sox in.wav out.wav pitch 300"
+            },
+            "concat": {
+                "how_to_use": "Concatena.",
+                "complete_command_to_use": "sox a.wav b.wav out.wav"
+            },
+            "mix": {
+                "how_to_use": "Mistura.",
+                "complete_command_to_use": "sox -m a.wav b.wav out.wav"
+            },
+            "--i": {
+                "how_to_use": "Info.",
+                "complete_command_to_use": "sox --i in.wav"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "sox --version"
+            }
+        }
+    },
+    "grep": {
+        "name": "grep",
+        "description": "Procura padrões em texto.",
+        "complete_command_to_use": "grep -rn erro /var/log",
+        "args": {
+            "-E": {
+                "how_to_use": "Regex estendida.",
+                "complete_command_to_use": "grep -E 'a|b' ficheiro"
+            },
+            "-F": {
+                "how_to_use": "Literal.",
+                "complete_command_to_use": "grep -F 'a.b' ficheiro"
+            },
+            "-P": {
+                "how_to_use": "Perl regex.",
+                "complete_command_to_use": "grep -P '\\d+' ficheiro"
+            },
+            "-X": {
+                "how_to_use": "Fixed strings.",
+                "complete_command_to_use": "grep -X 'abc' ficheiro"
+            },
+            "-Z": {
+                "how_to_use": "NUL separator.",
+                "complete_command_to_use": "grep -Z -l erro *.txt | xargs -0 rm"
+            },
+            "--include": {
+                "how_to_use": "Inclui ficheiros.",
+                "complete_command_to_use": "grep -r --include='*.py' erro ."
+            },
+            "--exclude": {
+                "how_to_use": "Exclui ficheiros.",
+                "complete_command_to_use": "grep -r --exclude='*.log' erro ."
+            },
+            "--exclude-dir": {
+                "how_to_use": "Exclui diretórios.",
+                "complete_command_to_use": "grep -r --exclude-dir=.git erro ."
+            },
+            "--include-dir": {
+                "how_to_use": "Inclui diretórios.",
+                "complete_command_to_use": "grep -r --include-dir=src erro ."
+            },
+            "--color=never": {
+                "how_to_use": "Sem cores.",
+                "complete_command_to_use": "grep --color=never erro ficheiro"
+            },
+            "--color=always": {
+                "how_to_use": "Sempre com cores.",
+                "complete_command_to_use": "grep --color=always erro ficheiro"
+            },
+            "-m": {
+                "how_to_use": "Máximo de correspondências.",
+                "complete_command_to_use": "grep -m 5 erro ficheiro"
+            },
+            "-A": {
+                "how_to_use": "Depois.",
+                "complete_command_to_use": "grep -A 3 erro ficheiro"
+            },
+            "-B": {
+                "how_to_use": "Antes.",
+                "complete_command_to_use": "grep -B 3 erro ficheiro"
+            },
+            "-C": {
+                "how_to_use": "Contexto.",
+                "complete_command_to_use": "grep -C 3 erro ficheiro"
+            },
+            "-D": {
+                "how_to_use": "Trata dispositivos.",
+                "complete_command_to_use": "grep -D skip erro /dev/*"
+            },
+            "-d": {
+                "how_to_use": "Trata diretórios.",
+                "complete_command_to_use": "grep -d skip erro pasta"
+            },
+            "-I": {
+                "how_to_use": "Ignora binários.",
+                "complete_command_to_use": "grep -I erro ficheiro"
+            },
+            "-q": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "grep -q erro ficheiro && echo sim"
+            },
+            "-s": {
+                "how_to_use": "Sem erros.",
+                "complete_command_to_use": "grep -s erro ficheiro"
+            },
+            "-h": {
+                "how_to_use": "Sem nomes.",
+                "complete_command_to_use": "grep -h erro *.log"
+            },
+            "-H": {
+                "how_to_use": "Com nomes.",
+                "complete_command_to_use": "grep -H erro *.log"
+            },
+            "--label": {
+                "how_to_use": "Etiqueta.",
+                "complete_command_to_use": "grep --label=stdin erro -"
+            },
+            "--line-buffered": {
+                "how_to_use": "Buffer de linha.",
+                "complete_command_to_use": "tail -f log | grep --line-buffered erro"
+            },
+            "--null": {
+                "how_to_use": "NUL depois do nome.",
+                "complete_command_to_use": "grep --null -l erro *.txt"
+            },
+            "--no-filename": {
+                "how_to_use": "Sem nome.",
+                "complete_command_to_use": "grep --no-filename erro *.txt"
+            },
+            "--with-filename": {
+                "how_to_use": "Com nome.",
+                "complete_command_to_use": "grep --with-filename erro *.txt"
+            }
+        }
+    },
+    "rg": {
+        "name": "rg",
+        "description": "Ripgrep - pesquisa rápida.",
+        "complete_command_to_use": "rg erro /caminho",
+        "args": {
+            "-i": {
+                "how_to_use": "Ignora maiúsculas.",
+                "complete_command_to_use": "rg -i erro ."
+            },
+            "-n": {
+                "how_to_use": "Número de linha.",
+                "complete_command_to_use": "rg -n erro ."
+            },
+            "-l": {
+                "how_to_use": "Nomes de ficheiros.",
+                "complete_command_to_use": "rg -l erro ."
+            },
+            "-c": {
+                "how_to_use": "Contagem.",
+                "complete_command_to_use": "rg -c erro ."
+            },
+            "-v": {
+                "how_to_use": "Inverte.",
+                "complete_command_to_use": "rg -v erro ."
+            },
+            "-w": {
+                "how_to_use": "Palavra inteira.",
+                "complete_command_to_use": "rg -w erro ."
+            },
+            "-F": {
+                "how_to_use": "Literal.",
+                "complete_command_to_use": "rg -F 'a.b' ."
+            },
+            "-U": {
+                "how_to_use": "Multilinha.",
+                "complete_command_to_use": "rg -U 'a\\nb' ."
+            },
+            "-t": {
+                "how_to_use": "Tipo de ficheiro.",
+                "complete_command_to_use": "rg -t py erro ."
+            },
+            "-T": {
+                "how_to_use": "Exclui tipo.",
+                "complete_command_to_use": "rg -T py erro ."
+            },
+            "-g": {
+                "how_to_use": "Glob.",
+                "complete_command_to_use": "rg -g '*.rs' erro ."
+            },
+            "--hidden": {
+                "how_to_use": "Inclui ocultos.",
+                "complete_command_to_use": "rg --hidden erro ."
+            },
+            "--no-ignore": {
+                "how_to_use": "Ignora .gitignore.",
+                "complete_command_to_use": "rg --no-ignore erro ."
+            },
+            "--files": {
+                "how_to_use": "Lista ficheiros.",
+                "complete_command_to_use": "rg --files"
+            },
+            "--type-list": {
+                "how_to_use": "Lista tipos.",
+                "complete_command_to_use": "rg --type-list"
+            },
+            "-A": {
+                "how_to_use": "Depois.",
+                "complete_command_to_use": "rg -A 3 erro ."
+            },
+            "-B": {
+                "how_to_use": "Antes.",
+                "complete_command_to_use": "rg -B 3 erro ."
+            },
+            "-C": {
+                "how_to_use": "Contexto.",
+                "complete_command_to_use": "rg -C 3 erro ."
+            },
+            "-z": {
+                "how_to_use": "Comprimidos.",
+                "complete_command_to_use": "rg -z erro arquivo.gz"
+            },
+            "--json": {
+                "how_to_use": "JSON.",
+                "complete_command_to_use": "rg --json erro ."
+            },
+            "-0": {
+                "how_to_use": "NUL.",
+                "complete_command_to_use": "rg -0 -l erro . | xargs -0 rm"
+            },
+            "--stats": {
+                "how_to_use": "Estatísticas.",
+                "complete_command_to_use": "rg --stats erro ."
+            },
+            "--sort": {
+                "how_to_use": "Ordena.",
+                "complete_command_to_use": "rg --sort path erro ."
+            },
+            "--no-heading": {
+                "how_to_use": "Sem cabeçalho.",
+                "complete_command_to_use": "rg --no-heading erro ."
+            },
+            "--heading": {
+                "how_to_use": "Com cabeçalho.",
+                "complete_command_to_use": "rg --heading erro ."
+            },
+            "--color": {
+                "how_to_use": "Cor.",
+                "complete_command_to_use": "rg --color always erro ."
+            },
+            "-e": {
+                "how_to_use": "Padrão.",
+                "complete_command_to_use": "rg -e erro -e falha ."
+            },
+            "-f": {
+                "how_to_use": "Ficheiro de padrões.",
+                "complete_command_to_use": "rg -f padroes.txt ."
+            }
+        }
+    },
+    "fd": {
+        "name": "fd",
+        "description": "Localizador de ficheiros rápido.",
+        "complete_command_to_use": "fd nome",
+        "args": {
+            "-t": {
+                "how_to_use": "Tipo.",
+                "complete_command_to_use": "fd -t f nome"
+            },
+            "-e": {
+                "how_to_use": "Extensão.",
+                "complete_command_to_use": "fd -e py"
+            },
+            "-E": {
+                "how_to_use": "Exclui extensão.",
+                "complete_command_to_use": "fd -E py"
+            },
+            "-H": {
+                "how_to_use": "Ocultos.",
+                "complete_command_to_use": "fd -H nome"
+            },
+            "-I": {
+                "how_to_use": "Ignora .gitignore.",
+                "complete_command_to_use": "fd -I nome"
+            },
+            "-L": {
+                "how_to_use": "Segue symlinks.",
+                "complete_command_to_use": "fd -L nome"
+            },
+            "-p": {
+                "how_to_use": "Caminho completo.",
+                "complete_command_to_use": "fd -p nome"
+            },
+            "-g": {
+                "how_to_use": "Glob.",
+                "complete_command_to_use": "fd -g '*.rs'"
+            },
+            "--hidden": {
+                "how_to_use": "Ocultos.",
+                "complete_command_to_use": "fd --hidden nome"
+            },
+            "--no-ignore": {
+                "how_to_use": "Sem ignore.",
+                "complete_command_to_use": "fd --no-ignore nome"
+            },
+            "--max-depth": {
+                "how_to_use": "Profundidade.",
+                "complete_command_to_use": "fd --max-depth 2"
+            },
+            "--type": {
+                "how_to_use": "Tipo.",
+                "complete_command_to_use": "fd --type d"
+            },
+            "--extension": {
+                "how_to_use": "Extensão.",
+                "complete_command_to_use": "fd --extension py"
+            },
+            "--search-path": {
+                "how_to_use": "Caminho.",
+                "complete_command_to_use": "fd --search-path /tmp nome"
+            },
+            "--exec": {
+                "how_to_use": "Executa.",
+                "complete_command_to_use": "fd -e log --exec rm {}"
+            },
+            "--print0": {
+                "how_to_use": "NUL.",
+                "complete_command_to_use": "fd --print0 | xargs -0 rm"
+            },
+            "--color": {
+                "how_to_use": "Cor.",
+                "complete_command_to_use": "fd --color always"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "fd --version"
+            }
+        }
+    },
+    "fzf": {
+        "name": "fzf",
+        "description": "Pesquisa fuzzy interativa.",
+        "complete_command_to_use": "fzf",
+        "args": {
+            "-f": {
+                "how_to_use": "Padrão.",
+                "complete_command_to_use": "fzf -f 'padrao'"
+            },
+            "-e": {
+                "how_to_use": "Exact.",
+                "complete_command_to_use": "fzf -e"
+            },
+            "-i": {
+                "how_to_use": "Case insensitive.",
+                "complete_command_to_use": "fzf -i"
+            },
+            "+i": {
+                "how_to_use": "Case sensitive.",
+                "complete_command_to_use": "fzf +i"
+            },
+            "-m": {
+                "how_to_use": "Múltipla seleção.",
+                "complete_command_to_use": "fzf -m"
+            },
+            "--multi": {
+                "how_to_use": "Múltipla.",
+                "complete_command_to_use": "fzf --multi"
+            },
+            "-n": {
+                "how_to_use": "Campos.",
+                "complete_command_to_use": "fzf -n 2,3"
+            },
+            "-d": {
+                "how_to_use": "Delimitador.",
+                "complete_command_to_use": "fzf -d ',' -n 2"
+            },
+            "--height": {
+                "how_to_use": "Altura.",
+                "complete_command_to_use": "fzf --height 40%"
+            },
+            "--layout": {
+                "how_to_use": "Layout.",
+                "complete_command_to_use": "fzf --layout reverse"
+            },
+            "--border": {
+                "how_to_use": "Borda.",
+                "complete_command_to_use": "fzf --border"
+            },
+            "--preview": {
+                "how_to_use": "Preview.",
+                "complete_command_to_use": "fzf --preview 'cat {}'"
+            },
+            "--preview-window": {
+                "how_to_use": "Janela preview.",
+                "complete_command_to_use": "fzf --preview-window right:60%"
+            },
+            "--bind": {
+                "how_to_use": "Atalhos.",
+                "complete_command_to_use": "fzf --bind 'ctrl-a:select-all'"
+            },
+            "--header": {
+                "how_to_use": "Cabeçalho.",
+                "complete_command_to_use": "fzf --header 'Selecione:'"
+            },
+            "--prompt": {
+                "how_to_use": "Prompt.",
+                "complete_command_to_use": "fzf --prompt 'Arquivo> '"
+            },
+            "--query": {
+                "how_to_use": "Query inicial.",
+                "complete_command_to_use": "fzf --query 'termo'"
+            },
+            "--filter": {
+                "how_to_use": "Modo filtro.",
+                "complete_command_to_use": "fzf --filter termo"
+            },
+            "--reverse": {
+                "how_to_use": "Invertido.",
+                "complete_command_to_use": "fzf --reverse"
+            },
+            "--no-multi": {
+                "how_to_use": "Sem múltipla.",
+                "complete_command_to_use": "fzf --no-multi"
+            },
+            "--ansi": {
+                "how_to_use": "ANSI.",
+                "complete_command_to_use": "fzf --ansi"
+            },
+            "--tabstop": {
+                "how_to_use": "Tab.",
+                "complete_command_to_use": "fzf --tabstop 4"
+            },
+            "--tiebreak": {
+                "how_to_use": "Desempate.",
+                "complete_command_to_use": "fzf --tiebreak length"
+            },
+            "--exact": {
+                "how_to_use": "Exato.",
+                "complete_command_to_use": "fzf --exact"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "fzf --version"
+            }
+        }
+    },
+    "jq": {
+        "name": "jq",
+        "description": "Processador JSON.",
+        "complete_command_to_use": "jq '.' data.json",
+        "args": {
+            ".": {
+                "how_to_use": "Formatar.",
+                "complete_command_to_use": "jq '.' data.json"
+            },
+            ".campo": {
+                "how_to_use": "Campo.",
+                "complete_command_to_use": "jq '.campo' data.json"
+            },
+            ".[]": {
+                "how_to_use": "Iterar array.",
+                "complete_command_to_use": "jq '.[]' data.json"
+            },
+            "length": {
+                "how_to_use": "Tamanho.",
+                "complete_command_to_use": "jq 'length' data.json"
+            },
+            "keys": {
+                "how_to_use": "Chaves.",
+                "complete_command_to_use": "jq 'keys' data.json"
+            },
+            "map": {
+                "how_to_use": "Mapear.",
+                "complete_command_to_use": "jq 'map(.nome)' data.json"
+            },
+            "select": {
+                "how_to_use": "Filtrar.",
+                "complete_command_to_use": "jq '.[] | select(.idade > 18)' data.json"
+            },
+            "sort_by": {
+                "how_to_use": "Ordenar.",
+                "complete_command_to_use": "jq 'sort_by(.nome)' data.json"
+            },
+            "group_by": {
+                "how_to_use": "Agrupar.",
+                "complete_command_to_use": "jq 'group_by(.tipo)' data.json"
+            },
+            "unique": {
+                "how_to_use": "Únicos.",
+                "complete_command_to_use": "jq 'unique' data.json"
+            },
+            "flatten": {
+                "how_to_use": "Achatar.",
+                "complete_command_to_use": "jq 'flatten' data.json"
+            },
+            "add": {
+                "how_to_use": "Somar.",
+                "complete_command_to_use": "jq 'add' numeros.json"
+            },
+            "tostring": {
+                "how_to_use": "String.",
+                "complete_command_to_use": "jq 'tostring' data.json"
+            },
+            "tonumber": {
+                "how_to_use": "Número.",
+                "complete_command_to_use": "jq 'tonumber' data.json"
+            },
+            "@csv": {
+                "how_to_use": "CSV.",
+                "complete_command_to_use": "jq -r '.[] | @csv' data.json"
+            },
+            "@tsv": {
+                "how_to_use": "TSV.",
+                "complete_command_to_use": "jq -r '.[] | @tsv' data.json"
+            },
+            "@base64": {
+                "how_to_use": "Base64.",
+                "complete_command_to_use": "jq -r '@base64' data.json"
+            },
+            "-r": {
+                "how_to_use": "Raw.",
+                "complete_command_to_use": "jq -r '.nome' data.json"
+            },
+            "-c": {
+                "how_to_use": "Compacto.",
+                "complete_command_to_use": "jq -c '.' data.json"
+            },
+            "-s": {
+                "how_to_use": "Slurp.",
+                "complete_command_to_use": "jq -s 'map(.nome)' *.json"
+            },
+            "-n": {
+                "how_to_use": "Null.",
+                "complete_command_to_use": "jq -n '{a:1}'"
+            },
+            "-e": {
+                "how_to_use": "Exit status.",
+                "complete_command_to_use": "jq -e '.ok' data.json"
+            },
+            "-S": {
+                "how_to_use": "Sort keys.",
+                "complete_command_to_use": "jq -S '.' data.json"
+            },
+            "--arg": {
+                "how_to_use": "Variável.",
+                "complete_command_to_use": "jq --arg n value '{nome:$n}'"
+            },
+            "--argjson": {
+                "how_to_use": "JSON.",
+                "complete_command_to_use": "jq --argjson n 5 '{num:$n}'"
+            },
+            "-f": {
+                "how_to_use": "Programa.",
+                "complete_command_to_use": "jq -f prog.jq data.json"
+            },
+            "-R": {
+                "how_to_use": "Raw input.",
+                "complete_command_to_use": "jq -R '.' texto.txt"
+            },
+            "-a": {
+                "how_to_use": "ASCII.",
+                "complete_command_to_use": "jq -a '.' data.json"
+            }
+        }
+    },
+    "yq": {
+        "name": "yq",
+        "description": "Processador YAML.",
+        "complete_command_to_use": "yq '.campo' ficheiro.yaml",
+        "args": {
+            "-o": {
+                "how_to_use": "Saída.",
+                "complete_command_to_use": "yq -o=json '.' ficheiro.yaml"
+            },
+            "-i": {
+                "how_to_use": "In place.",
+                "complete_command_to_use": "yq -i '.a = \"b\"' ficheiro.yaml"
+            },
+            "-I": {
+                "how_to_use": "Indentação.",
+                "complete_command_to_use": "yq -I=2 '.' ficheiro.yaml"
+            },
+            "-r": {
+                "how_to_use": "Raw.",
+                "complete_command_to_use": "yq -r '.nome' ficheiro.yaml"
+            },
+            "-e": {
+                "how_to_use": "Exit.",
+                "complete_command_to_use": "yq -e '.a' ficheiro.yaml"
+            },
+            "-n": {
+                "how_to_use": "Null.",
+                "complete_command_to_use": "yq -n '{a:1}'"
+            },
+            "-s": {
+                "how_to_use": "Slurp.",
+                "complete_command_to_use": "yq -s '.' *.yaml"
+            },
+            "-p": {
+                "how_to_use": "Input.",
+                "complete_command_to_use": "yq -p=json '.' ficheiro.json"
+            },
+            "-C": {
+                "how_to_use": "Cores.",
+                "complete_command_to_use": "yq -C '.' ficheiro.yaml"
+            },
+            "-M": {
+                "how_to_use": "Sem cores.",
+                "complete_command_to_use": "yq -M '.' ficheiro.yaml"
+            },
+            "-P": {
+                "how_to_use": "Pretty.",
+                "complete_command_to_use": "yq -P '.' ficheiro.yaml"
+            },
+            "-f": {
+                "how_to_use": "Programa.",
+                "complete_command_to_use": "yq -f prog.yq ficheiro.yaml"
+            },
+            "--arg": {
+                "how_to_use": "Variável.",
+                "complete_command_to_use": "yq --arg v x '.a = $v' ficheiro.yaml"
+            },
+            "--argjson": {
+                "how_to_use": "JSON.",
+                "complete_command_to_use": "yq --argjson v 5 '.a = $v' ficheiro.yaml"
+            },
+            "-v": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "yq -v"
+            }
+        }
+    },
+    "xmllint": {
+        "name": "xmllint",
+        "description": "Valida e processa XML.",
+        "complete_command_to_use": "xmllint ficheiro.xml",
+        "args": {
+            "--noout": {
+                "how_to_use": "Sem saída.",
+                "complete_command_to_use": "xmllint --noout ficheiro.xml"
+            },
+            "--schema": {
+                "how_to_use": "Schema.",
+                "complete_command_to_use": "xmllint --schema schema.xsd ficheiro.xml"
+            },
+            "--xpath": {
+                "how_to_use": "XPath.",
+                "complete_command_to_use": "xmllint --xpath '//titulo/text()' ficheiro.xml"
+            },
+            "--format": {
+                "how_to_use": "Formata.",
+                "complete_command_to_use": "xmllint --format ficheiro.xml"
+            },
+            "--encode": {
+                "how_to_use": "Codificação.",
+                "complete_command_to_use": "xmllint --encode UTF-8 ficheiro.xml"
+            },
+            "--recover": {
+                "how_to_use": "Recupera.",
+                "complete_command_to_use": "xmllint --recover ficheiro.xml"
+            },
+            "--nonet": {
+                "how_to_use": "Sem rede.",
+                "complete_command_to_use": "xmllint --nonet ficheiro.xml"
+            },
+            "--nowarning": {
+                "how_to_use": "Sem avisos.",
+                "complete_command_to_use": "xmllint --nowarning ficheiro.xml"
+            },
+            "--valid": {
+                "how_to_use": "Valida DTD.",
+                "complete_command_to_use": "xmllint --valid ficheiro.xml"
+            },
+            "--postvalid": {
+                "how_to_use": "Valida depois.",
+                "complete_command_to_use": "xmllint --postvalid ficheiro.xml"
+            },
+            "--dtdvalid": {
+                "how_to_use": "DTD.",
+                "complete_command_to_use": "xmllint --dtdvalid ficheiro.dtd ficheiro.xml"
+            },
+            "--relaxng": {
+                "how_to_use": "RelaxNG.",
+                "complete_command_to_use": "xmllint --relaxng schema.rng ficheiro.xml"
+            },
+            "--shell": {
+                "how_to_use": "Shell interativo.",
+                "complete_command_to_use": "xmllint --shell ficheiro.xml"
+            },
+            "--debug": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "xmllint --debug ficheiro.xml"
+            },
+            "--memory": {
+                "how_to_use": "Memória.",
+                "complete_command_to_use": "xmllint --memory ficheiro.xml"
+            },
+            "--maxmem": {
+                "how_to_use": "Max memória.",
+                "complete_command_to_use": "xmllint --maxmem 1000 ficheiro.xml"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "xmllint --version"
+            }
+        }
+    },
+    "csvcut": {
+        "name": "csvcut",
+        "description": "Corta colunas de CSV.",
+        "complete_command_to_use": "csvcut -c nome,idade ficheiro.csv",
+        "args": {
+            "-c": {
+                "how_to_use": "Colunas.",
+                "complete_command_to_use": "csvcut -c nome,idade ficheiro.csv"
+            },
+            "-C": {
+                "how_to_use": "Exclui colunas.",
+                "complete_command_to_use": "csvcut -C senha ficheiro.csv"
+            },
+            "-n": {
+                "how_to_use": "Nomes das colunas.",
+                "complete_command_to_use": "csvcut -n ficheiro.csv"
+            },
+            "-d": {
+                "how_to_use": "Delimitador.",
+                "complete_command_to_use": "csvcut -d ';' ficheiro.csv"
+            },
+            "-e": {
+                "how_to_use": "Codificação.",
+                "complete_command_to_use": "csvcut -e latin1 ficheiro.csv"
+            }
+        }
+    },
+    "csvstat": {
+        "name": "csvstat",
+        "description": "Estatísticas de CSV.",
+        "complete_command_to_use": "csvstat ficheiro.csv",
+        "args": {
+            "-c": {
+                "how_to_use": "Colunas.",
+                "complete_command_to_use": "csvstat -c nome ficheiro.csv"
+            },
+            "--mean": {
+                "how_to_use": "Média.",
+                "complete_command_to_use": "csvstat --mean -c valor ficheiro.csv"
+            },
+            "--median": {
+                "how_to_use": "Mediana.",
+                "complete_command_to_use": "csvstat --median -c valor ficheiro.csv"
+            },
+            "--max": {
+                "how_to_use": "Máximo.",
+                "complete_command_to_use": "csvstat --max -c valor ficheiro.csv"
+            },
+            "--min": {
+                "how_to_use": "Mínimo.",
+                "complete_command_to_use": "csvstat --min -c valor ficheiro.csv"
+            },
+            "--sum": {
+                "how_to_use": "Soma.",
+                "complete_command_to_use": "csvstat --sum -c valor ficheiro.csv"
+            },
+            "--count": {
+                "how_to_use": "Contagem.",
+                "complete_command_to_use": "csvstat --count ficheiro.csv"
+            },
+            "--unique": {
+                "how_to_use": "Únicos.",
+                "complete_command_to_use": "csvstat --unique -c nome ficheiro.csv"
+            }
+        }
+    },
+    "csvgrep": {
+        "name": "csvgrep",
+        "description": "Filtra linhas de CSV.",
+        "complete_command_to_use": "csvgrep -c nome -r 'Joao' ficheiro.csv",
+        "args": {
+            "-c": {
+                "how_to_use": "Coluna.",
+                "complete_command_to_use": "csvgrep -c nome -r 'Joao' ficheiro.csv"
+            },
+            "-r": {
+                "how_to_use": "Regex.",
+                "complete_command_to_use": "csvgrep -c nome -r '^J' ficheiro.csv"
+            },
+            "-m": {
+                "how_to_use": "Match exato.",
+                "complete_command_to_use": "csvgrep -c nome -m Joao ficheiro.csv"
+            },
+            "-i": {
+                "how_to_use": "Case insensitive.",
+                "complete_command_to_use": "csvgrep -i -c nome -m joao ficheiro.csv"
+            },
+            "-d": {
+                "how_to_use": "Delimitador.",
+                "complete_command_to_use": "csvgrep -d ';' ficheiro.csv"
+            }
+        }
+    },
+    "csvsort": {
+        "name": "csvsort",
+        "description": "Ordena ficheiros CSV.",
+        "complete_command_to_use": "csvsort -c nome ficheiro.csv",
+        "args": {
+            "-c": {
+                "how_to_use": "Coluna.",
+                "complete_command_to_use": "csvsort -c nome ficheiro.csv"
+            },
+            "-r": {
+                "how_to_use": "Inverso.",
+                "complete_command_to_use": "csvsort -r -c nome ficheiro.csv"
+            },
+            "-d": {
+                "how_to_use": "Delimitador.",
+                "complete_command_to_use": "csvsort -d ';' ficheiro.csv"
+            }
+        }
+    },
+    "pandoc": {
+        "name": "pandoc",
+        "description": "Converte documentos entre formatos.",
+        "complete_command_to_use": "pandoc entrada.md -o saida.html",
+        "args": {
+            "-f": {
+                "how_to_use": "Formato de entrada.",
+                "complete_command_to_use": "pandoc -f markdown -t html entrada.md"
+            },
+            "-t": {
+                "how_to_use": "Formato de saída.",
+                "complete_command_to_use": "pandoc -t pdf entrada.md -o saida.pdf"
+            },
+            "-o": {
+                "how_to_use": "Ficheiro de saída.",
+                "complete_command_to_use": "pandoc entrada.md -o saida.docx"
+            },
+            "--standalone": {
+                "how_to_use": "Documento completo.",
+                "complete_command_to_use": "pandoc -s entrada.md -o saida.html"
+            },
+            "--toc": {
+                "how_to_use": "Índice.",
+                "complete_command_to_use": "pandoc --toc entrada.md -o saida.pdf"
+            },
+            "--number-sections": {
+                "how_to_use": "Numera secções.",
+                "complete_command_to_use": "pandoc --number-sections entrada.md -o saida.pdf"
+            },
+            "--highlight-style": {
+                "how_to_use": "Estilo.",
+                "complete_command_to_use": "pandoc --highlight-style tango entrada.md -o saida.html"
+            },
+            "--template": {
+                "how_to_use": "Template.",
+                "complete_command_to_use": "pandoc --template=meu.html entrada.md -o saida.html"
+            },
+            "--metadata": {
+                "how_to_use": "Metadados.",
+                "complete_command_to_use": "pandoc --metadata title='Titulo' entrada.md -o saida.html"
+            },
+            "-V": {
+                "how_to_use": "Variável.",
+                "complete_command_to_use": "pandoc -V lang=pt entrada.md -o saida.html"
+            },
+            "--resource-path": {
+                "how_to_use": "Recursos.",
+                "complete_command_to_use": "pandoc --resource-path=img entrada.md -o saida.html"
+            },
+            "--extract-media": {
+                "how_to_use": "Extrai mídia.",
+                "complete_command_to_use": "pandoc --extract-media=./media entrada.docx -o saida.md"
+            },
+            "--columns": {
+                "how_to_use": "Largura.",
+                "complete_command_to_use": "pandoc --columns=80 entrada.md -o saida.txt"
+            },
+            "--tab-stop": {
+                "how_to_use": "Tab.",
+                "complete_command_to_use": "pandoc --tab-stop=4 entrada.md -o saida.txt"
+            },
+            "--wrap": {
+                "how_to_use": "Wrap.",
+                "complete_command_to_use": "pandoc --wrap=none entrada.md -o saida.txt"
+            },
+            "--ascii": {
+                "how_to_use": "ASCII.",
+                "complete_command_to_use": "pandoc --ascii entrada.md -o saida.txt"
+            },
+            "--list-input-formats": {
+                "how_to_use": "Lista formatos entrada.",
+                "complete_command_to_use": "pandoc --list-input-formats"
+            },
+            "--list-output-formats": {
+                "how_to_use": "Lista formatos saída.",
+                "complete_command_to_use": "pandoc --list-output-formats"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "pandoc --version"
+            }
+        }
+    },
+    "calibre": {
+        "name": "calibre",
+        "description": "Gestão de e-books.",
+        "complete_command_to_use": "ebook-convert entrada.epub saida.mobi",
+        "args": {
+            "ebook-convert": {
+                "how_to_use": "Converte.",
+                "complete_command_to_use": "ebook-convert in.epub out.mobi"
+            },
+            "--output-profile": {
+                "how_to_use": "Perfil.",
+                "complete_command_to_use": "ebook-convert in.epub out.mobi --output-profile kindle"
+            },
+            "--enable-heuristics": {
+                "how_to_use": "Heurísticas.",
+                "complete_command_to_use": "ebook-convert in.epub out.mobi --enable-heuristics"
+            },
+            "--chapter": {
+                "how_to_use": "Capítulos.",
+                "complete_command_to_use": "ebook-convert in.txt out.epub --chapter '//h:h2'"
+            },
+            "--authors": {
+                "how_to_use": "Autores.",
+                "complete_command_to_use": "ebook-convert in.txt out.epub --authors 'Joao'"
+            },
+            "--title": {
+                "how_to_use": "Título.",
+                "complete_command_to_use": "ebook-convert in.txt out.epub --title 'Meu Livro'"
+            },
+            "--language": {
+                "how_to_use": "Idioma.",
+                "complete_command_to_use": "ebook-convert in.txt out.epub --language pt"
+            },
+            "--cover": {
+                "how_to_use": "Capa.",
+                "complete_command_to_use": "ebook-convert in.txt out.epub --cover capa.jpg"
+            }
+        }
+    },
+    "pdftotext": {
+        "name": "pdftotext",
+        "description": "Converte PDF em texto.",
+        "complete_command_to_use": "pdftotext documento.pdf saida.txt",
+        "args": {
+            "-layout": {
+                "how_to_use": "Mantém layout.",
+                "complete_command_to_use": "pdftotext -layout doc.pdf saida.txt"
+            },
+            "-raw": {
+                "how_to_use": "Bruto.",
+                "complete_command_to_use": "pdftotext -raw doc.pdf saida.txt"
+            },
+            "-f": {
+                "how_to_use": "Primeira página.",
+                "complete_command_to_use": "pdftotext -f 2 doc.pdf saida.txt"
+            },
+            "-l": {
+                "how_to_use": "Última página.",
+                "complete_command_to_use": "pdftotext -l 5 doc.pdf saida.txt"
+            },
+            "-enc": {
+                "how_to_use": "Codificação.",
+                "complete_command_to_use": "pdftotext -enc UTF-8 doc.pdf saida.txt"
+            },
+            "-nopgbrk": {
+                "how_to_use": "Sem quebras.",
+                "complete_command_to_use": "pdftotext -nopgbrk doc.pdf saida.txt"
+            },
+            "-q": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "pdftotext -q doc.pdf saida.txt"
+            },
+            "-upw": {
+                "how_to_use": "Senha utilizador.",
+                "complete_command_to_use": "pdftotext -upw senha doc.pdf saida.txt"
+            },
+            "-opw": {
+                "how_to_use": "Senha dono.",
+                "complete_command_to_use": "pdftotext -opw senha doc.pdf saida.txt"
+            },
+            "-v": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "pdftotext -v"
+            }
+        }
+    },
+    "pdftoppm": {
+        "name": "pdftoppm",
+        "description": "Converte PDF em imagens.",
+        "complete_command_to_use": "pdftoppm -png documento.pdf pagina",
+        "args": {
+            "-png": {
+                "how_to_use": "PNG.",
+                "complete_command_to_use": "pdftoppm -png doc.pdf pagina"
+            },
+            "-jpeg": {
+                "how_to_use": "JPEG.",
+                "complete_command_to_use": "pdftoppm -jpeg doc.pdf pagina"
+            },
+            "-r": {
+                "how_to_use": "Resolução.",
+                "complete_command_to_use": "pdftoppm -r 300 -png doc.pdf pagina"
+            },
+            "-f": {
+                "how_to_use": "Primeira página.",
+                "complete_command_to_use": "pdftoppm -f 1 -l 3 -png doc.pdf pagina"
+            },
+            "-l": {
+                "how_to_use": "Última página.",
+                "complete_command_to_use": "pdftoppm -l 3 -png doc.pdf pagina"
+            },
+            "-scale-to": {
+                "how_to_use": "Escala.",
+                "complete_command_to_use": "pdftoppm -scale-to 1024 -png doc.pdf pagina"
+            },
+            "-singlefile": {
+                "how_to_use": "Um ficheiro.",
+                "complete_command_to_use": "pdftoppm -png -singlefile doc.pdf pagina"
+            },
+            "-gray": {
+                "how_to_use": "Tons de cinza.",
+                "complete_command_to_use": "pdftoppm -gray -png doc.pdf pagina"
+            },
+            "-q": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "pdftoppm -q -png doc.pdf pagina"
+            }
+        }
+    },
+    "qpdf": {
+        "name": "qpdf",
+        "description": "Ferramenta para PDFs.",
+        "complete_command_to_use": "qpdf --decrypt entrada.pdf saida.pdf",
+        "args": {
+            "--decrypt": {
+                "how_to_use": "Remove encriptação.",
+                "complete_command_to_use": "qpdf --decrypt in.pdf out.pdf"
+            },
+            "--encrypt": {
+                "how_to_use": "Encripta.",
+                "complete_command_to_use": "qpdf --encrypt user owner 256 -- in.pdf out.pdf"
+            },
+            "--split-pages": {
+                "how_to_use": "Divide páginas.",
+                "complete_command_to_use": "qpdf --split-pages in.pdf pagina-%d.pdf"
+            },
+            "--pages": {
+                "how_to_use": "Extrai páginas.",
+                "complete_command_to_use": "qpdf in.pdf --pages . 1-3 -- out.pdf"
+            },
+            "--empty": {
+                "how_to_use": "Novo PDF.",
+                "complete_command_to_use": "qpdf --empty --pages in.pdf 1 -- out.pdf"
+            },
+            "--check": {
+                "how_to_use": "Verifica.",
+                "complete_command_to_use": "qpdf --check in.pdf"
+            },
+            "--check-linearization": {
+                "how_to_use": "Linearização.",
+                "complete_command_to_use": "qpdf --check-linearization in.pdf"
+            },
+            "--linearize": {
+                "how_to_use": "Otimiza.",
+                "complete_command_to_use": "qpdf --linearize in.pdf out.pdf"
+            },
+            "--object-streams": {
+                "how_to_use": "Object streams.",
+                "complete_command_to_use": "qpdf --object-streams=disable in.pdf out.pdf"
+            },
+            "--recompress-flate": {
+                "how_to_use": "Recomprime.",
+                "complete_command_to_use": "qpdf --recompress-flate in.pdf out.pdf"
+            },
+            "--remove-unreferenced-resources": {
+                "how_to_use": "Remove recursos.",
+                "complete_command_to_use": "qpdf --remove-unreferenced-resources=yes in.pdf out.pdf"
+            },
+            "--show-npages": {
+                "how_to_use": "Número de páginas.",
+                "complete_command_to_use": "qpdf --show-npages in.pdf"
+            },
+            "--show-pages": {
+                "how_to_use": "Páginas.",
+                "complete_command_to_use": "qpdf --show-pages in.pdf"
+            },
+            "--replace-input": {
+                "how_to_use": "Substitui.",
+                "complete_command_to_use": "qpdf --replace-input in.pdf --linearize"
+            },
+            "--password": {
+                "how_to_use": "Senha.",
+                "complete_command_to_use": "qpdf --password=senha --decrypt in.pdf out.pdf"
+            },
+            "--version": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "qpdf --version"
+            }
+        }
+    },
+    "script": {
+        "name": "script",
+        "description": "Grava sessão de terminal.",
+        "complete_command_to_use": "script sessao.log",
+        "args": {
+            "-q": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "script -q sessao.log"
+            },
+            "-f": {
+                "how_to_use": "Flush.",
+                "complete_command_to_use": "script -f sessao.log"
+            },
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "script -c 'ls -la' sessao.log"
+            },
+            "-e": {
+                "how_to_use": "Exit code.",
+                "complete_command_to_use": "script -e -c 'false' sessao.log"
+            },
+            "-a": {
+                "how_to_use": "Acrescenta.",
+                "complete_command_to_use": "script -a sessao.log"
+            },
+            "-t": {
+                "how_to_use": "Timing.",
+                "complete_command_to_use": "script -t 2> tempo.log sessao.log"
+            },
+            "-V": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "script -V"
+            }
+        }
+    },
+    "expect": {
+        "name": "expect",
+        "description": "Automatiza aplicações interativas.",
+        "complete_command_to_use": "expect script.exp",
+        "args": {
+            "-f": {
+                "how_to_use": "Ficheiro.",
+                "complete_command_to_use": "expect -f script.exp"
+            },
+            "-d": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "expect -d script.exp"
+            },
+            "-D": {
+                "how_to_use": "Debug interactivo.",
+                "complete_command_to_use": "expect -D script.exp"
+            },
+            "-i": {
+                "how_to_use": "Stdin.",
+                "complete_command_to_use": "expect -i"
+            },
+            "-c": {
+                "how_to_use": "Comando.",
+                "complete_command_to_use": "expect -c 'spawn ls; expect eof'"
+            },
+            "-v": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "expect -v"
+            }
+        }
+    },
+    "yes": {
+        "name": "yes",
+        "description": "Repete string indefinidamente.",
+        "complete_command_to_use": "yes | head -n 5",
+        "args": {}
+    },
+    "pv": {
+        "name": "pv",
+        "description": "Monitoriza progresso de dados em pipe.",
+        "complete_command_to_use": "cat ficheiro | pv > saida",
+        "args": {
+            "-p": {
+                "how_to_use": "Barra de progresso.",
+                "complete_command_to_use": "pv -p ficheiro > saida"
+            },
+            "-t": {
+                "how_to_use": "Tempo decorrido.",
+                "complete_command_to_use": "pv -t ficheiro > saida"
+            },
+            "-e": {
+                "how_to_use": "ETA.",
+                "complete_command_to_use": "pv -e ficheiro > saida"
+            },
+            "-r": {
+                "how_to_use": "Taxa.",
+                "complete_command_to_use": "pv -r ficheiro > saida"
+            },
+            "-b": {
+                "how_to_use": "Bytes.",
+                "complete_command_to_use": "pv -b ficheiro > saida"
+            },
+            "-s": {
+                "how_to_use": "Tamanho.",
+                "complete_command_to_use": "pv -s 100M ficheiro > saida"
+            },
+            "-L": {
+                "how_to_use": "Limit rate.",
+                "complete_command_to_use": "cat ficheiro | pv -L 1m > saida"
+            },
+            "-q": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "pv -q ficheiro > saida"
+            },
+            "-W": {
+                "how_to_use": "Wait.",
+                "complete_command_to_use": "pv -W ficheiro > saida"
+            },
+            "-c": {
+                "how_to_use": "Cursor.",
+                "complete_command_to_use": "pv -c -N entrada ficheiro > saida"
+            },
+            "-N": {
+                "how_to_use": "Nome.",
+                "complete_command_to_use": "pv -N entrada ficheiro > saida"
+            },
+            "-f": {
+                "how_to_use": "Force.",
+                "complete_command_to_use": "pv -f ficheiro > saida"
+            },
+            "-n": {
+                "how_to_use": "Numeric.",
+                "complete_command_to_use": "pv -n ficheiro > saida"
+            },
+            "-P": {
+                "how_to_use": "Poll.",
+                "complete_command_to_use": "pv -P ficheiro > saida"
+            },
+            "-B": {
+                "how_to_use": "Buffer.",
+                "complete_command_to_use": "pv -B 1M ficheiro > saida"
+            },
+            "-I": {
+                "how_to_use": "Intervalo.",
+                "complete_command_to_use": "pv -I 0.5 ficheiro > saida"
+            },
+            "-R": {
+                "how_to_use": "Rate limit.",
+                "complete_command_to_use": "pv -R 1234 ficheiro > saida"
+            },
+            "-C": {
+                "how_to_use": "Calcula.",
+                "complete_command_to_use": "pv -C ficheiro > saida"
+            }
+        }
+    },
+    "progress": {
+        "name": "progress",
+        "description": "Monitoriza progresso de comandos (proxy).",
+        "complete_command_to_use": "progress -p comando",
+        "args": {
+            "-p": {
+                "how_to_use": "Modo monitor.",
+                "complete_command_to_use": "progress -p"
+            },
+            "-m": {
+                "how_to_use": "Modo monitor alternativo.",
+                "complete_command_to_use": "progress -m"
+            },
+            "-w": {
+                "how_to_use": "Watch.",
+                "complete_command_to_use": "progress -w"
+            },
+            "-q": {
+                "how_to_use": "Quiet.",
+                "complete_command_to_use": "progress -q"
+            }
+        }
+    },
+    "watch": {
+        "name": "watch",
+        "description": "Executa comando periodicamente.",
+        "complete_command_to_use": "watch -n 1 date",
+        "args": {
+            "-n": {
+                "how_to_use": "Intervalo.",
+                "complete_command_to_use": "watch -n 5 comando"
+            },
+            "-d": {
+                "how_to_use": "Diferenças.",
+                "complete_command_to_use": "watch -d comando"
+            },
+            "-t": {
+                "how_to_use": "Sem cabeçalho.",
+                "complete_command_to_use": "watch -t comando"
+            },
+            "-c": {
+                "how_to_use": "Cores.",
+                "complete_command_to_use": "watch -c comando"
+            },
+            "-g": {
+                "how_to_use": "Sai ao mudar.",
+                "complete_command_to_use": "watch -g comando"
+            },
+            "-b": {
+                "how_to_use": "Beep.",
+                "complete_command_to_use": "watch -b comando"
+            },
+            "-e": {
+                "how_to_use": "Sai em erro.",
+                "complete_command_to_use": "watch -e comando"
+            },
+            "-p": {
+                "how_to_use": "Preciso.",
+                "complete_command_to_use": "watch -p comando"
+            },
+            "-x": {
+                "how_to_use": "Executa.",
+                "complete_command_to_use": "watch -x comando arg"
+            }
+        }
+    },
+    "at": {
+        "name": "at",
+        "description": "Agenda tarefas pontuais.",
+        "complete_command_to_use": "echo 'cmd' | at 10:00",
+        "args": {
+            "-l": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "at -l"
+            },
+            "-d": {
+                "how_to_use": "Elimina.",
+                "complete_command_to_use": "at -d 1"
+            },
+            "-c": {
+                "how_to_use": "Mostra.",
+                "complete_command_to_use": "at -c 1"
+            },
+            "-f": {
+                "how_to_use": "Ficheiro.",
+                "complete_command_to_use": "at -f script.sh 10:00"
+            },
+            "-m": {
+                "how_to_use": "Mail.",
+                "complete_command_to_use": "echo cmd | at -m 10:00"
+            },
+            "-q": {
+                "how_to_use": "Fila.",
+                "complete_command_to_use": "echo cmd | at -q b 10:00"
+            },
+            "-v": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "at -v 10:00"
+            },
+            "-V": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "at -V"
+            }
+        }
+    },
+    "batch": {
+        "name": "batch",
+        "description": "Executa tarefa quando carga permite.",
+        "complete_command_to_use": "echo 'cmd' | batch",
+        "args": {
+            "-f": {
+                "how_to_use": "Ficheiro.",
+                "complete_command_to_use": "batch -f script.sh"
+            },
+            "-m": {
+                "how_to_use": "Mail.",
+                "complete_command_to_use": "echo cmd | batch -m"
+            },
+            "-q": {
+                "how_to_use": "Fila.",
+                "complete_command_to_use": "echo cmd | batch -q b"
+            },
+            "-v": {
+                "how_to_use": "Verboso.",
+                "complete_command_to_use": "batch -v"
+            }
+        }
+    },
+    "cron": {
+        "name": "cron",
+        "description": "Serviço de agendamento.",
+        "complete_command_to_use": "crontab -e",
+        "args": {
+            "-e": {
+                "how_to_use": "Edita.",
+                "complete_command_to_use": "crontab -e"
+            },
+            "-l": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "crontab -l"
+            },
+            "-r": {
+                "how_to_use": "Remove.",
+                "complete_command_to_use": "crontab -r"
+            },
+            "-i": {
+                "how_to_use": "Confirma.",
+                "complete_command_to_use": "crontab -ri"
+            },
+            "-u": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "crontab -u joao -l"
+            }
+        }
+    },
+    "anacron": {
+        "name": "anacron",
+        "description": "Agenda tarefas periódicas para máquinas desligadas.",
+        "complete_command_to_use": "sudo anacron -f",
+        "args": {
+            "-f": {
+                "how_to_use": "Força.",
+                "complete_command_to_use": "sudo anacron -f"
+            },
+            "-n": {
+                "how_to_use": "Now.",
+                "complete_command_to_use": "sudo anacron -n"
+            },
+            "-s": {
+                "how_to_use": "Serial.",
+                "complete_command_to_use": "sudo anacron -s"
+            },
+            "-d": {
+                "how_to_use": "Debug.",
+                "complete_command_to_use": "sudo anacron -d"
+            },
+            "-q": {
+                "how_to_use": "Silencioso.",
+                "complete_command_to_use": "sudo anacron -q"
+            },
+            "-c": {
+                "how_to_use": "Ficheiro config.",
+                "complete_command_to_use": "sudo anacron -c /etc/anacrontab"
+            },
+            "-t": {
+                "how_to_use": "Anacrontab.",
+                "complete_command_to_use": "sudo anacron -t /etc/anacrontab"
+            },
+            "-u": {
+                "how_to_use": "User.",
+                "complete_command_to_use": "sudo anacron -u"
+            },
+            "-V": {
+                "how_to_use": "Versão.",
+                "complete_command_to_use": "anacron -V"
+            }
+        }
+    },
+    "systemd-run": {
+        "name": "systemd-run",
+        "description": "Executa comando como serviço transitório.",
+        "complete_command_to_use": "systemd-run --unit=meu comando",
+        "args": {
+            "--unit": {
+                "how_to_use": "Nome da unidade.",
+                "complete_command_to_use": "systemd-run --unit=meu comando"
+            },
+            "--scope": {
+                "how_to_use": "Scope.",
+                "complete_command_to_use": "systemd-run --scope comando"
+            },
+            "--user": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "systemd-run --user --unit=meu comando"
+            },
+            "--property": {
+                "how_to_use": "Propriedade.",
+                "complete_command_to_use": "systemd-run --property=MemoryMax=1G comando"
+            },
+            "--setenv": {
+                "how_to_use": "Variável.",
+                "complete_command_to_use": "systemd-run --setenv=VAR=valor comando"
+            },
+            "--collect": {
+                "how_to_use": "Coleta.",
+                "complete_command_to_use": "systemd-run --collect --unit=meu comando"
+            },
+            "--on-active": {
+                "how_to_use": "Agenda.",
+                "complete_command_to_use": "systemd-run --on-active=10s comando"
+            },
+            "--on-calendar": {
+                "how_to_use": "Calendário.",
+                "complete_command_to_use": "systemd-run --on-calendar='daily' comando"
+            },
+            "--timer": {
+                "how_to_use": "Timer.",
+                "complete_command_to_use": "systemd-run --unit=t --on-active=5s --timer comando"
+            },
+            "--pty": {
+                "how_to_use": "PTY.",
+                "complete_command_to_use": "systemd-run --pty --unit=meu bash"
+            },
+            "--same-dir": {
+                "how_to_use": "Mesmo diretório.",
+                "complete_command_to_use": "systemd-run --same-dir --unit=meu comando"
+            },
+            "--wait": {
+                "how_to_use": "Espera.",
+                "complete_command_to_use": "systemd-run --wait --unit=meu comando"
+            }
+        }
+    },
+    "machinectl": {
+        "name": "machinectl",
+        "description": "Gere máquinas e contentores systemd.",
+        "complete_command_to_use": "machinectl list",
+        "args": {
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "machinectl list"
+            },
+            "status": {
+                "how_to_use": "Estado.",
+                "complete_command_to_use": "machinectl status maquina"
+            },
+            "start": {
+                "how_to_use": "Inicia.",
+                "complete_command_to_use": "sudo machinectl start maquina"
+            },
+            "stop": {
+                "how_to_use": "Para.",
+                "complete_command_to_use": "sudo machinectl stop maquina"
+            },
+            "reboot": {
+                "how_to_use": "Reinicia.",
+                "complete_command_to_use": "sudo machinectl reboot maquina"
+            },
+            "poweroff": {
+                "how_to_use": "Desliga.",
+                "complete_command_to_use": "sudo machinectl poweroff maquina"
+            },
+            "login": {
+                "how_to_use": "Login.",
+                "complete_command_to_use": "machinectl login maquina"
+            },
+            "shell": {
+                "how_to_use": "Shell.",
+                "complete_command_to_use": "machinectl shell maquina"
+            },
+            "bind": {
+                "how_to_use": "Monta FS.",
+                "complete_command_to_use": "sudo machinectl bind maquina /host /guest"
+            },
+            "list-images": {
+                "how_to_use": "Imagens.",
+                "complete_command_to_use": "machinectl list-images"
+            },
+            "pull-image": {
+                "how_to_use": "Descarrega imagem.",
+                "complete_command_to_use": "sudo machinectl pull-image URL nome"
+            },
+            "clone": {
+                "how_to_use": "Clona.",
+                "complete_command_to_use": "sudo machinectl clone origem destino"
+            },
+            "remove": {
+                "how_to_use": "Remove.",
+                "complete_command_to_use": "sudo machinectl remove maquina"
+            },
+            "enable": {
+                "how_to_use": "Ativa.",
+                "complete_command_to_use": "sudo machinectl enable maquina"
+            },
+            "disable": {
+                "how_to_use": "Desativa.",
+                "complete_command_to_use": "sudo machinectl disable maquina"
+            },
+            "show": {
+                "how_to_use": "Mostra propriedades.",
+                "complete_command_to_use": "machinectl show maquina"
+            },
+            "-H": {
+                "how_to_use": "Host.",
+                "complete_command_to_use": "machinectl -H host list"
+            }
+        }
+    },
+    "systemd-analyze": {
+        "name": "systemd-analyze",
+        "description": "Analisa desempenho de arranque.",
+        "complete_command_to_use": "systemd-analyze",
+        "args": {
+            "time": {
+                "how_to_use": "Tempo de arranque.",
+                "complete_command_to_use": "systemd-analyze time"
+            },
+            "blame": {
+                "how_to_use": "Culpados.",
+                "complete_command_to_use": "systemd-analyze blame"
+            },
+            "critical-chain": {
+                "how_to_use": "Cadeia crítica.",
+                "complete_command_to_use": "systemd-analyze critical-chain"
+            },
+            "plot": {
+                "how_to_use": "Gráfico.",
+                "complete_command_to_use": "systemd-analyze plot > boot.svg"
+            },
+            "dot": {
+                "how_to_use": "Grafo.",
+                "complete_command_to_use": "systemd-analyze dot > boot.dot"
+            },
+            "unit": {
+                "how_to_use": "Unidade.",
+                "complete_command_to_use": "systemd-analyze unit ssh.service"
+            },
+            "verify": {
+                "how_to_use": "Verifica unidades.",
+                "complete_command_to_use": "systemd-analyze verify /etc/systemd/system/meu.service"
+            },
+            "security": {
+                "how_to_use": "Segurança.",
+                "complete_command_to_use": "systemd-analyze security ssh.service"
+            },
+            "cat-config": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "systemd-analyze cat-config systemd/system.conf"
+            },
+            "calendar": {
+                "how_to_use": "Calendário.",
+                "complete_command_to_use": "systemd-analyze calendar 'daily'"
+            },
+            "timestamp": {
+                "how_to_use": "Timestamp.",
+                "complete_command_to_use": "systemd-analyze timestamp '2026-01-01 10:00'"
+            },
+            "os-release": {
+                "how_to_use": "OS release.",
+                "complete_command_to_use": "systemd-analyze os-release"
+            },
+            "--user": {
+                "how_to_use": "Utilizador.",
+                "complete_command_to_use": "systemd-analyze --user time"
+            },
+            "--system": {
+                "how_to_use": "Sistema.",
+                "complete_command_to_use": "systemd-analyze --system time"
+            },
+            "--man=no": {
+                "how_to_use": "Sem man.",
+                "complete_command_to_use": "systemd-analyze --man=no security ssh"
+            },
+            "--no-pager": {
+                "how_to_use": "Sem paginador.",
+                "complete_command_to_use": "systemd-analyze --no-pager blame"
+            }
+        }
+    },
+    "coredumpctl": {
+        "name": "coredumpctl",
+        "description": "Lista e analisa core dumps.",
+        "complete_command_to_use": "coredumpctl list",
+        "args": {
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "coredumpctl list"
+            },
+            "info": {
+                "how_to_use": "Info.",
+                "complete_command_to_use": "coredumpctl info 1234"
+            },
+            "dump": {
+                "how_to_use": "Extrai.",
+                "complete_command_to_use": "coredumpctl dump 1234 > core"
+            },
+            "debug": {
+                "how_to_use": "Depura.",
+                "complete_command_to_use": "coredumpctl debug 1234"
+            },
+            "gdb": {
+                "how_to_use": "GDB.",
+                "complete_command_to_use": "coredumpctl gdb 1234"
+            },
+            "for": {
+                "how_to_use": "Por executável.",
+                "complete_command_to_use": "coredumpctl for /usr/bin/app"
+            },
+            "--since": {
+                "how_to_use": "Desde.",
+                "complete_command_to_use": "coredumpctl list --since yesterday"
+            },
+            "--until": {
+                "how_to_use": "Até.",
+                "complete_command_to_use": "coredumpctl list --until today"
+            },
+            "-o": {
+                "how_to_use": "Saída.",
+                "complete_command_to_use": "coredumpctl dump -o core 1234"
+            },
+            "-1": {
+                "how_to_use": "Mais recente.",
+                "complete_command_to_use": "coredumpctl info -1"
+            },
+            "--no-pager": {
+                "how_to_use": "Sem paginador.",
+                "complete_command_to_use": "coredumpctl --no-pager list"
+            }
+        }
+    },
+    "resolvectl": {
+        "name": "resolvectl",
+        "description": "Configura DNS via systemd-resolved.",
+        "complete_command_to_use": "resolvectl status",
+        "args": {
+            "status": {
+                "how_to_use": "Estado.",
+                "complete_command_to_use": "resolvectl status"
+            },
+            "query": {
+                "how_to_use": "Consulta.",
+                "complete_command_to_use": "resolvectl query google.com"
+            },
+            "flush-caches": {
+                "how_to_use": "Limpa cache.",
+                "complete_command_to_use": "sudo resolvectl flush-caches"
+            },
+            "reset-statistics": {
+                "how_to_use": "Estatísticas.",
+                "complete_command_to_use": "sudo resolvectl reset-statistics"
+            },
+            "statistics": {
+                "how_to_use": "Mostra.",
+                "complete_command_to_use": "resolvectl statistics"
+            },
+            "dns": {
+                "how_to_use": "DNS.",
+                "complete_command_to_use": "sudo resolvectl dns eth0 8.8.8.8"
+            },
+            "domain": {
+                "how_to_use": "Domínio.",
+                "complete_command_to_use": "sudo resolvectl domain eth0 exemplo.com"
+            },
+            "llmnr": {
+                "how_to_use": "LLMNR.",
+                "complete_command_to_use": "sudo resolvectl llmnr eth0 yes"
+            },
+            "mdns": {
+                "how_to_use": "mDNS.",
+                "complete_command_to_use": "sudo resolvectl mdns eth0 yes"
+            },
+            "dnssec": {
+                "how_to_use": "DNSSEC.",
+                "complete_command_to_use": "sudo resolvectl dnssec eth0 yes"
+            },
+            "revert": {
+                "how_to_use": "Reverte.",
+                "complete_command_to_use": "sudo resolvectl revert eth0"
+            },
+            "show-cache": {
+                "how_to_use": "Cache.",
+                "complete_command_to_use": "resolvectl show-cache"
+            },
+            "log-level": {
+                "how_to_use": "Nível.",
+                "complete_command_to_use": "sudo resolvectl log-level debug"
+            }
+        }
+    },
+    "networkctl": {
+        "name": "networkctl",
+        "description": "Inspeciona interfaces de rede.",
+        "complete_command_to_use": "networkctl status",
+        "args": {
+            "status": {
+                "how_to_use": "Estado.",
+                "complete_command_to_use": "networkctl status eth0"
+            },
+            "list": {
+                "how_to_use": "Lista.",
+                "complete_command_to_use": "networkctl list"
+            },
+            "lldp": {
+                "how_to_use": "LLDP.",
+                "complete_command_to_use": "networkctl lldp"
+            },
+            "reload": {
+                "how_to_use": "Recarrega.",
+                "complete_command_to_use": "sudo networkctl reload"
+            },
+            "reconfigure": {
+                "how_to_use": "Reconfigura.",
+                "complete_command_to_use": "sudo networkctl reconfigure eth0"
+            },
+            "up": {
+                "how_to_use": "Ativa.",
+                "complete_command_to_use": "sudo networkctl up eth0"
+            },
+            "down": {
+                "how_to_use": "Desativa.",
+                "complete_command_to_use": "sudo networkctl down eth0"
+            },
+            "forget": {
+                "how_to_use": "Esquece.",
+                "complete_command_to_use": "sudo networkctl forget eth0"
+            },
+            "renew": {
+                "how_to_use": "Renova DHCP.",
+                "complete_command_to_use": "sudo networkctl renew eth0"
+            },
+            "--no-pager": {
+                "how_to_use": "Sem paginador.",
+                "complete_command_to_use": "networkctl --no-pager list"
+            }
+        }
+    },
+    "wireguard": {
+        "name": "wireguard",
+        "description": "Ferramenta WireGuard VPN.",
+        "complete_command_to_use": "wg show",
+        "args": {
+            "show": {
+                "how_to_use": "Mostra estado.",
+                "complete_command_to_use": "sudo wg show"
+            },
+            "showconf": {
+                "how_to_use": "Configuração.",
+                "complete_command_to_use": "sudo wg showconf wg0"
+            },
+            "setconf": {
+                "how_to_use": "Define config.",
+                "complete_command_to_use": "sudo wg setconf wg0 /etc/wireguard/wg0.conf"
+            },
+            "genkey": {
+                "how_to_use": "Chave privada.",
+                "complete_command_to_use": "wg genkey > private.key"
+            },
+            "pubkey": {
+                "how_to_use": "Chave pública.",
+                "complete_command_to_use": "wg pubkey < private.key > public.key"
+            },
+            "genpsk": {
+                "how_to_use": "Chave pré-compartilhada.",
+                "complete_command_to_use": "wg genpsk > psk.key"
+            },
+            "add": {
+                "how_to_use": "Adiciona peer.",
+                "complete_command_to_use": "sudo wg add wg0 peer PUBKEY allowed-ips 10.0.0.2/32"
+            },
+            "set": {
+                "how_to_use": "Define configuração.",
+                "complete_command_to_use": "sudo wg set wg0 private-key /etc/wireguard/private.key"
+            },
+            "remove": {
+                "how_to_use": "Remove peer.",
+                "complete_command_to_use": "sudo wg remove wg0 PUBKEY"
+            },
+            "quick": {
+                "how_to_use": "Config rápida.",
+                "complete_command_to_use": "sudo wg quick up wg0"
+            },
+            "showpeers": {
+                "how_to_use": "Mostra peers.",
+                "complete_command_to_use": "sudo wg show wg0 peers"
+            }
+        }
+    }
+}

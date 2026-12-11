@@ -1,0 +1,11 @@
+{
+    "ls": {
+        "name": "ls",
+        "args": {
+            "-path": {
+                "how_to_use": "",
+                "complete_command_to_use": ""
+            }
+        }
+    }
+}
