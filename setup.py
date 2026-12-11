@@ -22,11 +22,19 @@ Requer Python 3.7+ (biblioteca padrão; sem pip obrigatório).
 
 from __future__ import annotations
 
+import sys
+
+# Garante UTF-8 em consoles Windows (cp1252) ao imprimir caminhos/acentos.
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:  # pragma: no cover
+        pass
+
 import argparse
 import json
 import os
 import stat
-import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -42,6 +50,7 @@ from core.paths import (
     is_on_path,
     path_instructions,
 )
+from core.install import install as install_command, uninstall as uninstall_command
 
 # Ficheiros JSON padrão.
 JSON_FILES: Tuple[str, ...] = (
@@ -155,41 +164,60 @@ def _unix_wrapper(entry: Path) -> str:
 
 
 def install_wrapper(directory: Optional[Path] = None) -> Optional[Path]:
-    """Cria o wrapper ``chelper`` na pasta de binários do utilizador."""
-    folder = Path(directory) if directory else BIN_DIR
-    entry = _entrypoint()
-    wrapper = folder / (APP_NAME + (".cmd" if os.name == "nt" else ""))
+    """Instala ``chelper`` e ``chelp`` com reconhecimento imediato.
+
+    Além da pasta principal (``~/.commandhelper/bin``), grava wrappers-ponte
+    em pastas que já estão no PATH da sessão atual. Assim o comando funciona
+    logo, sem precisar de reabrir o terminal.
+    """
+    if directory:
+        # Destino personalizado: comportamento simples, sem pontes.
+        folder = Path(directory)
+        folder.mkdir(parents=True, exist_ok=True)
+        ext = ".cmd" if os.name == "nt" else ""
+        target = folder / (APP_NAME + ext)
+        target.write_text(
+            _windows_wrapper(_entrypoint()) if os.name == "nt" else _unix_wrapper(_entrypoint()),
+            encoding="ascii" if os.name == "nt" else "utf-8",
+        )
+        print(f"Comando instalado: {target}")
+        return target
 
     try:
-        folder.mkdir(parents=True, exist_ok=True)
-        content = _windows_wrapper(entry) if os.name == "nt" else _unix_wrapper(entry)
-        wrapper.write_text(content, encoding="ascii" if os.name == "nt" else "utf-8")
-        if os.name != "nt":
-            wrapper.chmod(wrapper.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-
-        print(f"Comando instalado: {wrapper}")
-        if not is_on_path(folder):
-            print(f"[!] Adicione esta pasta ao PATH do sistema:\n{path_instructions()}")
-        else:
-            print(f"[+] '{folder}' já está no PATH.")
-        return wrapper
+        result = install_command(_entrypoint())
     except OSError as exc:
         print(f"[!] Não foi possível instalar o comando: {exc}")
         return None
 
+    print(f"Comando instalado em: {result['main']}")
+    print(f"Aliases criados: {', '.join(result['aliases'])}")
+    for bridge in result["immediate"]:
+        print(f"  [+] Reconhecido já nesta sessão: {bridge}")
+    if result["already_in_path"]:
+        print(f"[+] '{result['main']}' já está no PATH.")
+    else:
+        print(f"[!] Para novos terminais, adicione ao PATH:\n{path_instructions()}")
+    return result["main"] / (APP_NAME + (".cmd" if os.name == "nt" else ""))
+
 
 def uninstall_wrapper(directory: Optional[Path] = None) -> bool:
-    """Remove o comando previamente instalado."""
-    folder = Path(directory) if directory else BIN_DIR
-    wrapper = folder / (APP_NAME + (".cmd" if os.name == "nt" else ""))
-    try:
-        if wrapper.exists():
-            wrapper.unlink()
-            print(f"Comando removido: {wrapper}")
+    """Remove todos os wrappers (incluindo aliases e pontes)."""
+    if directory:
+        ext = ".cmd" if os.name == "nt" else ""
+        target = Path(directory) / (APP_NAME + ext)
+        if target.exists():
+            target.unlink()
+            print(f"Comando removido: {target}")
             return True
         print("Não havia comando instalado.")
-    except OSError as exc:
-        print(f"[!] Erro ao remover comando: {exc}")
+        return False
+
+    removed = uninstall_command()
+    if removed:
+        for path in removed:
+            print(f"Comando removido: {path}")
+        return True
+    print("Não havia comando instalado.")
     return False
 
 

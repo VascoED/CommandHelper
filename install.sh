@@ -104,8 +104,30 @@ install_binary() {
     chmod +x "$binary"
     cp "$binary" "${BIN_DIR}/${APP}"
     chmod +x "${BIN_DIR}/${APP}"
-    log "[+] Binário instalado: ${BIN_DIR}/${APP}"
+    cp "${BIN_DIR}/${APP}" "${BIN_DIR}/chelp"
+    chmod +x "${BIN_DIR}/chelp"
+    log "[+] Binário instalado: ${BIN_DIR}/${APP} (alias: chelp)"
+    install_bridges "${BIN_DIR}/${APP}"
     return 0
+}
+
+# Cria wrappers em pastas do PATH atual, para função imediata sem reabrir terminal.
+install_bridges() {
+    launcher="$1"
+    for dir in $(printf '%s' "$PATH" | tr ':' '\n'); do
+        [ -d "$dir" ] || continue
+        case "$dir" in
+            */.local/bin|*/bin|*/.cargo/bin|*/.dotnet/tools|*/.bun/bin) ;;
+            *) continue ;;
+        esac
+        for alias in "$APP" chelp; do
+            bridge="${dir}/${alias}"
+            [ "$bridge" = "$launcher" ] && continue
+            printf '#!/bin/sh\nexec "%s" "$@"\n' "$launcher" > "$bridge" 2>/dev/null || continue
+            chmod +x "$bridge" 2>/dev/null || true
+            log "[+] Reconhecido já nesta sessão: ${bridge}"
+        done
+    done
 }
 
 # --- 2. Fallback: source code ------------------------------------------------
@@ -131,7 +153,10 @@ install_source() {
     cp -R "${SRC}/." "${APP_HOME}/source/"
     printf '#!/bin/sh\nexec python3 "%s/source/CommandHelper.py" "$@"\n' "$APP_HOME" > "$launcher"
     chmod +x "$launcher"
-    log "[+] Instalado via source: ${launcher}"
+    cp "$launcher" "${BIN_DIR}/chelp"
+    chmod +x "${BIN_DIR}/chelp"
+    install_bridges "$launcher"
+    log "[+] Instalado via source: ${launcher} (alias: chelp)"
     log "[*] A configurar JSONs padrão com setup.py..."
     (cd "${APP_HOME}/source" && python3 setup.py --no-wrapper) || log "[!] setup.py falhou; JSONs locais já copiados."
 }
@@ -155,13 +180,21 @@ add_to_path() {
 uninstall_app() {
     log "[*] A desinstalar o Command Helper..."
     removed=0
-    for name in "$APP" "$APP.cmd"; do
-        target="${BIN_DIR}/${name}"
-        if [ -e "$target" ]; then
-            rm -f "$target"
-            log "[+] Removido: $target"
-            removed=1
-        fi
+    # Pasta principal + pastas do PATH atual (pontes e aliases).
+    dirs="${BIN_DIR}"
+    for dir in $(printf '%s' "$PATH" | tr ':' '\n'); do
+        [ -d "$dir" ] || continue
+        case " ${dirs} " in *" ${dir} "*) ;; *) dirs="${dirs} ${dir}" ;; esac
+    done
+    for dir in $dirs; do
+        for name in "$APP" chelp "$APP.cmd" "chelp.cmd"; do
+            target="${dir}/${name}"
+            if [ -e "$target" ]; then
+                rm -f "$target"
+                log "[+] Removido: $target"
+                removed=1
+            fi
+        done
     done
 
     if [ "$KEEP_DATA" -eq 1 ]; then

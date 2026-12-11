@@ -50,7 +50,7 @@ def path_instructions() -> str:
     """Instruções para adicionar BIN_DIR ao PATH, por sistema."""
     if os.name == "nt":
         return (
-            f"Windows: Definições do sistema → Variáveis de ambiente → Path → Novo → {BIN_DIR}\n"
+            f"Windows: Definicoes do sistema -> Variaveis de ambiente -> Path -> Novo -> {BIN_DIR}\n"
             f"Ou, em PowerShell (sessão atual): $env:PATH += ';{BIN_DIR}'\n"
             f"Ou, permanente: [Environment]::SetEnvironmentVariable('Path', "
             f"$env:Path + ';{BIN_DIR}', 'User')"

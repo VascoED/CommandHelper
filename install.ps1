@@ -80,7 +80,36 @@ function Install-Binary($tool) {
 
     Copy-Item -Path $binary.FullName -Destination (Join-Path $BinDir "$App.exe") -Force
     Log "[+] Binário instalado: $(Join-Path $BinDir "$App.exe")"
+    Install-Bridges -Binary (Join-Path $BinDir "$App.exe")
     return $true
+}
+
+# Cria aliases (chelper + chelp) e pontes em pastas já no PATH da sessão.
+function Install-Bridges($binary) {
+    $aliases = @($App, "chelp")
+    $targets = @($BinDir)
+    $env:PATH -split ';' | ForEach-Object {
+        $p = $_.Trim()
+        if ($p -and (Test-Path $p) -and ($targets -notcontains $p)) { $targets += $p }
+    }
+
+    foreach ($dir in $targets) {
+        $low = $dir.ToLower()
+        if ($low -notmatch 'python.{0,20}scripts|\.local\\bin|appdata|\.cargo\\bin|\.dotnet\\tools|\.bun\\bin|\\bin$') { continue }
+        foreach ($alias in $aliases) {
+            $link = Join-Path $dir "$alias.cmd"
+            if ($dir -eq $BinDir) {
+                # Na pasta principal usamos o próprio executável.
+                $exe = Join-Path $BinDir "$App.exe"
+                if (-not (Test-Path $exe)) { continue }
+                Copy-Item -Path $exe -Destination (Join-Path $BinDir "$alias.exe") -Force -ErrorAction SilentlyContinue
+            } else {
+                $exePath = Join-Path $BinDir "$App.exe"
+                @("@echo off", '"' + $exePath + '" %*') | Set-Content -Path $link -Encoding ASCII -ErrorAction SilentlyContinue
+                Log "[+] Reconhecido já nesta sessão: $link"
+            }
+        }
+    }
 }
 
 # --- 2. Fallback: source code ------------------------------------------------
@@ -108,6 +137,20 @@ function Install-Source {
         "@echo off",
         "python ""$(Join-Path $SourceDir 'CommandHelper.py')"" %*"
     ) | Set-Content -Path $launcher -Encoding ASCII
+    Copy-Item -Path $launcher -Destination (Join-Path $BinDir "chelp.cmd") -Force
+
+    # Pontes em pastas já no PATH da sessão atual.
+    $exeLauncher = $launcher
+    $env:PATH -split ';' | ForEach-Object {
+        $p = $_.Trim()
+        if (-not $p -or -not (Test-Path $p)) { return }
+        $low = $p.ToLower()
+        if ($low -notmatch 'python.{0,20}scripts|\.local\\bin|appdata|\.cargo\\bin|\.dotnet\\tools|\.bun\\bin|\\bin$') { return }
+        foreach ($alias in @($App, "chelp")) {
+            $bridge = Join-Path $p "$alias.cmd"
+            @("@echo off", '"' + $exeLauncher + '" %*') | Set-Content -Path $bridge -Encoding ASCII -ErrorAction SilentlyContinue
+        }
+    }
 
     Log "[+] Instalado via source: $launcher"
     Log "[*] A configurar JSONs padrão com setup.py..."
@@ -135,12 +178,22 @@ function Uninstall-App {
     Log "[*] A desinstalar o Command Helper..."
 
     $removed = $false
-    foreach ($name in @("$App.exe", "$App.cmd")) {
-        $target = Join-Path $BinDir $name
-        if (Test-Path $target) {
-            Remove-Item -Path $target -Force
-            Log "[+] Removido: $target"
-            $removed = $true
+    # Remove na pasta principal e em todas as pastas do PATH atual.
+    $targets = @($BinDir)
+    $env:PATH -split ';' | ForEach-Object {
+        $p = $_.Trim()
+        if ($p -and (Test-Path $p) -and ($targets -notcontains $p)) { $targets += $p }
+    }
+    foreach ($dir in $targets) {
+        foreach ($alias in @($App, "chelp")) {
+            foreach ($ext in @(".exe", ".cmd")) {
+                $target = Join-Path $dir "$alias$ext"
+                if (Test-Path $target) {
+                    Remove-Item -Path $target -Force -ErrorAction SilentlyContinue
+                    Log "[+] Removido: $target"
+                    $removed = $true
+                }
+            }
         }
     }
 

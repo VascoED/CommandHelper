@@ -14,11 +14,13 @@ sessões **SSH**. macOS não é suportado oficialmente.
 
 ```bash
 chelper                         # lista todos os comandos disponíveis
-chelper ls -l -a                # explica 'ls' e os argumentos -l e -a
-chelper git clone               # explica o subcomando 'clone' do git
-chelper ssh -p                  # explica a opção -p do ssh
-chelper docker run              # combinação "<comando> <argumento>" também funciona
+chelp ls -l -a                  # atalho curto; explica 'ls' e os argumentos -l e -a
+chelp git clone                 # explica o subcomando 'clone' do git
+chelp ssh -p                    # explica a opção -p do ssh
+chelp docker run                # combinação "<comando> <argumento>" também funciona
 ```
+
+> `chelp` é um atalho para `chelper`. Ambos funcionam da mesma forma.
 
 A ferramenta **deteta automaticamente** se o comando pertence ao sistema ou a
 uma ferramenta — não precisa de indicar nada. Assim, `chelper ls` funciona
@@ -65,9 +67,10 @@ Também pode descarregar `install.bat` e dar duplo clique.
 curl -fsSL https://raw.githubusercontent.com/VascoED/CommandHelper/main/install.sh | sh
 ```
 
-Se o comando `chelper` não for reconhecido, adicione
-`~/.commandhelper/bin` ao PATH e reabra o terminal. O instalador avisa e tenta
-fazê-lo automaticamente.
+O comando fica reconhecido **logo após a instalação**, sem precisar de reabrir
+o terminal: o instalador cria também um atalho `chelp` e wrappers nas pastas
+que já estão no PATH da sessão atual. Se ainda assim não for reconhecido,
+adicione `~/.commandhelper/bin` ao PATH e reabra o terminal.
 
 ### A partir do código-fonte
 
